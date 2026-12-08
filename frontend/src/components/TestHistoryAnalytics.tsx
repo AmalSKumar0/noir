@@ -131,71 +131,71 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
       {/* Metrics & Analytics Matrix */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Total Runs Card */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-zinc-700 transition-colors">
-          <div className="flex items-center justify-between text-zinc-400 mb-1">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Test Executions</span>
-            <FlaskConical className="w-3.5 h-3.5 text-violet-400" />
+        <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-line transition-colors">
+          <div className="flex items-center justify-between text-muted mb-1">
+            <span className="text-[10px] font-mono text-muted uppercase tracking-wider">Test Executions</span>
+            <FlaskConical className="w-3.5 h-3.5 text-tone-violet" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-xl font-bold font-mono text-zinc-100">{totalRuns}</span>
-            <span className="text-[11px] text-zinc-500 font-mono">runs recorded</span>
+            <span className="text-xl font-bold font-mono text-ink">{totalRuns}</span>
+            <span className="text-[11px] text-muted font-mono">runs recorded</span>
           </div>
         </div>
 
         {/* Success Pass Rate Card */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-zinc-700 transition-colors">
-          <div className="flex items-center justify-between text-zinc-400 mb-1">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Pass Rate</span>
-            <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-line transition-colors">
+          <div className="flex items-center justify-between text-muted mb-1">
+            <span className="text-[10px] font-mono text-muted uppercase tracking-wider">Pass Rate</span>
+            <TrendingUp className="w-3.5 h-3.5 text-tone-emerald" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className={`text-xl font-bold font-mono ${Number(passRate) >= 80 ? 'text-emerald-400' : 'text-amber-400'}`}>
+            <span className={`text-xl font-bold font-mono ${Number(passRate) >= 80 ? 'text-tone-emerald' : 'text-tone-amber'}`}>
               {passRate}%
             </span>
-            <span className="text-[11px] text-emerald-400/80 font-mono">{passedRuns} passed</span>
+            <span className="text-[11px] text-tone-emerald font-mono">{passedRuns} passed</span>
           </div>
         </div>
 
         {/* Failure Count Matrix Card */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-zinc-700 transition-colors">
-          <div className="flex items-center justify-between text-zinc-400 mb-1">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Failed Workloads</span>
-            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+        <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-line transition-colors">
+          <div className="flex items-center justify-between text-muted mb-1">
+            <span className="text-[10px] font-mono text-muted uppercase tracking-wider">Failed Workloads</span>
+            <ShieldAlert className="w-3.5 h-3.5 text-tone-rose" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className={`text-xl font-bold font-mono ${failedRuns > 0 ? 'text-rose-400' : 'text-zinc-400'}`}>
+            <span className={`text-xl font-bold font-mono ${failedRuns > 0 ? 'text-tone-rose' : 'text-muted'}`}>
               {failedRuns}
             </span>
-            <span className="text-[11px] text-rose-400/80 font-mono">{totalIndividualFailedTests} failed</span>
+            <span className="text-[11px] text-tone-rose font-mono">{totalIndividualFailedTests} failed</span>
           </div>
         </div>
 
         {/* Avg Execution Latency */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-zinc-700 transition-colors">
-          <div className="flex items-center justify-between text-zinc-400 mb-1">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Avg Latency</span>
-            <Clock className="w-3.5 h-3.5 text-blue-400" />
+        <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex flex-col justify-between hover:border-line transition-colors">
+          <div className="flex items-center justify-between text-muted mb-1">
+            <span className="text-[10px] font-mono text-muted uppercase tracking-wider">Avg Latency</span>
+            <Clock className="w-3.5 h-3.5 text-tone-blue" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-xl font-bold font-mono text-zinc-100">
+            <span className="text-xl font-bold font-mono text-ink">
               {(avgDurationMs / 1000).toFixed(2)}s
             </span>
-            <span className="text-[11px] text-zinc-500 font-mono">{avgDurationMs}ms</span>
+            <span className="text-[11px] text-muted font-mono">{avgDurationMs}ms</span>
           </div>
         </div>
       </div>
 
       {/* Main Execution Log & History Card */}
-      <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-3">
+      <div className="bg-panel border border-line rounded-lg p-3.5 space-y-3">
         
         {/* Title & Filter Control Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 pb-2.5 border-b border-zinc-800/80">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 pb-2.5 border-b border-line">
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200 flex items-center gap-1.5">
-              <BarChart3 className="w-3.5 h-3.5 text-violet-400" />
+            <h2 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink flex items-center gap-1.5">
+              <BarChart3 className="w-3.5 h-3.5 text-tone-violet" />
               Test Execution Logs & Historical Analytics
             </h2>
-            <p className="text-[11px] text-zinc-500 mt-0.5">
+            <p className="text-[11px] text-muted mt-0.5">
               Audit past containerized & CLI test runs, examine error stack traces, and inspect failure logs.
             </p>
           </div>
@@ -203,13 +203,13 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {/* Search Input */}
             <div className="relative flex-1 sm:w-44">
-              <Search className="w-3 h-3 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3 h-3 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Filter logs or suite..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-7 bg-zinc-900 border border-zinc-800 rounded-md pl-7 pr-2.5 text-[11px] text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors font-mono"
+                className="w-full h-7 bg-panel border border-line rounded-md pl-7 pr-2.5 text-[11px] text-ink placeholder:text-muted focus:outline-none focus:border-zinc-600 transition-colors font-mono"
               />
             </div>
 
@@ -218,7 +218,7 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
               <select
                 value={developerFilter}
                 onChange={(e) => setDeveloperFilter(e.target.value)}
-                className="h-7 bg-zinc-900 border border-zinc-800 rounded-md px-2 text-[11px] text-zinc-300 font-mono focus:outline-none focus:border-zinc-600 transition-colors"
+                className="h-7 bg-panel border border-line rounded-md px-2 text-[11px] text-secondary font-mono focus:outline-none focus:border-zinc-600 transition-colors"
               >
                 <option value="all">All Devs ({uniqueDevelopers.length})</option>
                 {uniqueDevelopers.map((dev) => (
@@ -230,11 +230,11 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
             )}
 
             {/* Status Filter Buttons */}
-            <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-md p-0.5 font-mono text-[10px]">
+            <div className="flex items-center bg-panel border border-line rounded-md p-0.5 font-mono text-[10px]">
               <button
                 onClick={() => setStatusFilter('all')}
                 className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
-                  statusFilter === 'all' ? 'bg-zinc-800 text-zinc-100 font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  statusFilter === 'all' ? 'bg-inset text-ink font-semibold' : 'text-muted hover:text-ink'
                 }`}
               >
                 ALL ({totalRuns})
@@ -242,7 +242,7 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
               <button
                 onClick={() => setStatusFilter('passed')}
                 className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
-                  statusFilter === 'passed' ? 'bg-emerald-600/30 text-emerald-300 font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  statusFilter === 'passed' ? 'bg-emerald-600/30 text-tone-emerald font-semibold' : 'text-muted hover:text-ink'
                 }`}
               >
                 PASSED ({passedRuns})
@@ -250,7 +250,7 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
               <button
                 onClick={() => setStatusFilter('failed')}
                 className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
-                  statusFilter === 'failed' ? 'bg-rose-600/30 text-rose-300 font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  statusFilter === 'failed' ? 'bg-rose-600/30 text-tone-rose font-semibold' : 'text-muted hover:text-ink'
                 }`}
               >
                 FAILED ({failedRuns})
@@ -267,10 +267,10 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
             ))}
           </div>
         ) : filteredRuns.length === 0 ? (
-          <div className="py-12 text-center bg-black/20 border border-white/5 rounded-2xl p-6">
-            <FlaskConical className="w-10 h-10 text-white/20 mx-auto mb-3" />
-            <h4 className="text-sm font-semibold text-white/80">No Test Runs Found</h4>
-            <p className="text-xs text-white/40 mt-1 max-w-[320px] mx-auto font-mono">
+          <div className="py-12 text-center bg-inset border border-line rounded-2xl p-6">
+            <FlaskConical className="w-10 h-10 text-secondary mx-auto mb-3" />
+            <h4 className="text-sm font-semibold text-secondary">No Test Runs Found</h4>
+            <p className="text-xs text-secondary mt-1 max-w-[320px] mx-auto font-mono">
               {searchQuery || statusFilter !== 'all' || developerFilter !== 'all'
                 ? 'No test execution runs match your selected filter criteria.'
                 : 'Execute tests via "$ noir run" or "$ noir test" to record test runs in the backend.'}
@@ -286,7 +286,7 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
                   key={run.id}
                   className={`p-2.5 px-3 rounded-md border transition-colors flex flex-col md:flex-row justify-between items-start md:items-center gap-2.5 ${
                     isPassed 
-                      ? 'bg-[#090A0F] border-zinc-800/80 hover:border-zinc-700' 
+                      ? 'bg-panel border-line hover:border-line'
                       : 'bg-rose-950/20 border-rose-600/30 hover:border-rose-600/50'
                   }`}
                 >
@@ -294,42 +294,42 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={`inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-mono uppercase ${
                         isPassed 
-                          ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' 
-                          : 'bg-rose-500/10 border border-rose-500/20 text-rose-400'
+                          ? 'bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald'
+                          : 'bg-rose-500/10 border border-rose-500/20 text-tone-rose'
                       }`}>
                         {isPassed ? <CheckCircle2 className="w-2.5 h-2.5" /> : <XCircle className="w-2.5 h-2.5" />}
                         {run.status}
                       </span>
-                      <span className="font-semibold text-zinc-200 text-xs font-mono">{run.suite_name}</span>
+                      <span className="font-semibold text-ink text-xs font-mono">{run.suite_name}</span>
                       {run.project_title && (
-                        <span className="text-[10px] font-mono text-zinc-400 bg-zinc-900 px-1.5 py-0.2 rounded border border-zinc-800">
+                        <span className="text-[10px] font-mono text-muted bg-panel px-1.5 py-0.2 rounded border border-line">
                           {run.project_title}
                         </span>
                       )}
-                      <span className="text-[10px] font-mono text-zinc-500 bg-zinc-900 px-1.5 py-0.2 rounded border border-zinc-800/60">
+                      <span className="text-[10px] font-mono text-muted bg-panel px-1.5 py-0.2 rounded border border-line">
                         ${run.command}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-zinc-500">
+                    <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-muted">
                       <span>
-                        Dev: <strong className="text-zinc-300">
+                        Dev: <strong className="text-secondary">
                           {fullName ? `${fullName} (@${run.executor_username})` : (run.executor_username || 'CLI Agent')}
                         </strong>
                       </span>
-                      {run.executor_email && <span className="text-zinc-600">({run.executor_email})</span>}
-                      {run.team_name && <span>Team: <strong className="text-zinc-400">{run.team_name}</strong></span>}
+                      {run.executor_email && <span className="text-muted">({run.executor_email})</span>}
+                      {run.team_name && <span>Team: <strong className="text-muted">{run.team_name}</strong></span>}
                       <span>Logged: {new Date(run.created_at).toLocaleString()}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto font-mono text-xs border-t md:border-t-0 pt-2 md:pt-0 border-zinc-800/60">
+                  <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto font-mono text-xs border-t md:border-t-0 pt-2 md:pt-0 border-line">
                     <div className="text-left md:text-right">
                       <div className="flex items-center gap-1.5 text-[11px]">
-                        <span className="text-emerald-400 font-semibold">{run.passed_tests} passed</span>
-                        {run.failed_tests > 0 && <span className="text-rose-400 font-semibold">{run.failed_tests} failed</span>}
+                        <span className="text-tone-emerald font-semibold">{run.passed_tests} passed</span>
+                        {run.failed_tests > 0 && <span className="text-tone-rose font-semibold">{run.failed_tests} failed</span>}
                       </div>
-                      <span className="text-[10px] text-zinc-500">Duration: {(run.duration_ms / 1000).toFixed(2)}s</span>
+                      <span className="text-[10px] text-muted">Duration: {(run.duration_ms / 1000).toFixed(2)}s</span>
                     </div>
 
                     <button
@@ -337,8 +337,8 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
                       onClick={() => setSelectedRun(run)}
                       className={`h-6 px-2 rounded border text-[11px] font-mono font-medium flex items-center gap-1 transition-colors cursor-pointer ${
                         isPassed 
-                          ? 'bg-zinc-800 hover:bg-zinc-700 border-zinc-700 text-zinc-300' 
-                          : 'bg-rose-500/20 hover:bg-rose-500/30 border-rose-500/40 text-rose-300'
+                          ? 'bg-inset hover:bg-zinc-700 border-line text-secondary'
+                          : 'bg-rose-500/20 hover:bg-rose-500/30 border-rose-500/40 text-tone-rose'
                       }`}
                     >
                       <Terminal className="w-3 h-3" />
@@ -361,41 +361,41 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-stone-900 border border-white/10 rounded-[2rem] w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden"
+              className="bg-panel border border-line rounded-[2rem] w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="p-6 border-b border-white/10 flex items-center justify-between bg-black/40">
+              <div className="p-6 border-b border-line flex items-center justify-between bg-inset">
                 <div className="space-y-1">
                   <div className="flex items-center gap-3">
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase tracking-wider border ${
                       selectedRun.status === 'passed' 
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
-                        : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-tone-emerald'
+                        : 'bg-rose-500/10 border-rose-500/30 text-tone-rose'
                     }`}>
                       {selectedRun.status}
                     </span>
-                    <h3 className="text-lg font-bold font-mono text-white">
+                    <h3 className="text-lg font-bold font-mono text-ink">
                       {selectedRun.suite_name} (Run #{selectedRun.id})
                     </h3>
                   </div>
-                  <p className="text-xs font-mono text-white/40">
-                    Executed: <span className="text-violet-300">${selectedRun.command}</span> • Duration: {(selectedRun.duration_ms / 1000).toFixed(2)}s
+                  <p className="text-xs font-mono text-secondary">
+                    Executed: <span className="text-tone-violet">${selectedRun.command}</span> • Duration: {(selectedRun.duration_ms / 1000).toFixed(2)}s
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleCopyLogs(selectedRun.logs)}
-                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
                     title="Copy full logs"
                   >
-                    {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {isCopied ? <Check className="w-4 h-4 text-tone-emerald" /> : <Copy className="w-4 h-4" />}
                     <span className="hidden sm:inline">{isCopied ? 'Copied' : 'Copy'}</span>
                   </button>
 
                   <button
                     onClick={() => handleDownloadLogs(selectedRun)}
-                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
                     title="Download log file"
                   >
                     <Download className="w-4 h-4" />
@@ -404,7 +404,7 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
 
                   <button
                     onClick={() => setSelectedRun(null)}
-                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white transition-all cursor-pointer ml-2"
+                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink transition-all cursor-pointer ml-2"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -413,33 +413,33 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
 
               {/* Failure Banner if failed */}
               {selectedRun.status === 'failed' && (
-                <div className="bg-rose-950/50 border-b border-rose-500/20 px-6 py-3 flex items-center gap-3 text-xs text-rose-300 font-mono">
-                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                <div className="bg-rose-950/50 border-b border-rose-500/20 px-6 py-3 flex items-center gap-3 text-xs text-tone-rose font-mono">
+                  <AlertCircle className="w-4 h-4 text-tone-rose shrink-0" />
                   <span>Test suite execution failed with non-zero exit code. Review traceback logs below.</span>
                 </div>
               )}
 
               {/* Terminal Log Output Body */}
-              <div className="p-6 bg-black/90 overflow-y-auto font-mono text-xs text-stone-300 flex-1 space-y-1 scrollbar-thin scrollbar-thumb-white/10 selection:bg-violet-500/30 selection:text-white">
+              <div className="p-6 bg-inset overflow-y-auto font-mono text-xs text-secondary flex-1 space-y-1 scrollbar-thin scrollbar-thumb-white/10 selection:bg-violet-500/30 selection:text-ink">
                 {selectedRun.logs ? (
                   selectedRun.logs.split('\n').map((line, i) => (
                     <div key={i} className="flex items-start gap-3 hover:bg-white/5 px-1 py-0.5 rounded">
-                      <span className="text-white/20 select-none min-w-[30px] text-right font-mono text-[10px]">
+                      <span className="text-secondary select-none min-w-[30px] text-right font-mono text-[10px]">
                         {i + 1}
                       </span>
                       <span className={
                         line.includes('FAILED') || line.includes('Error') || line.includes('Traceback') || line.includes('FAIL')
-                          ? 'text-rose-400 font-semibold'
+                          ? 'text-tone-rose font-semibold'
                           : line.includes('PASSED') || line.includes('OK') || line.includes('SUCCESS')
-                          ? 'text-emerald-400 font-semibold'
-                          : 'text-stone-300'
+                          ? 'text-tone-emerald font-semibold'
+                          : 'text-secondary'
                       }>
                         {line}
                       </span>
                     </div>
                   ))
                 ) : (
-                  <div className="py-12 text-center text-white/30 font-mono">
+                  <div className="py-12 text-center text-secondary font-mono">
                     No log output buffer recorded for this test execution run.
                   </div>
                 )}

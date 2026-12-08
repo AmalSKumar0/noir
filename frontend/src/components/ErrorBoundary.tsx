@@ -30,7 +30,7 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-6 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive space-y-3">
+        <div className="p-6 rounded-xl border border-tone-rose/40 bg-tone-rose/10 text-tone-rose space-y-3">
           <div className="flex items-center gap-2 text-base font-semibold">
             <span>Something went wrong while loading the report.</span>
           </div>

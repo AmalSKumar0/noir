@@ -267,18 +267,18 @@ export default function AdminDashboard() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="w-8 h-8 rounded-full bg-[#161224] border border-[#c4b5fd]/20 text-[#d8b4fe] hover:border-[#c4b5fd]/45 hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-panel border border-line text-accent hover:border-line hover:text-ink flex items-center justify-center transition-colors"
             aria-label="Back"
           >
             <span className="text-lg leading-none">‹</span>
           </button>
-          <h1 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-white">Overview</h1>
+          <h1 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-ink">Overview</h1>
         </div>
         <Link
           to="/admin/users"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#161224] border border-[#c4b5fd]/30 text-[13px] text-[#e9d5ff] hover:bg-[#c4b5fd]/15 hover:border-[#c4b5fd]/50 transition-colors shadow-sm"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-panel border border-line text-[13px] text-accent hover:bg-[#c4b5fd]/15 hover:border-line transition-colors shadow-sm"
         >
-          <span className="w-6 h-6 rounded-full bg-[#c4b5fd]/20 text-[#e9d5ff] flex items-center justify-center">
+          <span className="w-6 h-6 rounded-full bg-[#c4b5fd]/20 text-accent flex items-center justify-center">
             <Plus className="w-3.5 h-3.5" />
           </span>
           Create an account
@@ -286,23 +286,23 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        <section className="xl:col-span-7 bg-[#0f0c1a]/95 border border-[#c4b5fd]/15 rounded-[1.6rem] p-5 md:p-6 shadow-lg">
+        <section className="xl:col-span-7 bg-panel/95 border border-line rounded-[1.6rem] p-5 md:p-6 shadow-lg">
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <p className="text-[11px] text-[#e9d5ff]/50 mb-1.5">Inactive users</p>
-              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-white">
+              <p className="text-[11px] text-muted mb-1.5">Inactive users</p>
+              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-ink">
                 {isLoading ? '—' : formatCount(inactiveUsers)}
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-[#e9d5ff]/50 mb-1.5">Pending companies</p>
-              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-white">
+              <p className="text-[11px] text-muted mb-1.5">Pending companies</p>
+              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-ink">
                 {isLoading ? '—' : formatCount(pendingCompanies)}
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-[#e9d5ff]/50 mb-1.5">Average time to join</p>
-              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-white">
+              <p className="text-[11px] text-muted mb-1.5">Average time to join</p>
+              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-ink">
                 {isLoading ? '—' : `${avgJoinDays} days`}
               </p>
             </div>
@@ -311,8 +311,8 @@ export default function AdminDashboard() {
           <div className="mt-8 grid grid-cols-4 gap-4">
             {monthBars.map((month) => (
               <div key={month.key}>
-                <p className="text-[11px] text-[#e9d5ff]/50 mb-2">{month.label}</p>
-                <div className="h-1.5 rounded-full bg-[#1e1832] overflow-hidden">
+                <p className="text-[11px] text-muted mb-2">{month.label}</p>
+                <div className="h-1.5 rounded-full bg-panel overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-[#a78bfa] to-[#c4b5fd] shadow-[0_0_8px_rgba(196,181,253,0.5)]"
                     style={{ width: `${Math.round(month.fill * 100)}%` }}
@@ -335,17 +335,17 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        <section className="xl:col-span-5 bg-[#0f0c1a]/95 border border-[#c4b5fd]/15 rounded-[1.6rem] p-5 md:p-6 flex flex-col shadow-lg">
+        <section className="xl:col-span-5 bg-panel/95 border border-line rounded-[1.6rem] p-5 md:p-6 flex flex-col shadow-lg">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] text-[#e9d5ff]/50 mb-1.5">Available workspace capacity</p>
-              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-white">
+              <p className="text-[11px] text-muted mb-1.5">Available workspace capacity</p>
+              <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-ink">
                 {isLoading ? '—' : formatCount(userCount + companyCount + projects.length)}
               </p>
             </div>
             <button
               type="button"
-              className="w-8 h-8 rounded-full bg-[#181328] border border-[#c4b5fd]/20 text-[#d8b4fe] hover:border-[#c4b5fd]/45 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded-full bg-panel border border-line text-accent hover:border-line flex items-center justify-center transition-colors"
               aria-label="Capacity alerts"
             >
               <Bell className="w-4 h-4" />
@@ -359,14 +359,14 @@ export default function AdminDashboard() {
                 className={`rounded-2xl px-3 py-3 min-h-[92px] flex flex-col justify-end transition-all ${
                   tile.highlight 
                     ? 'bg-gradient-to-br from-[#c4b5fd] to-[#d8b4fe] text-[#0a0812] shadow-[0_0_25px_rgba(196,181,253,0.35)] min-h-[112px] -mt-3' 
-                    : 'bg-[#08060e] text-white border border-[#c4b5fd]/15'
+                    : 'bg-panel text-ink border border-line'
                 }`}
               >
-                <p className={`text-[10px] mb-1 ${tile.highlight ? 'text-[#0a0812]/70 font-semibold' : 'text-[#e9d5ff]/50'}`}>
+                <p className={`text-[10px] mb-1 ${tile.highlight ? 'text-[#0a0812]/70 font-semibold' : 'text-muted'}`}>
                   {tile.key === 'Devs' ? 'Developers' : tile.key === 'Orgs' ? 'Companies' : 'Admins'}
                 </p>
                 <p className="text-lg font-semibold leading-none">#{tile.count || 0}</p>
-                <p className={`text-[11px] mt-1 ${tile.highlight ? 'text-[#0a0812]/80 font-semibold' : 'text-[#e9d5ff]/60'}`}>
+                <p className={`text-[11px] mt-1 ${tile.highlight ? 'text-[#0a0812]/80 font-semibold' : 'text-muted'}`}>
                   {tile.key}
                 </p>
               </div>
@@ -382,7 +382,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 mt-5 mb-4">
-        <span className="text-[12px] text-[#e9d5ff]/50 mr-1">Active filters</span>
+        <span className="text-[12px] text-muted mr-1">Active filters</span>
         {(
           [
             ['all', 'All records'],
@@ -398,7 +398,7 @@ export default function AdminDashboard() {
             className={`px-3.5 py-1.5 rounded-full text-[12px] border transition-all ${
               statusFilter === key
                 ? 'bg-[#c4b5fd] border-[#c4b5fd] text-[#0a0812] font-semibold shadow-[0_0_14px_rgba(196,181,253,0.35)]'
-                : 'bg-[#120f1e]/60 border-[#c4b5fd]/20 text-[#d8b4fe]/70 hover:text-white hover:border-[#c4b5fd]/45'
+                : 'bg-panel/60 border-line text-muted hover:text-ink hover:border-line'
             }`}
           >
             {label}
@@ -406,14 +406,14 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <section className="relative bg-[#0c0a16] border border-[#c4b5fd]/20 rounded-[1.7rem] min-h-[340px] text-white overflow-hidden shadow-2xl">
+      <section className="relative bg-panel border border-line rounded-[1.7rem] min-h-[340px] text-ink overflow-hidden shadow-2xl">
         <div className="flex flex-col lg:flex-row">
           <div className="lg:w-[38%] p-5 md:p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-[15px] font-semibold text-white">Platform queue</h2>
-              <div className="flex items-center bg-black/60 border border-[#c4b5fd]/20 rounded-full p-0.5 text-[11px] font-medium">
-                <span className="px-2.5 py-1 text-[#e9d5ff]/60">Users</span>
-                <span className="px-2.5 py-1 text-[#e9d5ff]/60">Companies</span>
+              <h2 className="text-[15px] font-semibold text-ink">Platform queue</h2>
+              <div className="flex items-center bg-inset border border-line rounded-full p-0.5 text-[11px] font-medium">
+                <span className="px-2.5 py-1 text-muted">Users</span>
+                <span className="px-2.5 py-1 text-muted">Companies</span>
                 <span className="px-2.5 py-1 rounded-full bg-[#c4b5fd] text-[#0a0812] font-semibold shadow-[0_0_10px_rgba(196,181,253,0.3)]">Live</span>
               </div>
             </div>
@@ -421,10 +421,10 @@ export default function AdminDashboard() {
             <div className="space-y-1">
               {isLoading &&
                 Array.from({ length: 5 }).map((_, i) => (
-                  <div key={i} className="h-12 rounded-2xl bg-[#181328] animate-pulse" />
+                  <div key={i} className="h-12 rounded-2xl bg-panel animate-pulse" />
                 ))}
               {!isLoading && filteredActivity.length === 0 && (
-                <p className="text-sm text-[#e9d5ff]/40 py-10 text-center">Nothing in this queue yet.</p>
+                <p className="text-sm text-muted py-10 text-center">Nothing in this queue yet.</p>
               )}
               {!isLoading &&
                 filteredActivity.slice(0, 6).map((item) => {
@@ -441,7 +441,7 @@ export default function AdminDashboard() {
                       type="button"
                       onClick={() => setSelectedId(item.id)}
                       className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-2xl text-left transition-all ${
-                        active ? 'bg-[#1e1733] border border-[#c4b5fd]/35 text-white shadow-md' : 'text-white/80 hover:bg-[#141022]/80 border border-transparent'
+                        active ? 'bg-panel border border-line text-ink shadow-md' : 'text-secondary hover:bg-panel/80 border border-transparent'
                       }`}
                     >
                       <div
@@ -455,7 +455,7 @@ export default function AdminDashboard() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-[12px] font-medium truncate">{item.title}</p>
-                        <p className={`text-[10px] truncate ${active ? 'text-[#c4b5fd]' : 'text-[#e9d5ff]/50'}`}>
+                        <p className={`text-[10px] truncate ${active ? 'text-accent' : 'text-muted'}`}>
                           {item.status}
                         </p>
                       </div>
@@ -464,7 +464,7 @@ export default function AdminDashboard() {
                           Open
                         </span>
                       ) : (
-                        <span className="text-[12px] text-[#d8b4fe]/70 shrink-0 max-w-[42%] truncate">
+                        <span className="text-[12px] text-muted shrink-0 max-w-[42%] truncate">
                           {item.kind === 'user' ? item.amountLabel : item.subtitle}
                         </span>
                       )}
@@ -476,29 +476,29 @@ export default function AdminDashboard() {
 
           <div className="flex-1 p-4 md:p-5 lg:pr-6 lg:py-6">
             {selected ? (
-              <div className="bg-[#06050b] border border-[#c4b5fd]/20 text-white rounded-[1.5rem] p-5 md:p-6 h-full min-h-[300px] flex flex-col shadow-inner">
+              <div className="bg-panel border border-line text-ink rounded-[1.5rem] p-5 md:p-6 h-full min-h-[300px] flex flex-col shadow-inner">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[11px] text-[#e9d5ff]/50 mb-1">
+                    <p className="text-[11px] text-muted mb-1">
                       {selected.kind === 'user' ? 'User details' : selected.kind === 'company' ? 'Company details' : 'Project details'}
                     </p>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-semibold text-white">{selected.title}</h3>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#c4b5fd]/15 text-[#e9d5ff] border border-[#c4b5fd]/30">
+                      <h3 className="text-xl font-semibold text-ink">{selected.title}</h3>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#c4b5fd]/15 text-accent border border-line">
                         {selected.status}
                       </span>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[11px] text-[#e9d5ff]/50 mb-1">
+                    <p className="text-[11px] text-muted mb-1">
                       {selected.kind === 'company' ? 'Organization' : selected.kind === 'project' ? 'Owner' : 'Account'}
                     </p>
-                    <p className="text-sm font-medium text-white">{selectedName}</p>
+                    <p className="text-sm font-medium text-ink">{selectedName}</p>
                   </div>
                   <div className="hidden sm:flex items-center gap-2">
                     <div className="text-right mr-1">
-                      <p className="text-[11px] text-[#e9d5ff]/50">Contact</p>
-                      <p className="text-[12px] text-[#e9d5ff]/80 max-w-[140px] truncate">
+                      <p className="text-[11px] text-muted">Contact</p>
+                      <p className="text-[12px] text-muted max-w-[140px] truncate">
                         {selected.raw.email || selected.raw.user_email || selected.raw.owner?.email || '—'}
                       </p>
                     </div>
@@ -512,65 +512,65 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 mt-6">
-                  <div className="rounded-2xl bg-[#100d1c] border border-[#c4b5fd]/15 px-3 py-4">
-                    <p className="text-[10px] text-[#c4b5fd]/70 mb-2 uppercase tracking-wide">
+                  <div className="rounded-2xl bg-panel border border-line px-3 py-4">
+                    <p className="text-[10px] text-muted mb-2 uppercase tracking-wide">
                       {selected.kind === 'project' ? 'Status' : selected.kind === 'company' ? 'Industry' : 'Role'}
                     </p>
-                    <p className="text-sm font-medium truncate text-white">
+                    <p className="text-sm font-medium truncate text-ink">
                       {selected.kind === 'project'
                         ? selected.raw.status || 'active'
                         : selected.kind === 'company'
                           ? selected.raw.industry || '—'
                           : selected.raw.role || 'developer'}
                     </p>
-                    <p className="text-[10px] text-[#e9d5ff]/40 mt-2 truncate">
+                    <p className="text-[10px] text-muted mt-2 truncate">
                       {selected.kind === 'company' ? selected.raw.size || 'Workspace' : selected.daysLabel}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-[#100d1c] border border-[#c4b5fd]/15 px-3 py-4">
-                    <p className="text-[10px] text-[#c4b5fd]/70 mb-2 uppercase tracking-wide">
+                  <div className="rounded-2xl bg-panel border border-line px-3 py-4">
+                    <p className="text-[10px] text-muted mb-2 uppercase tracking-wide">
                       {selected.kind === 'project' ? 'Updated' : 'Created'}
                     </p>
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-sm font-medium text-ink">
                       {selected.daysLabel}
                     </p>
-                    <p className="text-[10px] text-[#e9d5ff]/40 mt-2">Queue age</p>
+                    <p className="text-[10px] text-muted mt-2">Queue age</p>
                   </div>
-                  <div className="rounded-2xl bg-[#100d1c] border border-[#c4b5fd]/15 px-3 py-4">
-                    <p className="text-[10px] text-[#c4b5fd]/70 mb-2 uppercase tracking-wide">
+                  <div className="rounded-2xl bg-panel border border-line px-3 py-4">
+                    <p className="text-[10px] text-muted mb-2 uppercase tracking-wide">
                       {selected.kind === 'user' ? 'Auth' : selected.kind === 'company' ? 'Review' : 'Code'}
                     </p>
-                    <p className="text-sm font-medium truncate text-white">
+                    <p className="text-sm font-medium truncate text-ink">
                       {selected.kind === 'project'
                         ? selected.raw.connection_code || 'NR-PENDING'
                         : selected.kind === 'company'
                           ? selected.raw.status || 'pending'
                           : selected.raw.social?.[0]?.provider || 'password'}
                     </p>
-                    <p className="text-[10px] text-[#e9d5ff]/40 mt-2">Source</p>
+                    <p className="text-[10px] text-muted mt-2">Source</p>
                   </div>
                 </div>
 
                 <div className="mt-auto pt-6 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-6 text-[12px] text-[#e9d5ff]/70">
+                  <div className="flex items-center gap-6 text-[12px] text-muted">
                     <span>
-                      Users <span className="text-white ml-1 font-medium">{formatCount(userCount)}</span>
+                      Users <span className="text-ink ml-1 font-medium">{formatCount(userCount)}</span>
                     </span>
                     <span>
-                      Orgs <span className="text-white ml-1 font-medium">{formatCount(companyCount)}</span>
+                      Orgs <span className="text-ink ml-1 font-medium">{formatCount(companyCount)}</span>
                     </span>
                     <span>
-                      Projects <span className="text-white ml-1 font-medium">{formatCount(projects.length)}</span>
+                      Projects <span className="text-ink ml-1 font-medium">{formatCount(projects.length)}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-full bg-[#181328] border border-[#c4b5fd]/20 flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-full bg-panel border border-line flex items-center justify-center">
                       {selected.kind === 'company' ? (
-                        <Building2 className="w-3.5 h-3.5 text-[#c4b5fd]" />
+                        <Building2 className="w-3.5 h-3.5 text-accent" />
                       ) : selected.kind === 'project' ? (
-                        <FolderKanban className="w-3.5 h-3.5 text-[#c4b5fd]" />
+                        <FolderKanban className="w-3.5 h-3.5 text-accent" />
                       ) : (
-                        <Users className="w-3.5 h-3.5 text-[#c4b5fd]" />
+                        <Users className="w-3.5 h-3.5 text-accent" />
                       )}
                     </span>
                     <Link
@@ -589,7 +589,7 @@ export default function AdminDashboard() {
                 </div>
               </div>
             ) : (
-              <div className="bg-[#06050b] border border-[#c4b5fd]/20 rounded-[1.5rem] h-full min-h-[300px]" />
+              <div className="bg-panel border border-line rounded-[1.5rem] h-full min-h-[300px]" />
             )}
           </div>
         </div>

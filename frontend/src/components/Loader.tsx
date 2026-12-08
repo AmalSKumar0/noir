@@ -18,7 +18,7 @@ export default function Loader({ onComplete }: { onComplete?: () => void; key?: 
       transition={{ duration: 0.4, ease: "easeInOut" }}
       className="fixed inset-0 z-[100] bg-black flex items-center justify-center pointer-events-none"
     >
-      <div className="flex flex-col text-white font-bold leading-[0.8] tracking-tighter" style={{ fontSize: '96px' }}>
+      <div className="flex flex-col text-ink font-bold leading-[0.8] tracking-tighter" style={{ fontSize: '96px' }}>
         <div className="relative">
           <motion.div 
             initial={{ scaleX: 0, originX: 0 }}

@@ -151,27 +151,27 @@ export default function CliDownloadPage() {
         {/* Glow backdrop */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[280px] bg-violet-600/15 rounded-full blur-[110px] pointer-events-none -z-10" />
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-300 text-xs font-mono mb-4 shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-violet-400 animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-tone-violet text-xs font-mono mb-4 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-tone-violet animate-pulse" />
           <span>Go Native Engine v2.0 • Zero Dependencies</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-3">
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-ink mb-3">
           Download & Install <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-emerald-400">Noir CLI Agent</span>
         </h1>
         
-        <p className="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-muted text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Statically compiled Go binary for sub-8ms startup latency and native chaos engineering telemetry. 
           Install directly into your system PATH with a single command.
         </p>
 
         {/* Auto-detected OS Pill */}
-        <div className="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-300">
+        <div className="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-panel/80 border border-line text-xs text-secondary">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span className="text-zinc-500">Detected System:</span>
-          <span className="font-semibold text-emerald-400">{detectedOs}</span>
-          <span className="text-zinc-600">|</span>
-          <span className="text-zinc-400">Pre-selected optimal architecture</span>
+          <span className="text-muted">Detected System:</span>
+          <span className="font-semibold text-tone-emerald">{detectedOs}</span>
+          <span className="text-muted">|</span>
+          <span className="text-muted">Pre-selected optimal architecture</span>
         </div>
       </div>
 
@@ -179,20 +179,20 @@ export default function CliDownloadPage() {
           2. PLATFORM TABS
          ========================================================================= */}
       <div className="flex justify-center">
-        <div className="inline-flex p-1.5 rounded-xl bg-zinc-950/90 border border-zinc-800 shadow-xl gap-1">
+        <div className="inline-flex p-1.5 rounded-xl bg-panel/90 border border-line shadow-xl gap-1">
           <button
             type="button"
             onClick={() => setPlatform('linux')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               platform === 'linux'
                 ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-900/30 font-semibold'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                : 'text-muted hover:text-ink hover:bg-panel'
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
             <span>Linux & WSL</span>
             {detectedOs === 'Linux' && (
-              <span className="ml-1 px-1.5 py-0.2 rounded text-[10px] bg-white/20 text-white">Default</span>
+              <span className="ml-1 px-1.5 py-0.2 rounded text-[10px] bg-white/20 text-ink">Default</span>
             )}
           </button>
 
@@ -202,13 +202,13 @@ export default function CliDownloadPage() {
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               platform === 'windows'
                 ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-900/30 font-semibold'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                : 'text-muted hover:text-ink hover:bg-panel'
             }`}
           >
             <Monitor className="w-3.5 h-3.5" />
             <span>Windows (PowerShell)</span>
             {detectedOs === 'Windows' && (
-              <span className="ml-1 px-1.5 py-0.2 rounded text-[10px] bg-white/20 text-white">Default</span>
+              <span className="ml-1 px-1.5 py-0.2 rounded text-[10px] bg-white/20 text-ink">Default</span>
             )}
           </button>
 
@@ -218,13 +218,13 @@ export default function CliDownloadPage() {
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               platform === 'darwin'
                 ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-900/30 font-semibold'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                : 'text-muted hover:text-ink hover:bg-panel'
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
             <span>macOS</span>
             {detectedOs === 'macOS' && (
-              <span className="ml-1 px-1.5 py-0.2 rounded text-[10px] bg-white/20 text-white">Default</span>
+              <span className="ml-1 px-1.5 py-0.2 rounded text-[10px] bg-white/20 text-ink">Default</span>
             )}
           </button>
 
@@ -234,7 +234,7 @@ export default function CliDownloadPage() {
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               platform === 'all'
                 ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-900/30 font-semibold'
-                : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                : 'text-muted hover:text-ink hover:bg-panel'
             }`}
           >
             <HardDrive className="w-3.5 h-3.5" />
@@ -257,18 +257,18 @@ export default function CliDownloadPage() {
             className="space-y-6"
           >
             {/* Primary Automated Install Box */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0F111A] to-[#0A0C13] border border-violet-500/20 p-6 sm:p-8 shadow-2xl">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-panel to-inset border border-violet-500/20 p-6 sm:p-8 shadow-2xl">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-line">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/25 text-tone-emerald font-semibold">
                       RECOMMENDED
                     </span>
-                    <span className="text-xs text-zinc-400">Linux (Ubuntu, Debian, Fedora, Arch, Alpine, WSL)</span>
+                    <span className="text-xs text-muted">Linux (Ubuntu, Debian, Fedora, Arch, Alpine, WSL)</span>
                   </div>
-                  <h2 className="text-xl font-bold text-white mt-1">One-Line Automated Installation</h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Downloads architecture binary, marks executable (<code className="text-violet-300">chmod +x</code>), and installs directly to <code className="text-emerald-400">/usr/local/bin/noir</code>.
+                  <h2 className="text-xl font-bold text-ink mt-1">One-Line Automated Installation</h2>
+                  <p className="text-xs text-muted mt-0.5">
+                    Downloads architecture binary, marks executable (<code className="text-tone-violet">chmod +x</code>), and installs directly to <code className="text-tone-emerald">/usr/local/bin/noir</code>.
                   </p>
                 </div>
                 
@@ -284,15 +284,15 @@ export default function CliDownloadPage() {
 
               {/* Terminal Code Block */}
               <div className="mt-5">
-                <div className="flex items-center justify-between text-xs text-zinc-400 mb-2">
-                  <span className="font-mono text-[11px] text-zinc-500">Run in your terminal (bash/zsh):</span>
-                  <span className="text-[11px] text-zinc-500">No root required (auto-prompts sudo if needed)</span>
+                <div className="flex items-center justify-between text-xs text-muted mb-2">
+                  <span className="font-mono text-[11px] text-muted">Run in your terminal (bash/zsh):</span>
+                  <span className="text-[11px] text-muted">No root required (auto-prompts sudo if needed)</span>
                 </div>
                 
-                <div className="relative group rounded-xl bg-black/80 border border-zinc-800 p-4 font-mono text-xs text-zinc-200 overflow-x-auto flex items-center justify-between gap-4">
+                <div className="relative group rounded-xl bg-inset border border-line p-4 font-mono text-xs text-ink overflow-x-auto flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-emerald-400 select-none">$</span>
-                    <span className="text-zinc-100 select-all font-semibold tracking-wide">
+                    <span className="text-tone-emerald select-none">$</span>
+                    <span className="text-ink select-all font-semibold tracking-wide">
                       {linuxInstallCmd}
                     </span>
                   </div>
@@ -300,13 +300,13 @@ export default function CliDownloadPage() {
                   <button
                     type="button"
                     onClick={() => copyToClipboard(linuxInstallCmd, 'linux-cmd')}
-                    className="p-2 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-sans"
+                    className="p-2 rounded-lg bg-inset/80 hover:bg-zinc-700 text-secondary hover:text-ink transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-sans"
                     title="Copy command"
                   >
                     {copiedKey === 'linux-cmd' ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400 font-medium">Copied!</span>
+                        <Check className="w-3.5 h-3.5 text-tone-emerald" />
+                        <span className="text-tone-emerald font-medium">Copied!</span>
                       </>
                     ) : (
                       <>
@@ -319,21 +319,21 @@ export default function CliDownloadPage() {
               </div>
 
               {/* Alternative Manual Commands */}
-              <div className="mt-5 pt-4 border-t border-zinc-800/80">
-                <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
-                  <Code2 className="w-3.5 h-3.5 text-violet-400" />
+              <div className="mt-5 pt-4 border-t border-line">
+                <div className="text-xs font-medium text-muted mb-2 flex items-center gap-1.5">
+                  <Code2 className="w-3.5 h-3.5 text-tone-violet" />
                   <span>Alternative manual install using curl:</span>
                 </div>
-                <div className="rounded-xl bg-zinc-950 border border-zinc-800/80 p-3 font-mono text-[11px] text-zinc-300 overflow-x-auto flex items-center justify-between gap-3">
+                <div className="rounded-xl bg-panel border border-line p-3 font-mono text-[11px] text-secondary overflow-x-auto flex items-center justify-between gap-3">
                   <code>
                     curl -fsSL {baseUrl || defaultAppUrl}/downloads/noir-linux-amd64 -o noir && chmod +x noir && sudo mv noir /usr/local/bin/
                   </code>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(`curl -fsSL ${baseUrl || defaultAppUrl}/downloads/noir-linux-amd64 -o noir && chmod +x noir && sudo mv noir /usr/local/bin/`, 'linux-manual')}
-                    className="p-1.5 rounded hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors shrink-0"
+                    className="p-1.5 rounded hover:bg-inset text-muted hover:text-ink transition-colors shrink-0"
                   >
-                    {copiedKey === 'linux-manual' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedKey === 'linux-manual' ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
@@ -351,18 +351,18 @@ export default function CliDownloadPage() {
             className="space-y-6"
           >
             {/* Windows Automated Install Box */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0F111A] to-[#0A0C13] border border-blue-500/20 p-6 sm:p-8 shadow-2xl">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-panel to-inset border border-blue-500/20 p-6 sm:p-8 shadow-2xl">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-line">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 border border-blue-500/25 text-blue-400 font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 border border-blue-500/25 text-tone-blue font-semibold">
                       WINDOWS NATIVE
                     </span>
-                    <span className="text-xs text-zinc-400">Windows 10, 11, Server (PowerShell 5.1+)</span>
+                    <span className="text-xs text-muted">Windows 10, 11, Server (PowerShell 5.1+)</span>
                   </div>
-                  <h2 className="text-xl font-bold text-white mt-1">One-Line PowerShell Direct Installer</h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Downloads <code className="text-blue-300">noir.exe</code> to <code className="text-blue-300">%USERPROFILE%\.noir\bin</code> and automatically registers it to your User <code className="text-emerald-400">PATH</code>.
+                  <h2 className="text-xl font-bold text-ink mt-1">One-Line PowerShell Direct Installer</h2>
+                  <p className="text-xs text-muted mt-0.5">
+                    Downloads <code className="text-tone-blue">noir.exe</code> to <code className="text-tone-blue">%USERPROFILE%\.noir\bin</code> and automatically registers it to your User <code className="text-tone-emerald">PATH</code>.
                   </p>
                 </div>
                 
@@ -378,15 +378,15 @@ export default function CliDownloadPage() {
 
               {/* Terminal Code Block */}
               <div className="mt-5">
-                <div className="flex items-center justify-between text-xs text-zinc-400 mb-2">
-                  <span className="font-mono text-[11px] text-zinc-500">Run in Windows PowerShell (or Terminal):</span>
-                  <span className="text-[11px] text-zinc-500">Auto-adds to PATH environment variable</span>
+                <div className="flex items-center justify-between text-xs text-muted mb-2">
+                  <span className="font-mono text-[11px] text-muted">Run in Windows PowerShell (or Terminal):</span>
+                  <span className="text-[11px] text-muted">Auto-adds to PATH environment variable</span>
                 </div>
                 
-                <div className="relative group rounded-xl bg-black/80 border border-zinc-800 p-4 font-mono text-xs text-zinc-200 overflow-x-auto flex items-center justify-between gap-4">
+                <div className="relative group rounded-xl bg-inset border border-line p-4 font-mono text-xs text-ink overflow-x-auto flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-blue-400 select-none">PS&gt;</span>
-                    <span className="text-zinc-100 select-all font-semibold tracking-wide">
+                    <span className="text-tone-blue select-none">PS&gt;</span>
+                    <span className="text-ink select-all font-semibold tracking-wide">
                       {windowsInstallCmd}
                     </span>
                   </div>
@@ -394,13 +394,13 @@ export default function CliDownloadPage() {
                   <button
                     type="button"
                     onClick={() => copyToClipboard(windowsInstallCmd, 'win-cmd')}
-                    className="p-2 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-sans"
+                    className="p-2 rounded-lg bg-inset/80 hover:bg-zinc-700 text-secondary hover:text-ink transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-sans"
                     title="Copy command"
                   >
                     {copiedKey === 'win-cmd' ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400 font-medium">Copied!</span>
+                        <Check className="w-3.5 h-3.5 text-tone-emerald" />
+                        <span className="text-tone-emerald font-medium">Copied!</span>
                       </>
                     ) : (
                       <>
@@ -413,15 +413,15 @@ export default function CliDownloadPage() {
               </div>
 
               {/* Manual Windows Steps */}
-              <div className="mt-5 pt-4 border-t border-zinc-800/80">
-                <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
-                  <Code2 className="w-3.5 h-3.5 text-blue-400" />
+              <div className="mt-5 pt-4 border-t border-line">
+                <div className="text-xs font-medium text-muted mb-2 flex items-center gap-1.5">
+                  <Code2 className="w-3.5 h-3.5 text-tone-blue" />
                   <span>Alternative manual download & placement:</span>
                 </div>
-                <div className="rounded-xl bg-zinc-950 border border-zinc-800/80 p-3 font-mono text-[11px] text-zinc-300 overflow-x-auto space-y-1">
-                  <div className="text-zinc-500"># 1. Download noir-windows-amd64.exe and rename to noir.exe</div>
-                  <div className="text-zinc-500"># 2. Move to C:\Windows\System32 or any folder in your PATH</div>
-                  <div className="text-zinc-200">Invoke-WebRequest -Uri "{baseUrl || defaultAppUrl}/downloads/noir-windows-amd64.exe" -OutFile "$HOME\noir.exe"</div>
+                <div className="rounded-xl bg-panel border border-line p-3 font-mono text-[11px] text-secondary overflow-x-auto space-y-1">
+                  <div className="text-muted"># 1. Download noir-windows-amd64.exe and rename to noir.exe</div>
+                  <div className="text-muted"># 2. Move to C:\Windows\System32 or any folder in your PATH</div>
+                  <div className="text-ink">Invoke-WebRequest -Uri "{baseUrl || defaultAppUrl}/downloads/noir-windows-amd64.exe" -OutFile "$HOME\noir.exe"</div>
                 </div>
               </div>
             </div>
@@ -438,18 +438,18 @@ export default function CliDownloadPage() {
             className="space-y-6"
           >
             {/* macOS Automated Install Box */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0F111A] to-[#0A0C13] border border-emerald-500/20 p-6 sm:p-8 shadow-2xl">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-panel to-inset border border-emerald-500/20 p-6 sm:p-8 shadow-2xl">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-line">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/25 text-tone-emerald font-semibold">
                       MACOS NATIVE
                     </span>
-                    <span className="text-xs text-zinc-400">macOS 12+ (Apple Silicon M1/M2/M3/M4 & Intel x86)</span>
+                    <span className="text-xs text-muted">macOS 12+ (Apple Silicon M1/M2/M3/M4 & Intel x86)</span>
                   </div>
-                  <h2 className="text-xl font-bold text-white mt-1">One-Line Terminal Direct Installer</h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Automatically detects Apple Silicon vs Intel and links <code className="text-emerald-400">noir</code> into <code className="text-emerald-400">/usr/local/bin</code>.
+                  <h2 className="text-xl font-bold text-ink mt-1">One-Line Terminal Direct Installer</h2>
+                  <p className="text-xs text-muted mt-0.5">
+                    Automatically detects Apple Silicon vs Intel and links <code className="text-tone-emerald">noir</code> into <code className="text-tone-emerald">/usr/local/bin</code>.
                   </p>
                 </div>
                 
@@ -457,7 +457,7 @@ export default function CliDownloadPage() {
                   <a
                     href="/downloads/noir-darwin-arm64"
                     download="noir"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-all"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-inset hover:bg-zinc-700 text-ink text-xs font-medium transition-all"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Apple Silicon</span>
@@ -465,7 +465,7 @@ export default function CliDownloadPage() {
                   <a
                     href="/downloads/noir-darwin-amd64"
                     download="noir"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-all"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-inset hover:bg-zinc-700 text-ink text-xs font-medium transition-all"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Intel</span>
@@ -475,15 +475,15 @@ export default function CliDownloadPage() {
 
               {/* Terminal Code Block */}
               <div className="mt-5">
-                <div className="flex items-center justify-between text-xs text-zinc-400 mb-2">
-                  <span className="font-mono text-[11px] text-zinc-500">Run in Terminal.app or iTerm:</span>
-                  <span className="text-[11px] text-zinc-500">Auto-detects M-series vs Intel</span>
+                <div className="flex items-center justify-between text-xs text-muted mb-2">
+                  <span className="font-mono text-[11px] text-muted">Run in Terminal.app or iTerm:</span>
+                  <span className="text-[11px] text-muted">Auto-detects M-series vs Intel</span>
                 </div>
                 
-                <div className="relative group rounded-xl bg-black/80 border border-zinc-800 p-4 font-mono text-xs text-zinc-200 overflow-x-auto flex items-center justify-between gap-4">
+                <div className="relative group rounded-xl bg-inset border border-line p-4 font-mono text-xs text-ink overflow-x-auto flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-emerald-400 select-none">$</span>
-                    <span className="text-zinc-100 select-all font-semibold tracking-wide">
+                    <span className="text-tone-emerald select-none">$</span>
+                    <span className="text-ink select-all font-semibold tracking-wide">
                       {macInstallCmd}
                     </span>
                   </div>
@@ -491,13 +491,13 @@ export default function CliDownloadPage() {
                   <button
                     type="button"
                     onClick={() => copyToClipboard(macInstallCmd, 'mac-cmd')}
-                    className="p-2 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-sans"
+                    className="p-2 rounded-lg bg-inset/80 hover:bg-zinc-700 text-secondary hover:text-ink transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-sans"
                     title="Copy command"
                   >
                     {copiedKey === 'mac-cmd' ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400 font-medium">Copied!</span>
+                        <Check className="w-3.5 h-3.5 text-tone-emerald" />
+                        <span className="text-tone-emerald font-medium">Copied!</span>
                       </>
                     ) : (
                       <>
@@ -522,8 +522,8 @@ export default function CliDownloadPage() {
             className="space-y-4"
           >
             <div className="text-center pb-2">
-              <h2 className="text-xl font-bold text-white">All Pre-compiled Standalone Binaries</h2>
-              <p className="text-xs text-zinc-400 mt-1">Download raw static binaries for custom deployment, containers, or offline systems.</p>
+              <h2 className="text-xl font-bold text-ink">All Pre-compiled Standalone Binaries</h2>
+              <p className="text-xs text-muted mt-1">Download raw static binaries for custom deployment, containers, or offline systems.</p>
             </div>
           </motion.div>
         )}
@@ -532,16 +532,16 @@ export default function CliDownloadPage() {
       {/* =========================================================================
           4. DIRECT BINARY DOWNLOAD CARDS TABLE
          ========================================================================= */}
-      <div className="rounded-2xl bg-[#0C0E16] border border-zinc-800/90 overflow-hidden shadow-xl">
-        <div className="p-4 sm:p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60">
+      <div className="rounded-2xl bg-panel border border-line overflow-hidden shadow-xl">
+        <div className="p-4 sm:p-5 border-b border-line flex items-center justify-between bg-panel/60">
           <div>
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <HardDrive className="w-4 h-4 text-violet-400" />
+            <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+              <HardDrive className="w-4 h-4 text-tone-violet" />
               <span>Direct Executable Downloads</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">Statically linked native binaries with zero external runtime dependencies.</p>
+            <p className="text-xs text-muted mt-0.5">Statically linked native binaries with zero external runtime dependencies.</p>
           </div>
-          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">
+          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-panel border border-line text-secondary">
             v2.0.0 (Go 1.24)
           </span>
         </div>
@@ -550,29 +550,29 @@ export default function CliDownloadPage() {
           {BINARIES.map((bin) => (
             <div 
               key={bin.filename} 
-              className="p-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-900/30 transition-colors"
+              className="p-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-panel/30 transition-colors"
             >
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 shrink-0 mt-0.5 sm:mt-0">
+                <div className="p-2.5 rounded-xl bg-panel border border-line shrink-0 mt-0.5 sm:mt-0">
                   {bin.platform === 'Windows' ? (
-                    <Monitor className="w-5 h-5 text-blue-400" />
+                    <Monitor className="w-5 h-5 text-tone-blue" />
                   ) : bin.platform === 'macOS' ? (
-                    <Cpu className="w-5 h-5 text-emerald-400" />
+                    <Cpu className="w-5 h-5 text-tone-emerald" />
                   ) : (
-                    <Terminal className="w-5 h-5 text-violet-400" />
+                    <Terminal className="w-5 h-5 text-tone-violet" />
                   )}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-white">{bin.name}</span>
-                    <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-zinc-800 text-zinc-300">
+                    <span className="text-sm font-semibold text-ink">{bin.name}</span>
+                    <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-inset text-secondary">
                       {bin.arch}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-zinc-400 mt-1 font-mono">
-                    <span className="text-zinc-500">File: <code className="text-zinc-300">{bin.filename}</code></span>
+                  <div className="flex items-center gap-3 text-xs text-muted mt-1 font-mono">
+                    <span className="text-muted">File: <code className="text-secondary">{bin.filename}</code></span>
                     <span>•</span>
-                    <span className="text-zinc-500">Size: <span className="text-emerald-400">{bin.size}</span></span>
+                    <span className="text-muted">Size: <span className="text-tone-emerald">{bin.size}</span></span>
                   </div>
                 </div>
               </div>
@@ -582,17 +582,17 @@ export default function CliDownloadPage() {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(bin.sha256, `sha-${bin.filename}`)}
-                  className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-400 hover:text-zinc-200 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-panel hover:bg-inset border border-line text-[11px] font-mono text-muted hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer"
                   title="Copy SHA-256 Checksum"
                 >
                   {copiedKey === `sha-${bin.filename}` ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400">SHA Copied</span>
+                      <Check className="w-3 h-3 text-tone-emerald" />
+                      <span className="text-tone-emerald">SHA Copied</span>
                     </>
                   ) : (
                     <>
-                      <ShieldCheck className="w-3 h-3 text-zinc-500" />
+                      <ShieldCheck className="w-3 h-3 text-muted" />
                       <span>SHA-256</span>
                     </>
                   )}
@@ -616,107 +616,107 @@ export default function CliDownloadPage() {
       {/* =========================================================================
           5. STEP-BY-STEP QUICKSTART GUIDE
          ========================================================================= */}
-      <div className="rounded-2xl bg-[#0C0E16] border border-zinc-800/90 p-6 sm:p-8">
+      <div className="rounded-2xl bg-panel border border-line p-6 sm:p-8">
         <div className="text-center max-w-xl mx-auto mb-8">
-          <h3 className="text-xl font-bold text-white">Next Steps: Verify & Connect</h3>
-          <p className="text-xs text-zinc-400 mt-1">
+          <h3 className="text-xl font-bold text-ink">Next Steps: Verify & Connect</h3>
+          <p className="text-xs text-muted mt-1">
             After installing Noir CLI, pair your workspace directory with your cloud dashboard in under 30 seconds.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {/* Step 1 */}
-          <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 space-y-2.5 relative">
+          <div className="p-4 rounded-xl bg-panel/80 border border-line space-y-2.5 relative">
             <div className="flex items-center justify-between">
-              <span className="w-6 h-6 rounded-full bg-violet-600/20 border border-violet-500/30 text-violet-300 text-xs font-mono font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-violet-600/20 border border-violet-500/30 text-tone-violet text-xs font-mono font-bold flex items-center justify-center">
                 1
               </span>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase">Verification</span>
+              <span className="text-[10px] font-mono text-muted uppercase">Verification</span>
             </div>
-            <h4 className="text-xs font-semibold text-white">Run Diagnostics</h4>
-            <p className="text-[11px] text-zinc-400 leading-relaxed">
+            <h4 className="text-xs font-semibold text-ink">Run Diagnostics</h4>
+            <p className="text-[11px] text-muted leading-relaxed">
               Verifies Docker daemon status, backend latency, and stored credentials.
             </p>
-            <div className="p-2 rounded-lg bg-black border border-zinc-900 font-mono text-[11px] text-violet-300 flex items-center justify-between">
+            <div className="p-2 rounded-lg bg-inset border border-line font-mono text-[11px] text-tone-violet flex items-center justify-between">
               <code>noir doctor</code>
               <button 
                 type="button" 
                 onClick={() => copyToClipboard('noir doctor', 'step-1')}
-                className="hover:text-white"
+                className="hover:text-ink"
               >
-                {copiedKey === 'step-1' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedKey === 'step-1' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
               </button>
             </div>
           </div>
 
           {/* Step 2 */}
-          <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 space-y-2.5 relative">
+          <div className="p-4 rounded-xl bg-panel/80 border border-line space-y-2.5 relative">
             <div className="flex items-center justify-between">
-              <span className="w-6 h-6 rounded-full bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-indigo-600/20 border border-indigo-500/30 text-tone-indigo text-xs font-mono font-bold flex items-center justify-center">
                 2
               </span>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase">Authentication</span>
+              <span className="text-[10px] font-mono text-muted uppercase">Authentication</span>
             </div>
-            <h4 className="text-xs font-semibold text-white">Login Developer Account</h4>
-            <p className="text-[11px] text-zinc-400 leading-relaxed">
+            <h4 className="text-xs font-semibold text-ink">Login Developer Account</h4>
+            <p className="text-[11px] text-muted leading-relaxed">
               Securely stores JWT authentication tokens in your local OS Keyring.
             </p>
-            <div className="p-2 rounded-lg bg-black border border-zinc-900 font-mono text-[11px] text-indigo-300 flex items-center justify-between">
+            <div className="p-2 rounded-lg bg-inset border border-line font-mono text-[11px] text-tone-indigo flex items-center justify-between">
               <code>noir login</code>
               <button 
                 type="button" 
                 onClick={() => copyToClipboard('noir login', 'step-2')}
-                className="hover:text-white"
+                className="hover:text-ink"
               >
-                {copiedKey === 'step-2' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedKey === 'step-2' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
               </button>
             </div>
           </div>
 
           {/* Step 3 */}
-          <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 space-y-2.5 relative">
+          <div className="p-4 rounded-xl bg-panel/80 border border-line space-y-2.5 relative">
             <div className="flex items-center justify-between">
-              <span className="w-6 h-6 rounded-full bg-blue-600/20 border border-blue-500/30 text-blue-300 text-xs font-mono font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-blue-600/20 border border-blue-500/30 text-tone-blue text-xs font-mono font-bold flex items-center justify-center">
                 3
               </span>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase">Pair Workspace</span>
+              <span className="text-[10px] font-mono text-muted uppercase">Pair Workspace</span>
             </div>
-            <h4 className="text-xs font-semibold text-white">Link Project Code</h4>
-            <p className="text-[11px] text-zinc-400 leading-relaxed">
+            <h4 className="text-xs font-semibold text-ink">Link Project Code</h4>
+            <p className="text-[11px] text-muted leading-relaxed">
               Connects your repo folder using the code shown in your dashboard.
             </p>
-            <div className="p-2 rounded-lg bg-black border border-zinc-900 font-mono text-[11px] text-blue-300 flex items-center justify-between">
+            <div className="p-2 rounded-lg bg-inset border border-line font-mono text-[11px] text-tone-blue flex items-center justify-between">
               <code>noir connect &lt;CODE&gt;</code>
               <button 
                 type="button" 
                 onClick={() => copyToClipboard('noir connect NR-XXXX', 'step-3')}
-                className="hover:text-white"
+                className="hover:text-ink"
               >
-                {copiedKey === 'step-3' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedKey === 'step-3' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
               </button>
             </div>
           </div>
 
           {/* Step 4 */}
-          <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 space-y-2.5 relative">
+          <div className="p-4 rounded-xl bg-panel/80 border border-line space-y-2.5 relative">
             <div className="flex items-center justify-between">
-              <span className="w-6 h-6 rounded-full bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-emerald-600/20 border border-emerald-500/30 text-tone-emerald text-xs font-mono font-bold flex items-center justify-center">
                 4
               </span>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase">Execute Chaos</span>
+              <span className="text-[10px] font-mono text-muted uppercase">Execute Chaos</span>
             </div>
-            <h4 className="text-xs font-semibold text-white">Run Container Tests</h4>
-            <p className="text-[11px] text-zinc-400 leading-relaxed">
+            <h4 className="text-xs font-semibold text-ink">Run Container Tests</h4>
+            <p className="text-[11px] text-muted leading-relaxed">
               Injects faults and streams live test & reliability telemetry to WebSockets.
             </p>
-            <div className="p-2 rounded-lg bg-black border border-zinc-900 font-mono text-[11px] text-emerald-300 flex items-center justify-between">
+            <div className="p-2 rounded-lg bg-inset border border-line font-mono text-[11px] text-tone-emerald flex items-center justify-between">
               <code>noir run</code>
               <button 
                 type="button" 
                 onClick={() => copyToClipboard('noir run', 'step-4')}
-                className="hover:text-white"
+                className="hover:text-ink"
               >
-                {copiedKey === 'step-4' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedKey === 'step-4' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
               </button>
             </div>
           </div>
@@ -726,18 +726,18 @@ export default function CliDownloadPage() {
       {/* =========================================================================
           6. ARCHITECTURE COMPARISON (GO NATIVE VS PYTHON)
          ========================================================================= */}
-      <div className="rounded-2xl bg-gradient-to-b from-[#0F111C] to-[#0A0B12] border border-zinc-800 p-6 sm:p-8">
+      <div className="rounded-2xl bg-gradient-to-b from-panel to-inset border border-line p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono bg-violet-500/10 text-violet-300 border border-violet-500/25 mb-1.5">
-              <Zap className="w-3 h-3 text-violet-400" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono bg-violet-500/10 text-tone-violet border border-violet-500/25 mb-1.5">
+              <Zap className="w-3 h-3 text-tone-violet" />
               <span>Benchmark Evolution</span>
             </div>
-            <h3 className="text-lg font-bold text-white">Why We Rewrote Noir CLI in Pure Go</h3>
+            <h3 className="text-lg font-bold text-ink">Why We Rewrote Noir CLI in Pure Go</h3>
           </div>
           <Link
             to="/quickstart"
-            className="text-xs font-semibold text-violet-400 hover:text-violet-300 inline-flex items-center gap-1"
+            className="text-xs font-semibold text-tone-violet hover:text-tone-violet inline-flex items-center gap-1"
           >
             <span>View Architecture Decision Record</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -745,35 +745,35 @@ export default function CliDownloadPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800">
-            <span className="text-[10px] font-mono uppercase text-zinc-500">Startup Latency</span>
+          <div className="p-4 rounded-xl bg-panel/70 border border-line">
+            <span className="text-[10px] font-mono uppercase text-muted">Startup Latency</span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-emerald-400">&lt; 8 ms</span>
-              <span className="text-xs text-zinc-500 line-through">650 ms</span>
+              <span className="text-2xl font-bold text-tone-emerald">&lt; 8 ms</span>
+              <span className="text-xs text-muted line-through">650 ms</span>
             </div>
-            <p className="text-[11px] text-zinc-400 mt-2">
+            <p className="text-[11px] text-muted mt-2">
               Instantaneous CLI execution. Statically linked machine code avoids Python interpreter boot overhead.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800">
-            <span className="text-[10px] font-mono uppercase text-zinc-500">Memory Footprint (RSS)</span>
+          <div className="p-4 rounded-xl bg-panel/70 border border-line">
+            <span className="text-[10px] font-mono uppercase text-muted">Memory Footprint (RSS)</span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-emerald-400">~9.2 MB</span>
-              <span className="text-xs text-zinc-500 line-through">65 MB</span>
+              <span className="text-2xl font-bold text-tone-emerald">~9.2 MB</span>
+              <span className="text-xs text-muted line-through">65 MB</span>
             </div>
-            <p className="text-[11px] text-zinc-400 mt-2">
+            <p className="text-[11px] text-muted mt-2">
               Zero virtual environment or pip memory overhead. Perfect for low-resource CI runners.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800">
-            <span className="text-[10px] font-mono uppercase text-zinc-500">Host Dependencies</span>
+          <div className="p-4 rounded-xl bg-panel/70 border border-line">
+            <span className="text-[10px] font-mono uppercase text-muted">Host Dependencies</span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold text-violet-400">0 Packages</span>
-              <span className="text-xs text-zinc-500">Python 3.10+</span>
+              <span className="text-2xl font-bold text-tone-violet">0 Packages</span>
+              <span className="text-xs text-muted">Python 3.10+</span>
             </div>
-            <p className="text-[11px] text-zinc-400 mt-2">
+            <p className="text-[11px] text-muted mt-2">
               Requires no Python, Pip, Wheel, or C compilers installed on developer workstations.
             </p>
           </div>
@@ -783,9 +783,9 @@ export default function CliDownloadPage() {
       {/* =========================================================================
           7. TROUBLESHOOTING & FAQ ACCORDION
          ========================================================================= */}
-      <div className="rounded-2xl bg-[#0C0E16] border border-zinc-800/90 p-6 sm:p-8 space-y-4">
-        <h3 className="text-base font-bold text-white flex items-center gap-2">
-          <HelpCircle className="w-4 h-4 text-violet-400" />
+      <div className="rounded-2xl bg-panel border border-line p-6 sm:p-8 space-y-4">
+        <h3 className="text-base font-bold text-ink flex items-center gap-2">
+          <HelpCircle className="w-4 h-4 text-tone-violet" />
           <span>Troubleshooting & Installation FAQ</span>
         </h3>
 
@@ -814,19 +814,19 @@ export default function CliDownloadPage() {
           ].map((faq, index) => (
             <div 
               key={index} 
-              className="rounded-xl bg-zinc-950/60 border border-zinc-800/70 overflow-hidden"
+              className="rounded-xl bg-panel/60 border border-line overflow-hidden"
             >
               <button
                 type="button"
                 onClick={() => setActiveFaq(activeFaq === index ? null : index)}
-                className="w-full p-3.5 sm:px-4 text-left flex items-center justify-between text-xs font-semibold text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                className="w-full p-3.5 sm:px-4 text-left flex items-center justify-between text-xs font-semibold text-ink hover:text-ink transition-colors cursor-pointer"
               >
                 <span>{faq.q}</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-zinc-500 transition-transform ${activeFaq === index ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-muted transition-transform ${activeFaq === index ? 'rotate-180' : ''}`} />
               </button>
               
               {activeFaq === index && (
-                <div className="px-4 pb-3.5 text-xs text-zinc-400 border-t border-zinc-800/50 pt-2.5 font-mono leading-relaxed bg-black/30">
+                <div className="px-4 pb-3.5 text-xs text-muted border-t border-line pt-2.5 font-mono leading-relaxed bg-inset">
                   {faq.a}
                 </div>
               )}
@@ -848,7 +848,7 @@ export default function CliDownloadPage() {
 
   // Public visitor view: render inside standard Navbar and Footer
   return (
-    <main className="min-h-screen bg-[#07060B] text-white font-sans relative selection:bg-violet-500/30">
+    <main className="min-h-screen bg-panel text-ink font-sans relative selection:bg-violet-500/30">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
       <div className="pt-20 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto">
         {content}

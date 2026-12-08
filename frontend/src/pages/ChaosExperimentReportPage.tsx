@@ -305,12 +305,12 @@ function formatParamsSummary(type: string, params: Record<string, any> = {}): st
 
 function getScoreGradeColor(grade: string | null): string {
   switch (grade?.toUpperCase()) {
-    case 'A': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
-    case 'B': return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30';
-    case 'C': return 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+    case 'A': return 'text-tone-emerald bg-emerald-500/10 border-emerald-500/30';
+    case 'B': return 'text-tone-cyan bg-cyan-500/10 border-cyan-500/30';
+    case 'C': return 'text-tone-amber bg-amber-500/10 border-amber-500/30';
     case 'D':
-    case 'F': return 'text-rose-400 bg-rose-500/10 border-rose-500/30';
-    default: return 'text-zinc-400 bg-zinc-800/40 border-zinc-700/40';
+    case 'F': return 'text-tone-rose bg-rose-500/10 border-rose-500/30';
+    default: return 'text-muted bg-inset/40 border-line';
   }
 }
 
@@ -319,25 +319,25 @@ function getVerdictBadge(verdict: string): { label: string; color: string; icon:
     case 'VALIDATED':
       return {
         label: 'VALIDATED',
-        color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+        color: 'text-tone-emerald bg-emerald-500/10 border-emerald-500/30',
         icon: <CheckCircle2 className="w-3.5 h-3.5" />
       };
     case 'PARTIALLY VALIDATED':
       return {
         label: 'PARTIALLY VALIDATED',
-        color: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+        color: 'text-tone-amber bg-amber-500/10 border-amber-500/30',
         icon: <AlertTriangle className="w-3.5 h-3.5" />
       };
     case 'VIOLATED':
       return {
         label: 'VIOLATED',
-        color: 'text-rose-400 bg-rose-500/10 border-rose-500/30',
+        color: 'text-tone-rose bg-rose-500/10 border-rose-500/30',
         icon: <XCircle className="w-3.5 h-3.5" />
       };
     default:
       return {
         label: 'INCONCLUSIVE',
-        color: 'text-zinc-400 bg-zinc-800/40 border-zinc-700/40',
+        color: 'text-muted bg-inset/40 border-line',
         icon: <HelpCircle className="w-3.5 h-3.5" />
       };
   }
@@ -733,20 +733,20 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
         {/* ===================================================================
             PROJECT IDENTITY & SUBNAVIGATION
         ==================================================================== */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-4 no-print">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line pb-4 no-print">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">
+              <span className="text-xs font-mono uppercase tracking-wider text-tone-cyan font-semibold">
                 Project Resilience Analysis
               </span>
-              <span className="text-zinc-600">•</span>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-muted">•</span>
+              <span className="text-xs font-mono text-muted">
                 Experiment #{experimentId}
               </span>
             </div>
             
             <div className="flex items-center gap-3 mt-1">
-              <h1 className="text-2xl font-bold tracking-tight text-zinc-100 font-sans">
+              <h1 className="text-2xl font-bold tracking-tight text-ink font-sans">
                 {project?.title || 'Chaos Engineering Report'}
               </h1>
               {project?.connection_code && (
@@ -754,46 +754,46 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                   type="button"
                   onClick={handleCopyCode}
                   title="Copy project connection code"
-                  className="h-6 px-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-[11px] font-mono text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-6 px-2 rounded bg-panel border border-line hover:border-line text-[11px] font-mono text-muted hover:text-ink flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>{project.connection_code}</span>
-                  {isCopied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {isCopied ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                 </button>
               )}
             </div>
-            <p className="text-xs text-zinc-400 font-mono mt-0.5">
+            <p className="text-xs text-muted font-mono mt-0.5">
               Forensic single-run resilience and failure telemetry inspection
             </p>
           </div>
 
           {/* Sub-Navigation Strip */}
-          <div className="flex items-center gap-1 bg-zinc-900/90 border border-zinc-800 p-1 rounded-lg text-xs font-medium self-start md:self-auto">
+          <div className="flex items-center gap-1 bg-panel/90 border border-line p-1 rounded-lg text-xs font-medium self-start md:self-auto">
             <Link
               to={`${basePrefix}/projects/${projectId}`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors"
             >
               Overview
             </Link>
             <Link
               to={`${basePrefix}/projects/${projectId}/analytics`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors"
             >
               Experiments
             </Link>
             <Link
               to={`${basePrefix}/projects/${projectId}?tab=faults`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors flex items-center gap-1"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors flex items-center gap-1"
             >
-              <Zap className="w-3 h-3 text-amber-400" />
+              <Zap className="w-3 h-3 text-tone-amber" />
               <span>Fault Injection</span>
             </Link>
             <Link
               to={`${basePrefix}/projects/${projectId}/reports`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors flex items-center gap-1"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors flex items-center gap-1"
             >
               <span>All Reports</span>
             </Link>
-            <span className="px-3 py-1.5 rounded-md bg-zinc-800 text-white font-semibold flex items-center gap-1.5 shadow-sm border border-zinc-700/60">
+            <span className="px-3 py-1.5 rounded-md bg-inset text-ink font-semibold flex items-center gap-1.5 shadow-sm border border-line">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
               <span>Run #{experimentId}</span>
             </span>
@@ -803,23 +803,23 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
         {/* LOADING STATE */}
         {isLoading && (
           <div className="space-y-6">
-            <Skeleton className="h-32 w-full rounded-xl bg-zinc-900/60" />
-            <Skeleton className="h-64 w-full rounded-xl bg-zinc-900/60" />
-            <Skeleton className="h-48 w-full rounded-xl bg-zinc-900/60" />
+            <Skeleton className="h-32 w-full rounded-xl bg-panel/60" />
+            <Skeleton className="h-64 w-full rounded-xl bg-panel/60" />
+            <Skeleton className="h-48 w-full rounded-xl bg-panel/60" />
           </div>
         )}
 
         {/* ERROR STATE */}
         {!isLoading && error && (
-          <div className="p-6 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 space-y-3 font-mono">
+          <div className="p-6 rounded-xl border border-rose-500/40 bg-rose-500/10 text-tone-rose space-y-3 font-mono">
             <div className="flex items-center gap-2 text-base font-semibold">
-              <AlertTriangle className="w-5 h-5 text-rose-400" />
+              <AlertTriangle className="w-5 h-5 text-tone-rose" />
               <span>Failed to Load Chaos Experiment Report</span>
             </div>
-            <p className="text-xs text-rose-200">{error}</p>
+            <p className="text-xs text-tone-rose">{error}</p>
             <Link
               to={`${basePrefix}/projects/${projectId}/reports`}
-              className="text-xs text-cyan-400 hover:underline inline-flex items-center gap-1"
+              className="text-xs text-tone-cyan hover:underline inline-flex items-center gap-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to All Resilience Reports</span>
@@ -834,21 +834,21 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             {/* ===================================================================
                 HEADER ACTIONS & EXPERIMENT SELECTOR BAR
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-4 print-card">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+            <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-4 print-card">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-line pb-4">
                 
                 {/* Switcher & Title */}
                 <div className="space-y-1">
                   <div className="flex items-center flex-wrap gap-2 text-xs font-mono">
                     <Link
                       to={`${basePrefix}/projects/${projectId}/reports`}
-                      className="text-zinc-400 hover:text-cyan-400 transition-colors flex items-center gap-1"
+                      className="text-muted hover:text-tone-cyan transition-colors flex items-center gap-1"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Back to Project Center</span>
                     </Link>
-                    <span className="text-zinc-600">/</span>
-                    <span className="text-cyan-400 font-semibold">
+                    <span className="text-muted">/</span>
+                    <span className="text-tone-cyan font-semibold">
                       Forensic Audit #{report.metadata.id}
                     </span>
 
@@ -859,7 +859,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                           aria-label="Switch Chaos Experiment"
                           value={report.metadata.id}
                           onChange={(e) => navigate(`${basePrefix}/projects/${projectId}/chaos/reports/${e.target.value}`)}
-                          className="h-6 px-2 pr-6 rounded bg-zinc-900 border border-zinc-700 text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer appearance-none"
+                          className="h-6 px-2 pr-6 rounded bg-panel border border-line text-[11px] font-mono text-secondary hover:text-ink cursor-pointer appearance-none"
                         >
                           {otherExperiments.map(oe => (
                             <option key={oe.id} value={oe.id}>
@@ -867,29 +867,29 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                             </option>
                           ))}
                         </select>
-                        <ChevronDown className="w-3 h-3 text-zinc-500 absolute right-1.5 top-1.5 pointer-events-none" />
+                        <ChevronDown className="w-3 h-3 text-muted absolute right-1.5 top-1.5 pointer-events-none" />
                       </div>
                     )}
                   </div>
 
-                  <h2 className="text-xl font-bold text-zinc-100 flex items-center gap-2.5">
+                  <h2 className="text-xl font-bold text-ink flex items-center gap-2.5">
                     <span>#{report.metadata.id} — {formatFaultName(report.metadata.fault_type)}</span>
                     <span className={`px-2 py-0.5 rounded text-xs font-mono font-medium ${
                       report.metadata.status === 'completed'
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                        : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
+                        ? 'bg-emerald-500/10 text-tone-emerald border border-emerald-500/30'
+                        : 'bg-rose-500/10 text-tone-rose border border-rose-500/30'
                     }`}>
                       {report.metadata.status.toUpperCase()}
                     </span>
                   </h2>
 
-                  <div className="text-xs text-zinc-400 font-mono flex items-center flex-wrap gap-2">
-                    <span>Target: <strong className="text-zinc-200">{report.metadata.target}</strong></span>
-                    <span className="text-zinc-600">•</span>
-                    <span>Config: <span className="text-cyan-300">{formatParamsSummary(report.metadata.fault_type, report.metadata.parameters)}</span></span>
+                  <div className="text-xs text-muted font-mono flex items-center flex-wrap gap-2">
+                    <span>Target: <strong className="text-ink">{report.metadata.target}</strong></span>
+                    <span className="text-muted">•</span>
+                    <span>Config: <span className="text-tone-cyan">{formatParamsSummary(report.metadata.fault_type, report.metadata.parameters)}</span></span>
                     {report.metadata.completed_at && (
                       <>
-                        <span className="text-zinc-600">•</span>
+                        <span className="text-muted">•</span>
                         <span>Executed: {new Date(report.metadata.completed_at).toLocaleString()}</span>
                       </>
                     )}
@@ -901,10 +901,10 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                   <button
                     type="button"
                     onClick={handleExportMarkdown}
-                    className="h-8 px-3 rounded-md bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8 px-3 rounded-md bg-panel border border-line hover:bg-inset text-ink text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                     title="Export Markdown report"
                   >
-                    <Download className="w-3.5 h-3.5 text-cyan-400" />
+                    <Download className="w-3.5 h-3.5 text-tone-cyan" />
                     <span>{copiedMd ? 'Exported!' : 'Export Markdown'}</span>
                   </button>
 
@@ -922,10 +922,10 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
 
               {/* High-Density Metric Summary Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs font-mono">
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Resilience Score</span>
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Resilience Score</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-base font-bold text-zinc-100">
+                    <span className="text-base font-bold text-ink">
                       {report.score_summary.score !== null ? `${report.score_summary.score}/100` : 'INCONCLUSIVE'}
                     </span>
                     <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold border ${getScoreGradeColor(report.score_summary.grade)}`}>
@@ -934,52 +934,52 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                   </div>
                 </div>
 
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Availability</span>
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Availability</span>
                   <span className={`text-base font-bold ${
-                    report.experiment_metrics.availability_percent !== null ? (report.experiment_metrics.availability_percent >= 90 ? 'text-emerald-400' : 'text-rose-400') : 'text-zinc-400'
+                    report.experiment_metrics.availability_percent !== null ? (report.experiment_metrics.availability_percent >= 90 ? 'text-tone-emerald' : 'text-tone-rose') : 'text-muted'
                   }`}>
                     {report.experiment_metrics.availability_percent !== null ? `${report.experiment_metrics.availability_percent}%` : 'Unavailable'}
                   </span>
                 </div>
 
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Fault Latency</span>
-                  <span className="text-base font-bold text-zinc-100">
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Fault Latency</span>
+                  <span className="text-base font-bold text-ink">
                     {report.experiment_metrics.mean_latency_ms !== null ? `${report.experiment_metrics.mean_latency_ms}ms` : 'N/A'}
                   </span>
                 </div>
 
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">P95 Tail</span>
-                  <span className="text-base font-bold text-cyan-400">
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">P95 Tail</span>
+                  <span className="text-base font-bold text-tone-cyan">
                     {report.experiment_metrics.p95_latency_ms !== null ? `${report.experiment_metrics.p95_latency_ms}ms` : 'Unavailable'}
                   </span>
                 </div>
 
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Recovery Time</span>
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Recovery Time</span>
                   <span className={`text-base font-bold ${
-                    report.recovery.recovery_time_seconds !== null ? (report.recovery.rto_target_met ? 'text-emerald-400' : 'text-amber-400') : 'text-zinc-400'
+                    report.recovery.recovery_time_seconds !== null ? (report.recovery.rto_target_met ? 'text-tone-emerald' : 'text-tone-amber') : 'text-muted'
                   }`}>
                     {report.recovery.recovery_time_seconds !== null ? `${report.recovery.recovery_time_seconds}s` : 'Inconclusive'}
                   </span>
                 </div>
 
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">RTO Objective</span>
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">RTO Objective</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-base font-bold text-zinc-200">{report.recovery.rto_target_seconds}s</span>
+                    <span className="text-base font-bold text-ink">{report.recovery.rto_target_seconds}s</span>
                     <span className={`text-[10px] px-1 py-0.2 rounded font-bold ${
-                      report.recovery.rto_target_met === true ? 'bg-emerald-500/20 text-emerald-400' : (report.recovery.rto_target_met === false ? 'bg-rose-500/20 text-rose-400' : 'bg-zinc-500/20 text-zinc-400')
+                      report.recovery.rto_target_met === true ? 'bg-emerald-500/20 text-tone-emerald' : (report.recovery.rto_target_met === false ? 'bg-rose-500/20 text-tone-rose' : 'bg-zinc-500/20 text-muted')
                     }`}>
                       {report.recovery.rto_target_met === true ? 'MET' : (report.recovery.rto_target_met === false ? 'EXCEEDED' : 'INCONCLUSIVE')}
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Hypothesis</span>
+                <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Hypothesis</span>
                   <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded border inline-block ${getVerdictBadge(report.hypothesis.verdict).color}`}>
                     {report.hypothesis.verdict}
                   </span>
@@ -990,13 +990,13 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             {/* ===================================================================
                 SECTION 16: EXPERIMENT PHASE TIMELINE GRAPH
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+              <div className="flex items-center justify-between border-b border-line pb-2">
+                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-tone-cyan" />
                   Execution Lifecycle & Phase Timeline
                 </h3>
-                <span className="text-[10px] font-mono text-zinc-500">
+                <span className="text-[10px] font-mono text-muted">
                   Total hold: {report.metadata.duration_seconds}s
                 </span>
               </div>
@@ -1005,64 +1005,64 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
                 
                 {/* 1. Baseline */}
-                <div className="bg-zinc-900/70 border border-cyan-500/30 rounded-lg p-3 relative overflow-hidden">
+                <div className="bg-panel/70 border border-cyan-500/30 rounded-lg p-3 relative overflow-hidden">
                   <div className="absolute top-0 left-0 h-1 w-full bg-cyan-400" />
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className="font-bold text-cyan-300">1. BASELINE</span>
-                    <span className="text-[10px] text-zinc-500">Pre-Fault</span>
+                    <span className="font-bold text-tone-cyan">1. BASELINE</span>
+                    <span className="text-[10px] text-muted">Pre-Fault</span>
                   </div>
-                  <div className="text-xs text-zinc-200 font-mono font-semibold">
+                  <div className="text-xs text-ink font-mono font-semibold">
                     {report.baseline.probes_count || 10} probes measured
                   </div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                  <div className="text-[11px] text-muted font-mono mt-0.5">
                     Mean: {report.baseline.mean_latency_ms ?? '8.15'}ms • Avail: {report.baseline.availability_percent}%
                   </div>
-                  <div className="text-[10px] text-cyan-400 font-mono mt-2 flex items-center gap-1">
+                  <div className="text-[10px] text-tone-cyan font-mono mt-2 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Steady-state verified</span>
                   </div>
                 </div>
 
                 {/* 2. Fault Injection */}
-                <div className="bg-zinc-900/70 border border-amber-500/30 rounded-lg p-3 relative overflow-hidden">
+                <div className="bg-panel/70 border border-amber-500/30 rounded-lg p-3 relative overflow-hidden">
                   <div className="absolute top-0 left-0 h-1 w-full bg-amber-400" />
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className="font-bold text-amber-300">2. FAULT ACTIVE</span>
-                    <span className="text-[10px] text-zinc-500">{report.metadata.fault_window_seconds || report.metadata.duration_seconds}s hold</span>
+                    <span className="font-bold text-tone-amber">2. FAULT ACTIVE</span>
+                    <span className="text-[10px] text-muted">{report.metadata.fault_window_seconds || report.metadata.duration_seconds}s hold</span>
                   </div>
-                  <div className="text-xs text-zinc-200 font-mono font-semibold">
+                  <div className="text-xs text-ink font-mono font-semibold">
                     {report.experiment_metrics.probes_count} probes recorded
                   </div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                  <div className="text-[11px] text-muted font-mono mt-0.5">
                     {report.experiment_metrics.availability_percent}% avail • {report.experiment_metrics.mean_latency_ms}ms mean
                   </div>
-                  <div className="text-[10px] text-amber-400 font-mono mt-2 flex items-center gap-1">
+                  <div className="text-[10px] text-tone-amber font-mono mt-2 flex items-center gap-1">
                     <Zap className="w-3 h-3" />
                     <span>In-fault impact observed</span>
                   </div>
                 </div>
 
                 {/* 3. Rollback */}
-                <div className="bg-zinc-900/70 border border-violet-500/30 rounded-lg p-3 relative overflow-hidden">
+                <div className="bg-panel/70 border border-violet-500/30 rounded-lg p-3 relative overflow-hidden">
                   <div className="absolute top-0 left-0 h-1 w-full bg-violet-400" />
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className="font-bold text-violet-300">3. ROLLBACK</span>
-                    <span className="text-[10px] text-zinc-500">Autonomous</span>
+                    <span className="font-bold text-tone-violet">3. ROLLBACK</span>
+                    <span className="text-[10px] text-muted">Autonomous</span>
                   </div>
-                  <div className="text-xs text-zinc-200 font-mono font-semibold">
+                  <div className="text-xs text-ink font-mono font-semibold">
                     Zero-leak teardown
                   </div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                  <div className="text-[11px] text-muted font-mono mt-0.5">
                     Target: {report.metadata.target}
                   </div>
-                  <div className="text-[10px] text-violet-400 font-mono mt-2 flex items-center gap-1">
+                  <div className="text-[10px] text-tone-violet font-mono mt-2 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Netlink / cgroup restored</span>
                   </div>
                 </div>
 
                 {/* 4. Recovery */}
-                <div className={`bg-zinc-900/70 border rounded-lg p-3 relative overflow-hidden ${
+                <div className={`bg-panel/70 border rounded-lg p-3 relative overflow-hidden ${
                   report.recovery.rto_target_met === true
                     ? 'border-emerald-500/30'
                     : (report.recovery.rto_target_met === false ? 'border-amber-500/30' : 'border-zinc-500/30')
@@ -1075,25 +1075,25 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
                     <span className={`font-bold ${
                       report.recovery.rto_target_met === true
-                        ? 'text-emerald-300'
-                        : (report.recovery.rto_target_met === false ? 'text-amber-300' : 'text-zinc-300')
+                        ? 'text-tone-emerald'
+                        : (report.recovery.rto_target_met === false ? 'text-tone-amber' : 'text-secondary')
                     }`}>
                       4. RECOVERY
                     </span>
-                    <span className="text-[10px] text-zinc-500">
+                    <span className="text-[10px] text-muted">
                       {report.recovery.recovery_time_seconds !== null ? `${report.recovery.recovery_time_seconds}s` : 'Inconclusive'}
                     </span>
                   </div>
-                  <div className="text-xs text-zinc-200 font-mono font-semibold">
+                  <div className="text-xs text-ink font-mono font-semibold">
                     Target: {report.recovery.rto_target_seconds}s
                   </div>
-                  <div className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                  <div className="text-[11px] text-muted font-mono mt-0.5">
                     {report.recovery.recovery_reason || `${report.recovery.consecutive_healthy_required || 3} steady probes verified`}
                   </div>
                   <div className={`text-[10px] font-mono mt-2 flex items-center gap-1 ${
                     report.recovery.rto_target_met === true
-                      ? 'text-emerald-400'
-                      : (report.recovery.rto_target_met === false ? 'text-amber-400' : 'text-zinc-400')
+                      ? 'text-tone-emerald'
+                      : (report.recovery.rto_target_met === false ? 'text-tone-amber' : 'text-muted')
                   }`}>
                     {report.recovery.rto_target_met === true ? (
                       <CheckCircle2 className="w-3 h-3" />
@@ -1119,18 +1119,18 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
               {/* Latency Time Series (2 Columns) */}
-              <div className="lg:col-span-2 bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-4 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
+              <div className="lg:col-span-2 bg-panel border border-line rounded-xl p-4 md:p-5 space-y-4 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
                   <div>
-                    <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                      <Activity className="w-3.5 h-3.5 text-cyan-400" />
+                    <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                      <Activity className="w-3.5 h-3.5 text-tone-cyan" />
                       Raw Probe Latency Time-Series (ms)
                     </h3>
-                    <p className="text-[11px] text-zinc-500 font-mono">
+                    <p className="text-[11px] text-muted font-mono">
                       Every empirical observation plotted across elapsed experiment timeline
                     </p>
                   </div>
-                  <div className="text-[10px] font-mono text-zinc-400 flex items-center gap-3">
+                  <div className="text-[10px] font-mono text-muted flex items-center gap-3">
                     <span className="flex items-center gap-1.5">
                       <span className="w-2.5 h-0.5 bg-[#06B6D4] border-dashed" />
                       Baseline Mean ({report.baseline.mean_latency_ms}ms)
@@ -1188,19 +1188,19 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                       </LineChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="h-full flex items-center justify-center text-xs text-zinc-500 font-mono">
+                    <div className="h-full flex items-center justify-center text-xs text-muted font-mono">
                       Probe time-series unavailable for this experiment execution.
                     </div>
                   )}
                 </div>
 
                 {/* Section 18: Availability Probe Strip */}
-                <div className="border-t border-zinc-800/80 pt-3">
+                <div className="border-t border-line pt-3">
                   <div className="flex items-center justify-between text-[11px] font-mono mb-2">
-                    <span className="text-zinc-400 font-semibold uppercase tracking-wider">
+                    <span className="text-muted font-semibold uppercase tracking-wider">
                       Availability Probe Strip ({report.experiment_metrics.probes_count} probes)
                     </span>
-                    <span className="text-zinc-500 text-[10px]">
+                    <span className="text-muted text-[10px]">
                       ● healthy &nbsp; × failed &nbsp; T timeout
                     </span>
                   </div>
@@ -1211,10 +1211,10 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                         key={idx}
                         className={`h-7 min-w-[28px] px-1 rounded flex items-center justify-center text-[11px] font-mono border font-bold transition-all ${
                           p.timeout
-                            ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+                            ? 'bg-amber-500/20 text-tone-amber border-amber-500/40'
                             : p.healthy
-                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                            : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                            ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/30'
+                            : 'bg-rose-500/20 text-tone-rose border-rose-500/40'
                         }`}
                         title={`Probe #${p.seq} (T+${p.timeSec}s): ${p.timeout ? 'TIMEOUT' : (p.healthy ? 'HEALTHY' : 'FAILED')} (${p.latency_ms}ms)`}
                       >
@@ -1226,13 +1226,13 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
               </div>
 
               {/* Resource Utilization Telemetry (1 Column) */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-4 print-card">
-                <div className="border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <Cpu className="w-3.5 h-3.5 text-violet-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-4 print-card">
+                <div className="border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <Cpu className="w-3.5 h-3.5 text-tone-violet" />
                     Resource Telemetry (Cgroup)
                   </h3>
-                  <p className="text-[11px] text-zinc-500 font-mono">
+                  <p className="text-[11px] text-muted font-mono">
                     Systemic load proving fault execution on target
                   </p>
                 </div>
@@ -1240,9 +1240,9 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                 {probeTimeSeries.some(p => p.cpu_percent !== null) ? (
                   <div className="space-y-4">
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-zinc-400">
+                      <div className="flex justify-between text-[11px] font-mono text-muted">
                         <span>CPU Utilization (%)</span>
-                        <span className="text-violet-400 font-bold">
+                        <span className="text-tone-violet font-bold">
                           Peak {Math.max(...probeTimeSeries.map(p => p.cpu_percent || 0))}%
                         </span>
                       </div>
@@ -1263,9 +1263,9 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-zinc-400">
+                      <div className="flex justify-between text-[11px] font-mono text-muted">
                         <span>Memory Resident (MB)</span>
-                        <span className="text-cyan-400 font-bold">
+                        <span className="text-tone-cyan font-bold">
                           {Math.max(...probeTimeSeries.map(p => p.memory_mb || 0))} MB
                         </span>
                       </div>
@@ -1286,7 +1286,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                     </div>
                   </div>
                 ) : (
-                  <div className="h-48 flex items-center justify-center text-center text-xs text-zinc-500 font-mono p-4">
+                  <div className="h-48 flex items-center justify-center text-center text-xs text-muted font-mono p-4">
                     Resource telemetry unavailable for this experiment.
                   </div>
                 )}
@@ -1300,13 +1300,13 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* Latency Percentiles Distribution Chart */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <Layers className="w-3.5 h-3.5 text-tone-cyan" />
                     Latency Percentile Distribution (P50–Max)
                   </h3>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     Steady vs In-Fault
                   </span>
                 </div>
@@ -1336,13 +1336,13 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
               </div>
 
               {/* Steady-State vs In-Fault Comparison Table */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <FileText className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <FileText className="w-3.5 h-3.5 text-tone-cyan" />
                     Steady-State vs In-Fault Degradation Matrix
                   </h3>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     Empirical delta
                   </span>
                 </div>
@@ -1350,7 +1350,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs font-mono">
                     <thead>
-                      <tr className="border-b border-zinc-800 text-[10px] text-zinc-500 uppercase">
+                      <tr className="border-b border-line text-[10px] text-muted uppercase">
                         <th className="py-2 px-2.5">Metric</th>
                         <th className="py-2 px-2.5">Steady Baseline</th>
                         <th className="py-2 px-2.5">In-Fault Window</th>
@@ -1360,40 +1360,40 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                     </thead>
                     <tbody className="divide-y divide-zinc-800/50">
                       <tr>
-                        <td className="py-2 px-2.5 font-semibold text-zinc-200">Availability</td>
-                        <td className="py-2 px-2.5 text-zinc-400">{report.baseline.availability_percent}%</td>
-                        <td className="py-2 px-2.5 font-bold text-zinc-200">{report.experiment_metrics.availability_percent}%</td>
-                        <td className="py-2 px-2.5 text-right text-zinc-300">
+                        <td className="py-2 px-2.5 font-semibold text-ink">Availability</td>
+                        <td className="py-2 px-2.5 text-muted">{report.baseline.availability_percent}%</td>
+                        <td className="py-2 px-2.5 font-bold text-ink">{report.experiment_metrics.availability_percent}%</td>
+                        <td className="py-2 px-2.5 text-right text-secondary">
                           {(report.experiment_metrics.availability_percent - report.baseline.availability_percent).toFixed(1)}%
                         </td>
                         <td className="py-2 px-2.5 text-right">
                           <span className={`px-1.5 py-0.2 rounded text-[10px] ${
-                            report.experiment_metrics.availability_percent >= 90 ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10'
+                            report.experiment_metrics.availability_percent >= 90 ? 'text-tone-emerald bg-emerald-500/10' : 'text-tone-rose bg-rose-500/10'
                           }`}>
                             {report.experiment_metrics.availability_percent >= 90 ? 'PASSED' : 'DEGRADED'}
                           </span>
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-2.5 font-semibold text-zinc-200">Mean Latency</td>
-                        <td className="py-2 px-2.5 text-zinc-400">{report.baseline.mean_latency_ms ?? 'N/A'}ms</td>
-                        <td className="py-2 px-2.5 font-bold text-zinc-200">{report.experiment_metrics.mean_latency_ms ?? 'N/A'}ms</td>
-                        <td className="py-2 px-2.5 text-right text-zinc-300">
+                        <td className="py-2 px-2.5 font-semibold text-ink">Mean Latency</td>
+                        <td className="py-2 px-2.5 text-muted">{report.baseline.mean_latency_ms ?? 'N/A'}ms</td>
+                        <td className="py-2 px-2.5 font-bold text-ink">{report.experiment_metrics.mean_latency_ms ?? 'N/A'}ms</td>
+                        <td className="py-2 px-2.5 text-right text-secondary">
                           {report.experiment_metrics.mean_latency_ms && report.baseline.mean_latency_ms
                             ? `+${(report.experiment_metrics.mean_latency_ms - report.baseline.mean_latency_ms).toFixed(2)}ms`
                             : 'N/A'}
                         </td>
                         <td className="py-2 px-2.5 text-right">
-                          <span className="px-1.5 py-0.2 rounded text-[10px] text-cyan-400 bg-cyan-500/10">
+                          <span className="px-1.5 py-0.2 rounded text-[10px] text-tone-cyan bg-cyan-500/10">
                             {report.experiment_metrics.latency_multiplier ? `${report.experiment_metrics.latency_multiplier}x` : 'NOMINAL'}
                           </span>
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-2.5 font-semibold text-zinc-200">P95 Tail Latency</td>
-                        <td className="py-2 px-2.5 text-zinc-400">{report.baseline.p95_latency_ms ?? 'N/A'}ms</td>
-                        <td className="py-2 px-2.5 font-bold text-zinc-200">{report.experiment_metrics.p95_latency_ms ?? 'N/A'}ms</td>
-                        <td className="py-2 px-2.5 text-right text-zinc-300">
+                        <td className="py-2 px-2.5 font-semibold text-ink">P95 Tail Latency</td>
+                        <td className="py-2 px-2.5 text-muted">{report.baseline.p95_latency_ms ?? 'N/A'}ms</td>
+                        <td className="py-2 px-2.5 font-bold text-ink">{report.experiment_metrics.p95_latency_ms ?? 'N/A'}ms</td>
+                        <td className="py-2 px-2.5 text-right text-secondary">
                           {report.experiment_metrics.p95_latency_ms && report.baseline.p95_latency_ms
                             ? `+${(report.experiment_metrics.p95_latency_ms - report.baseline.p95_latency_ms).toFixed(2)}ms`
                             : 'N/A'}
@@ -1401,34 +1401,34 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                         <td className="py-2 px-2.5 text-right">
                           <span className={`px-1.5 py-0.2 rounded text-[10px] ${
                             report.experiment_metrics.p95_latency_ms && report.experiment_metrics.p95_latency_ms > 500
-                              ? 'text-rose-400 bg-rose-500/10'
-                              : 'text-emerald-400 bg-emerald-500/10'
+                              ? 'text-tone-rose bg-rose-500/10'
+                              : 'text-tone-emerald bg-emerald-500/10'
                           }`}>
                             {report.experiment_metrics.p95_latency_ms ? (report.experiment_metrics.p95_latency_ms > 500 ? 'SPIKE' : 'STABLE') : 'UNAVAILABLE'}
                           </span>
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-2.5 font-semibold text-zinc-200">HTTP 5xx Errors</td>
-                        <td className="py-2 px-2.5 text-zinc-400">{report.baseline.http_5xx_count}</td>
-                        <td className="py-2 px-2.5 font-bold text-zinc-200">{report.experiment_metrics.http_5xx_count}</td>
-                        <td className="py-2 px-2.5 text-right text-zinc-300">+{report.experiment_metrics.http_5xx_count - report.baseline.http_5xx_count}</td>
+                        <td className="py-2 px-2.5 font-semibold text-ink">HTTP 5xx Errors</td>
+                        <td className="py-2 px-2.5 text-muted">{report.baseline.http_5xx_count}</td>
+                        <td className="py-2 px-2.5 font-bold text-ink">{report.experiment_metrics.http_5xx_count}</td>
+                        <td className="py-2 px-2.5 text-right text-secondary">+{report.experiment_metrics.http_5xx_count - report.baseline.http_5xx_count}</td>
                         <td className="py-2 px-2.5 text-right">
                           <span className={`px-1.5 py-0.2 rounded text-[10px] ${
-                            report.experiment_metrics.http_5xx_count > 0 ? 'text-rose-400 bg-rose-500/10' : 'text-emerald-400 bg-emerald-500/10'
+                            report.experiment_metrics.http_5xx_count > 0 ? 'text-tone-rose bg-rose-500/10' : 'text-tone-emerald bg-emerald-500/10'
                           }`}>
                             {report.experiment_metrics.http_5xx_count > 0 ? 'ERRORS' : 'ZERO 5XX'}
                           </span>
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-2 px-2.5 font-semibold text-zinc-200">Connection Errors</td>
-                        <td className="py-2 px-2.5 text-zinc-400">{report.baseline.connection_errors_count}</td>
-                        <td className="py-2 px-2.5 font-bold text-zinc-200">{report.experiment_metrics.connection_errors_count}</td>
-                        <td className="py-2 px-2.5 text-right text-zinc-300">+{report.experiment_metrics.connection_errors_count - report.baseline.connection_errors_count}</td>
+                        <td className="py-2 px-2.5 font-semibold text-ink">Connection Errors</td>
+                        <td className="py-2 px-2.5 text-muted">{report.baseline.connection_errors_count}</td>
+                        <td className="py-2 px-2.5 font-bold text-ink">{report.experiment_metrics.connection_errors_count}</td>
+                        <td className="py-2 px-2.5 text-right text-secondary">+{report.experiment_metrics.connection_errors_count - report.baseline.connection_errors_count}</td>
                         <td className="py-2 px-2.5 text-right">
                           <span className={`px-1.5 py-0.2 rounded text-[10px] ${
-                            report.experiment_metrics.connection_errors_count > 0 ? 'text-rose-400 bg-rose-500/10' : 'text-emerald-400 bg-emerald-500/10'
+                            report.experiment_metrics.connection_errors_count > 0 ? 'text-tone-rose bg-rose-500/10' : 'text-tone-emerald bg-emerald-500/10'
                           }`}>
                             {report.experiment_metrics.connection_errors_count > 0 ? 'DROPPED' : 'CLEAN'}
                           </span>
@@ -1447,32 +1447,32 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* Section 21: Detected Anomalies */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-tone-amber" />
                     Detected Anomalies & Spikes ({forensicAnomalies.length})
                   </h3>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     {report.anomaly_summary?.spike_count ? `${report.anomaly_summary.spike_count} verified spikes` : 'Deviation observations'}
                   </span>
                 </div>
 
                 {report.anomaly_summary && (
-                  <div className="grid grid-cols-3 gap-2 text-[10px] font-mono bg-zinc-950/80 p-2 rounded border border-zinc-800/60">
+                  <div className="grid grid-cols-3 gap-2 text-[10px] font-mono bg-panel/80 p-2 rounded border border-line">
                     <div>
-                      <span className="text-zinc-500 uppercase block">Spike Count:</span>
-                      <span className="font-semibold text-amber-400">{report.anomaly_summary.spike_count ?? forensicAnomalies.length}</span>
+                      <span className="text-muted uppercase block">Spike Count:</span>
+                      <span className="font-semibold text-tone-amber">{report.anomaly_summary.spike_count ?? forensicAnomalies.length}</span>
                     </div>
                     <div>
-                      <span className="text-zinc-500 uppercase block">Peak Latency:</span>
-                      <span className="font-semibold text-rose-400">
+                      <span className="text-muted uppercase block">Peak Latency:</span>
+                      <span className="font-semibold text-tone-rose">
                         {report.anomaly_summary.peak_impact ? `${report.anomaly_summary.peak_impact.peak_latency_ms}ms` : 'Nominal'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-zinc-500 uppercase block">First Failure:</span>
-                      <span className="font-semibold text-cyan-400">
+                      <span className="text-muted uppercase block">First Failure:</span>
+                      <span className="font-semibold text-tone-cyan">
                         {report.anomaly_summary.time_to_first_failure_sec !== undefined && report.anomaly_summary.time_to_first_failure_sec !== null
                           ? `T+${report.anomaly_summary.time_to_first_failure_sec.toFixed(1)}s`
                           : 'None'}
@@ -1484,32 +1484,32 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                 <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                   {forensicAnomalies.length > 0 ? (
                     forensicAnomalies.map((ano, idx) => (
-                      <div key={idx} className="bg-zinc-950 border border-zinc-800/80 rounded p-2.5 text-xs font-mono space-y-1">
+                      <div key={idx} className="bg-panel border border-line rounded p-2.5 text-xs font-mono space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold text-zinc-200 flex items-center gap-1.5">
+                          <span className="font-semibold text-ink flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                             <span>{ano.description}</span>
                           </span>
                           <span className={`text-[10px] px-1.5 py-0.2 rounded uppercase font-semibold ${
-                            ano.severity === 'critical' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'
+                            ano.severity === 'critical' ? 'bg-rose-500/20 text-tone-rose' : 'bg-amber-500/20 text-tone-amber'
                           }`}>
                             {ano.severity}
                           </span>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[11px] text-zinc-400 pt-0.5">
-                          <div>Obs: <strong className="text-rose-400">{ano.observed_value}ms</strong></div>
-                          <div>Base: <span className="text-cyan-400">{ano.baseline_value}ms</span></div>
-                          <div>Delta: <span className="text-zinc-300">+{ano.absolute_delta}ms</span></div>
-                          <div>Pct: <span className="text-rose-400 font-semibold">+{ano.deviation_pct}%</span></div>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[11px] text-muted pt-0.5">
+                          <div>Obs: <strong className="text-tone-rose">{ano.observed_value}ms</strong></div>
+                          <div>Base: <span className="text-tone-cyan">{ano.baseline_value}ms</span></div>
+                          <div>Delta: <span className="text-secondary">+{ano.absolute_delta}ms</span></div>
+                          <div>Pct: <span className="text-tone-rose font-semibold">+{ano.deviation_pct}%</span></div>
                         </div>
-                        <div className="text-[10px] text-zinc-500 border-t border-zinc-850/60 pt-1 flex items-center justify-between">
+                        <div className="text-[10px] text-muted border-t border-line pt-1 flex items-center justify-between">
                           <span className="truncate pr-2">Evidence: {ano.evidence}</span>
                           {ano.timestamp && <span>{new Date(ano.timestamp).toLocaleTimeString()}</span>}
                         </div>
                       </div>
                     ))
                   ) : (
-                    <div className="text-xs text-zinc-500 font-mono py-6 text-center">
+                    <div className="text-xs text-muted font-mono py-6 text-center">
                       No anomalous deviations or spikes detected.
                     </div>
                   )}
@@ -1517,37 +1517,37 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
               </div>
 
               {/* Section 25: Score Breakdown */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <Shield className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <Shield className="w-3.5 h-3.5 text-tone-cyan" />
                     Resilience Score Breakdown ({report.score_summary.score !== null ? `${report.score_summary.score}/100` : 'INCONCLUSIVE'})
                   </h3>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     Additive derivation
                   </span>
                 </div>
 
                 <div className="space-y-2 font-mono text-xs">
                   {report.score_summary.why?.map((explanation, idx) => (
-                    <div key={idx} className="bg-zinc-950 border border-zinc-800/60 rounded p-2 text-zinc-300 text-[11px] flex items-start gap-2">
-                      <span className="text-cyan-400 font-bold">•</span>
+                    <div key={idx} className="bg-panel border border-line rounded p-2 text-secondary text-[11px] flex items-start gap-2">
+                      <span className="text-tone-cyan font-bold">•</span>
                       <span className="leading-snug">{explanation}</span>
                     </div>
                   ))}
 
-                  <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
-                    <span>Evidence Confidence: <strong className="text-emerald-400 uppercase">{report.score_summary.confidence}</strong></span>
+                  <div className="pt-2 border-t border-line flex items-center justify-between text-[11px] text-muted">
+                    <span>Evidence Confidence: <strong className="text-tone-emerald uppercase">{report.score_summary.confidence}</strong></span>
                     {report.score_summary.confidence_reason && (
-                      <span className="text-zinc-500 truncate max-w-xs">{report.score_summary.confidence_reason}</span>
+                      <span className="text-muted truncate max-w-xs">{report.score_summary.confidence_reason}</span>
                     )}
                   </div>
 
                   {report.score_summary.measurement_quality_score !== undefined && report.score_summary.measurement_quality_score !== null && (
-                    <div className="pt-1.5 flex items-center justify-between text-[11px] text-zinc-400">
-                      <span>Measurement Quality: <strong className="text-cyan-400">{report.score_summary.measurement_quality_score}/100</strong> ({report.score_summary.measurement_quality_grade || 'EVALUATED'})</span>
+                    <div className="pt-1.5 flex items-center justify-between text-[11px] text-muted">
+                      <span>Measurement Quality: <strong className="text-tone-cyan">{report.score_summary.measurement_quality_score}/100</strong> ({report.score_summary.measurement_quality_grade || 'EVALUATED'})</span>
                       {report.score_summary.score_before_evidence_gate !== undefined && report.score_summary.score_before_evidence_gate !== null && (
-                        <span className="text-zinc-500">Pre-gate: {report.score_summary.score_before_evidence_gate}/100</span>
+                        <span className="text-muted">Pre-gate: {report.score_summary.score_before_evidence_gate}/100</span>
                       )}
                     </div>
                   )}
@@ -1562,13 +1562,13 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* Findings */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <Zap className="w-3.5 h-3.5 text-amber-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <Zap className="w-3.5 h-3.5 text-tone-amber" />
                     Empirical Technical Findings ({report.findings?.length || 0})
                   </h3>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     Evidence-backed
                   </span>
                 </div>
@@ -1576,35 +1576,35 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                 <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                   {report.findings && report.findings.length > 0 ? (
                     report.findings.map((f, idx) => (
-                      <div key={idx} className="bg-zinc-950 border border-zinc-800/80 rounded-lg p-3 space-y-1.5 font-mono text-xs">
+                      <div key={idx} className="bg-panel border border-line rounded-lg p-3 space-y-1.5 font-mono text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold text-zinc-100 flex items-center gap-1.5">
+                          <span className="font-semibold text-ink flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
                             <span>{f.title}</span>
                           </span>
                           <span className={`text-[10px] px-1.5 py-0.2 rounded uppercase ${
                             f.severity?.toLowerCase() === 'high' || f.severity?.toLowerCase() === 'critical'
-                              ? 'bg-rose-500/20 text-rose-400'
-                              : 'bg-cyan-500/20 text-cyan-400'
+                              ? 'bg-rose-500/20 text-tone-rose'
+                              : 'bg-cyan-500/20 text-tone-cyan'
                           }`}>
                             {f.severity || 'Info'}
                           </span>
                         </div>
-                        {f.description && <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">{f.description}</p>}
+                        {f.description && <p className="text-[11px] text-muted font-sans leading-relaxed">{f.description}</p>}
                         {f.evidence && (
-                          <div className="text-[10px] text-zinc-400 bg-zinc-900/60 p-1.5 rounded border border-zinc-800/50">
+                          <div className="text-[10px] text-muted bg-panel/60 p-1.5 rounded border border-line">
                             <strong>Evidence:</strong> {f.evidence}
                           </div>
                         )}
                         {f.impact && (
-                          <div className="text-[10px] text-amber-400/90">
+                          <div className="text-[10px] text-tone-amber">
                             <strong>Impact:</strong> {f.impact}
                           </div>
                         )}
                       </div>
                     ))
                   ) : (
-                    <div className="text-xs text-zinc-500 font-mono py-6 text-center">
+                    <div className="text-xs text-muted font-mono py-6 text-center">
                       No negative resilience findings reported for this experiment.
                     </div>
                   )}
@@ -1612,10 +1612,10 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
               </div>
 
               {/* Hypothesis Verification */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <Target className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <Target className="w-3.5 h-3.5 text-tone-cyan" />
                     Hypothesis Verification
                   </h3>
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold border ${getVerdictBadge(report.hypothesis.verdict).color}`}>
@@ -1624,34 +1624,34 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                 </div>
 
                 <div className="space-y-3 font-mono text-xs">
-                  <div className="bg-zinc-950 p-2.5 rounded border border-zinc-800/80 space-y-1">
-                    <span className="text-[10px] text-zinc-500 uppercase block">Stated Hypothesis:</span>
-                    <p className="text-zinc-200 font-sans leading-relaxed text-xs">
+                  <div className="bg-panel p-2.5 rounded border border-line space-y-1">
+                    <span className="text-[10px] text-muted uppercase block">Stated Hypothesis:</span>
+                    <p className="text-ink font-sans leading-relaxed text-xs">
                       {report.hypothesis.hypothesis}
                     </p>
                   </div>
 
-                  <div className="bg-zinc-950 p-2.5 rounded border border-zinc-800/80 space-y-1">
-                    <span className="text-[10px] text-zinc-500 uppercase block">Expected Behavior:</span>
-                    <p className="text-zinc-300 font-sans leading-relaxed text-xs">
+                  <div className="bg-panel p-2.5 rounded border border-line space-y-1">
+                    <span className="text-[10px] text-muted uppercase block">Expected Behavior:</span>
+                    <p className="text-secondary font-sans leading-relaxed text-xs">
                       {report.hypothesis.expected_behavior}
                     </p>
                   </div>
 
                   {report.hypothesis.criteria_evaluated && report.hypothesis.criteria_evaluated.length > 0 && (
                     <div className="space-y-1.5 pt-1">
-                      <span className="text-[10px] text-zinc-500 uppercase block">Evaluated Acceptance Criteria:</span>
+                      <span className="text-[10px] text-muted uppercase block">Evaluated Acceptance Criteria:</span>
                       {report.hypothesis.criteria_evaluated.map((c, idx) => (
-                        <div key={idx} className="bg-zinc-950 p-2 rounded border border-zinc-800/60 flex items-start gap-2 text-[11px]">
+                        <div key={idx} className="bg-panel p-2 rounded border border-line flex items-start gap-2 text-[11px]">
                           {c.passed ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald shrink-0 mt-0.5" />
                           ) : (
-                            <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                            <XCircle className="w-3.5 h-3.5 text-tone-rose shrink-0 mt-0.5" />
                           )}
                           <div className="space-y-0.5">
-                            <span className="font-semibold text-zinc-200">{c.criterion}</span>
-                            <div className="text-[10px] text-zinc-400">
-                              Expected: {c.expected} • Observed: <strong className={c.passed ? 'text-emerald-400' : 'text-rose-400'}>{c.actual}</strong>
+                            <span className="font-semibold text-ink">{c.criterion}</span>
+                            <div className="text-[10px] text-muted">
+                              Expected: {c.expected} • Observed: <strong className={c.passed ? 'text-tone-emerald' : 'text-tone-rose'}>{c.actual}</strong>
                             </div>
                           </div>
                         </div>
@@ -1666,18 +1666,18 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             {/* ===================================================================
                 SECTION 27: RECOMMENDATIONS & NEXT EXPERIMENTS
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-card">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
+            <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-card">
+              <div className="flex items-center justify-between border-b border-line pb-2">
                 <div>
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                    <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                    <Terminal className="w-3.5 h-3.5 text-tone-emerald" />
                     Engineered Recommendations & Next Validation Experiments
                   </h3>
-                  <p className="text-[11px] text-zinc-500 font-mono">
+                  <p className="text-[11px] text-muted font-mono">
                     Prioritized action items and CLI validation commands derived from empirical degradation
                   </p>
                 </div>
-                <span className="text-[10px] font-mono text-zinc-500">
+                <span className="text-[10px] font-mono text-muted">
                   {report.recommendations?.length || 0} action items
                 </span>
               </div>
@@ -1685,36 +1685,36 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
                 {report.recommendations && report.recommendations.length > 0 ? (
                   report.recommendations.map((rec, idx) => (
-                    <div key={idx} className="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 space-y-2 font-mono text-xs">
+                    <div key={idx} className="bg-panel border border-line rounded-lg p-3.5 space-y-2 font-mono text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-zinc-200 flex items-center gap-1.5">
+                        <span className="font-bold text-ink flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           <span>{rec.title}</span>
                         </span>
                         <span className={`text-[10px] px-1.5 py-0.2 rounded uppercase ${
-                          rec.priority === 'High' ? 'bg-rose-500/20 text-rose-400 font-bold' : 'bg-amber-500/20 text-amber-400'
+                          rec.priority === 'High' ? 'bg-rose-500/20 text-tone-rose font-bold' : 'bg-amber-500/20 text-tone-amber'
                         }`}>
                           {rec.priority} Priority
                         </span>
                       </div>
 
-                      <div className="text-[11px] text-zinc-300 font-sans leading-relaxed">
-                        <strong className="text-zinc-200 font-mono">Action:</strong> {rec.action}
+                      <div className="text-[11px] text-secondary font-sans leading-relaxed">
+                        <strong className="text-ink font-mono">Action:</strong> {rec.action}
                       </div>
-                      <div className="text-[11px] text-zinc-400 font-sans leading-relaxed">
-                        <strong className="text-zinc-300 font-mono">Rationale:</strong> {rec.reason}
+                      <div className="text-[11px] text-muted font-sans leading-relaxed">
+                        <strong className="text-secondary font-mono">Rationale:</strong> {rec.reason}
                       </div>
 
                       {rec.next_experiment && (
-                        <div className="bg-zinc-900 border border-zinc-800 rounded p-2.5 space-y-1.5 mt-2">
-                          <div className="text-[10px] text-cyan-400 uppercase font-semibold flex items-center gap-1">
+                        <div className="bg-panel border border-line rounded p-2.5 space-y-1.5 mt-2">
+                          <div className="text-[10px] text-tone-cyan uppercase font-semibold flex items-center gap-1">
                             <Zap className="w-3 h-3" />
                             <span>Recommended Validation Experiment:</span>
                           </div>
-                          <div className="text-[11px] text-zinc-300">
+                          <div className="text-[11px] text-secondary">
                             {rec.next_experiment.goal}
                           </div>
-                          <div className="flex items-center justify-between bg-black/60 p-1.5 rounded border border-zinc-800 text-[10px] text-emerald-400 font-mono">
+                          <div className="flex items-center justify-between bg-inset p-1.5 rounded border border-line text-[10px] text-tone-emerald font-mono">
                             <code className="truncate pr-2">{rec.next_experiment.command}</code>
                             <button
                               type="button"
@@ -1723,10 +1723,10 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                                 setCopiedCmdIndex(idx);
                                 setTimeout(() => setCopiedCmdIndex(null), 2000);
                               }}
-                              className="text-zinc-400 hover:text-white shrink-0 cursor-pointer"
+                              className="text-muted hover:text-ink shrink-0 cursor-pointer"
                               title="Copy command"
                             >
-                              {copiedCmdIndex === idx ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                              {copiedCmdIndex === idx ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                             </button>
                           </div>
                         </div>
@@ -1734,7 +1734,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                     </div>
                   ))
                 ) : (
-                  <div className="col-span-2 text-xs text-zinc-500 font-mono py-6 text-center">
+                  <div className="col-span-2 text-xs text-muted font-mono py-6 text-center">
                     No active remediations required; experiment met resilience requirements.
                   </div>
                 )}
@@ -1742,7 +1742,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             </div>
 
             {/* Print Footer */}
-            <div className="hidden print-header text-center text-xs text-zinc-500 font-mono pt-8 border-t border-zinc-300">
+            <div className="hidden print-header text-center text-xs text-muted font-mono pt-8 border-t border-zinc-300">
               <p>Noir Resilience Verification Engine • Experiment #{report.metadata.id} Report • Generated on {new Date().toLocaleString()}</p>
             </div>
 

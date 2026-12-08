@@ -132,20 +132,20 @@ export default function OrganizationProfile() {
         className="mt-6 md:mt-10 px-2 md:px-6 pb-20"
       >
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-8 pb-6 border-b border-white/5">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-8 pb-6 border-b border-line">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white flex items-center gap-3">
-              <Building2 className="w-8 h-8 text-violet-400" />
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink flex items-center gap-3">
+              <Building2 className="w-8 h-8 text-tone-violet" />
               Organization & Teams
             </h1>
-            <p className="text-xs text-white/50 font-mono mt-1 uppercase tracking-widest">
+            <p className="text-xs text-secondary font-mono mt-1 uppercase tracking-widest">
               View your company profile, assigned engineering teams, and enterprise projects
             </p>
           </div>
 
           <button
             onClick={fetchOrgData}
-            className="p-2.5 rounded-full bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            className="p-2.5 rounded-full bg-white/5 border border-line text-secondary hover:text-ink hover:bg-white/10 transition-all cursor-pointer"
             title="Refresh organization data"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -161,22 +161,22 @@ export default function OrganizationProfile() {
             </div>
           </div>
         ) : !company ? (
-          <div className="py-20 text-center bg-white/5 border border-white/10 border-dashed rounded-[2.5rem] p-8 max-w-xl mx-auto">
-            <Building2 className="w-12 h-12 text-white/20 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-white">No Company Affiliation</h3>
-            <p className="text-xs text-white/50 mt-1 max-w-md mx-auto font-mono leading-relaxed">
+          <div className="py-20 text-center bg-white/5 border border-line border-dashed rounded-[2.5rem] p-8 max-w-xl mx-auto">
+            <Building2 className="w-12 h-12 text-secondary mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-ink">No Company Affiliation</h3>
+            <p className="text-xs text-secondary mt-1 max-w-md mx-auto font-mono leading-relaxed">
               You are not currently affiliated with an enterprise organization on Noir. If a company admin sends you an invite, accept it from your inbox notifications.
             </p>
           </div>
         ) : (
           <div className="space-y-10">
             {/* Company Hero Profile Banner */}
-            <div className="relative bg-gradient-to-r from-violet-950/40 via-purple-950/20 to-black/80 border border-white/10 rounded-[2.5rem] p-8 md:p-10 backdrop-blur-xl shadow-2xl overflow-hidden">
+            <div className="relative bg-gradient-to-r from-violet-950/40 via-purple-950/20 to-black/80 border border-line rounded-[2.5rem] p-8 md:p-10 backdrop-blur-xl shadow-2xl overflow-hidden">
               <div className="absolute top-0 right-0 w-96 h-96 bg-violet-600/10 blur-3xl rounded-full pointer-events-none" />
 
               <div className="flex flex-col md:flex-row items-start md:items-center gap-6 relative z-10">
                 {/* Logo */}
-                <div className="w-24 h-24 rounded-3xl bg-black/60 border border-white/15 p-2 flex items-center justify-center shadow-xl flex-shrink-0">
+                <div className="w-24 h-24 rounded-3xl bg-inset border border-line p-2 flex items-center justify-center shadow-xl flex-shrink-0">
                   {company.logo ? (
                     <img
                       src={getMediaUrl(company.logo)}
@@ -184,34 +184,34 @@ export default function OrganizationProfile() {
                       className="w-full h-full object-contain rounded-2xl"
                     />
                   ) : (
-                    <Building2 className="w-10 h-10 text-violet-400" />
+                    <Building2 className="w-10 h-10 text-tone-violet" />
                   )}
                 </div>
 
                 <div className="flex-1">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                    <h2 className="text-2xl md:text-3xl font-bold text-ink tracking-tight">
                       {company.company_name}
                     </h2>
-                    <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                    <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-tone-emerald text-[10px] font-mono uppercase tracking-wider font-semibold flex items-center gap-1.5">
                       <ShieldCheck className="w-3 h-3" />
                       {company.status} Enterprise
                     </span>
                   </div>
 
-                  <p className="text-xs font-mono text-white/50 mt-1 flex items-center gap-4 flex-wrap">
-                    <span>Industry: <strong className="text-white">{company.industry || 'Technology'}</strong></span>
+                  <p className="text-xs font-mono text-secondary mt-1 flex items-center gap-4 flex-wrap">
+                    <span>Industry: <strong className="text-ink">{company.industry || 'Technology'}</strong></span>
                     <span>•</span>
-                    <span>Company Size: <strong className="text-white">{company.company_size || 'N/A'}</strong></span>
+                    <span>Company Size: <strong className="text-ink">{company.company_size || 'N/A'}</strong></span>
                   </p>
 
-                  <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/10 text-xs text-white/70 flex-wrap">
+                  <div className="flex items-center gap-4 mt-4 pt-4 border-t border-line text-xs text-secondary flex-wrap">
                     {company.website && (
                       <a
                         href={company.website.startsWith('http') ? company.website : `https://${company.website}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-1.5 text-violet-400 hover:text-violet-300 font-mono transition-colors"
+                        className="flex items-center gap-1.5 text-tone-violet hover:text-tone-violet font-mono transition-colors"
                       >
                         <Globe className="w-3.5 h-3.5" />
                         <span>{company.website.replace(/^https?:\/\//, '')}</span>
@@ -219,13 +219,13 @@ export default function OrganizationProfile() {
                       </a>
                     )}
                     {company.phone_number && (
-                      <div className="flex items-center gap-1.5 text-white/60 font-mono">
+                      <div className="flex items-center gap-1.5 text-secondary font-mono">
                         <Phone className="w-3.5 h-3.5" />
                         <span>{company.phone_number}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-1.5 text-white/60 font-mono ml-auto">
-                      <Users className="w-3.5 h-3.5 text-violet-400" />
+                    <div className="flex items-center gap-1.5 text-secondary font-mono ml-auto">
+                      <Users className="w-3.5 h-3.5 text-tone-violet" />
                       <span>{activeDevs.length} Active Engineers</span>
                     </div>
                   </div>
@@ -237,24 +237,24 @@ export default function OrganizationProfile() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-                    <FolderGit2 className="w-5 h-5 text-violet-400" />
+                  <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+                    <FolderGit2 className="w-5 h-5 text-tone-violet" />
                     <span>Company Developer Teams</span>
                   </h2>
-                  <p className="text-xs text-white/50 font-mono mt-0.5">
+                  <p className="text-xs text-secondary font-mono mt-0.5">
                     Engineering squads and assigned project responsibilities
                   </p>
                 </div>
-                <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/60">
+                <span className="px-3 py-1 bg-white/5 border border-line rounded-full text-xs font-mono text-secondary">
                   {teams.length} Teams
                 </span>
               </div>
 
               {teams.length === 0 ? (
-                <div className="py-12 text-center bg-white/5 border border-white/10 border-dashed rounded-[2rem] p-6">
-                  <FolderGit2 className="w-8 h-8 text-white/20 mx-auto mb-2" />
-                  <p className="text-xs font-semibold text-white/70">No Developer Teams Created Yet</p>
-                  <p className="text-[10px] font-mono text-white/30 mt-1">
+                <div className="py-12 text-center bg-white/5 border border-line border-dashed rounded-[2rem] p-6">
+                  <FolderGit2 className="w-8 h-8 text-secondary mx-auto mb-2" />
+                  <p className="text-xs font-semibold text-secondary">No Developer Teams Created Yet</p>
+                  <p className="text-[10px] font-mono text-secondary mt-1">
                     Your company admin can organize engineers into teams and assign projects.
                   </p>
                 </div>
@@ -272,37 +272,37 @@ export default function OrganizationProfile() {
                         className={`rounded-[2rem] p-6 border backdrop-blur-xl transition-all ${
                           isMember
                             ? 'bg-gradient-to-br from-violet-950/30 to-black/60 border-violet-500/40 shadow-xl'
-                            : 'bg-white/5 border-white/10'
+                            : 'bg-white/5 border-line'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-4 mb-3">
                           <div>
                             <div className="flex items-center gap-2">
-                              <h3 className="text-lg font-bold text-white">{team.name}</h3>
+                              <h3 className="text-lg font-bold text-ink">{team.name}</h3>
                               {isMember && (
-                                <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-300 text-[10px] font-mono font-bold">
+                                <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-tone-violet text-[10px] font-mono font-bold">
                                   Your Team
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-white/60 font-light mt-1">
+                            <p className="text-xs text-secondary font-light mt-1">
                               {team.description || 'No description specified.'}
                             </p>
                           </div>
                         </div>
 
                         {/* Members */}
-                        <div className="mt-4 pt-4 border-t border-white/5">
-                          <p className="text-[10px] font-mono uppercase tracking-wider text-white/40 mb-2">
+                        <div className="mt-4 pt-4 border-t border-line">
+                          <p className="text-[10px] font-mono uppercase tracking-wider text-secondary mb-2">
                             Team Engineers ({team.members.length})
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {team.members.map((m) => (
                               <span
                                 key={m.id}
-                                className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/80 text-xs font-mono flex items-center gap-1.5"
+                                className="px-3 py-1 rounded-full bg-white/5 border border-line text-secondary text-xs font-mono flex items-center gap-1.5"
                               >
-                                <UserCheck className="w-3 h-3 text-emerald-400" />
+                                <UserCheck className="w-3 h-3 text-tone-emerald" />
                                 {m.first_name || m.last_name ? `${m.first_name} ${m.last_name}`.trim() : m.username}
                               </span>
                             ))}
@@ -310,29 +310,29 @@ export default function OrganizationProfile() {
                         </div>
 
                         {/* Assigned Projects */}
-                        <div className="mt-4 pt-4 border-t border-white/5">
-                          <p className="text-[10px] font-mono uppercase tracking-wider text-white/40 mb-2">
+                        <div className="mt-4 pt-4 border-t border-line">
+                          <p className="text-[10px] font-mono uppercase tracking-wider text-secondary mb-2">
                             Assigned Projects ({team.projects_data.length})
                           </p>
                           {team.projects_data.length === 0 ? (
-                            <p className="text-xs font-mono text-white/30 italic">No projects assigned to this team.</p>
+                            <p className="text-xs font-mono text-secondary italic">No projects assigned to this team.</p>
                           ) : (
                             <div className="space-y-2">
                               {team.projects_data.map((p) => (
                                 <div
                                   key={p.id}
-                                  className="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-3"
+                                  className="p-3 rounded-xl bg-inset border border-line flex items-center justify-between gap-3"
                                 >
                                   <div>
                                     <Link
                                       to={`/dashboard/projects/${p.id}`}
-                                      className="text-xs font-bold text-white hover:text-violet-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+                                      className="text-xs font-bold text-ink hover:text-tone-violet transition-colors flex items-center gap-1.5 cursor-pointer"
                                     >
-                                      <Server className="w-3.5 h-3.5 text-violet-400" />
+                                      <Server className="w-3.5 h-3.5 text-tone-violet" />
                                       <span>{p.title}</span>
-                                      <ArrowRight className="w-3 h-3 text-violet-400 opacity-80" />
+                                      <ArrowRight className="w-3 h-3 text-tone-violet opacity-80" />
                                     </Link>
-                                    <p className="text-[9px] font-mono text-white/40 uppercase mt-0.5">
+                                    <p className="text-[9px] font-mono text-secondary uppercase mt-0.5">
                                       Arch: {p.architecture} • Status: {p.status}
                                     </p>
                                   </div>
@@ -340,13 +340,13 @@ export default function OrganizationProfile() {
                                   <div className="flex items-center gap-2">
                                     <button
                                       onClick={() => handleCopyCode(p.connection_code)}
-                                      className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white text-[10px] font-mono flex items-center gap-1 cursor-pointer transition-colors"
+                                      className="px-2.5 py-1 rounded-lg bg-white/5 border border-line text-secondary hover:text-ink text-[10px] font-mono flex items-center gap-1 cursor-pointer transition-colors"
                                       title="Copy Connection Code"
                                     >
                                       {copiedCode === p.connection_code ? (
-                                        <Check className="w-3 h-3 text-emerald-400" />
+                                        <Check className="w-3 h-3 text-tone-emerald" />
                                       ) : (
-                                        <Copy className="w-3 h-3 text-white/40" />
+                                        <Copy className="w-3 h-3 text-secondary" />
                                       )}
                                       <span>{p.connection_code}</span>
                                     </button>
@@ -367,24 +367,24 @@ export default function OrganizationProfile() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-                    <Folder className="w-5 h-5 text-violet-400" />
+                  <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+                    <Folder className="w-5 h-5 text-tone-violet" />
                     <span>Company Projects Overview</span>
                   </h2>
-                  <p className="text-xs text-white/50 font-mono mt-0.5">
+                  <p className="text-xs text-secondary font-mono mt-0.5">
                     All telemetry workloads owned by {company.company_name}
                   </p>
                 </div>
-                <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/60">
+                <span className="px-3 py-1 bg-white/5 border border-line rounded-full text-xs font-mono text-secondary">
                   {projects.length} Projects
                 </span>
               </div>
 
               {projects.length === 0 ? (
-                <div className="py-12 text-center bg-white/5 border border-white/10 border-dashed rounded-[2rem] p-6">
-                  <Folder className="w-8 h-8 text-white/20 mx-auto mb-2" />
-                  <p className="text-xs font-semibold text-white/70">No Company Projects Found</p>
-                  <p className="text-[10px] font-mono text-white/30 mt-1">
+                <div className="py-12 text-center bg-white/5 border border-line border-dashed rounded-[2rem] p-6">
+                  <Folder className="w-8 h-8 text-secondary mx-auto mb-2" />
+                  <p className="text-xs font-semibold text-secondary">No Company Projects Found</p>
+                  <p className="text-[10px] font-mono text-secondary mt-1">
                     Projects created by company admins will be displayed here.
                   </p>
                 </div>
@@ -394,36 +394,36 @@ export default function OrganizationProfile() {
                     <motion.div
                       key={prj.id}
                       whileHover={{ y: -3 }}
-                      className="bg-white/5 border border-white/10 hover:border-white/20 rounded-[2rem] p-6 backdrop-blur-xl transition-all flex flex-col justify-between"
+                      className="bg-white/5 border border-line hover:border-line rounded-[2rem] p-6 backdrop-blur-xl transition-all flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-2">
                           <Link
                             to={`/dashboard/projects/${prj.id}`}
-                            className="text-base font-bold text-white hover:text-violet-300 transition-colors flex items-center gap-2 truncate cursor-pointer group"
+                            className="text-base font-bold text-ink hover:text-tone-violet transition-colors flex items-center gap-2 truncate cursor-pointer group"
                           >
-                            <Server className="w-4 h-4 text-violet-400" />
+                            <Server className="w-4 h-4 text-tone-violet" />
                             <span className="truncate">{prj.title}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-violet-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                            <ArrowRight className="w-3.5 h-3.5 text-tone-violet opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                           </Link>
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[9px] font-mono uppercase font-semibold shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald text-[9px] font-mono uppercase font-semibold shrink-0">
                             {prj.status}
                           </span>
                         </div>
 
-                        <p className="text-xs text-white/60 line-clamp-2 font-light mb-4">
+                        <p className="text-xs text-secondary line-clamp-2 font-light mb-4">
                           {prj.description || 'No description provided.'}
                         </p>
 
                         {/* Assigned Teams Badges */}
                         {prj.assigned_teams && prj.assigned_teams.length > 0 && (
                           <div className="mb-4">
-                            <p className="text-[9px] font-mono text-white/40 uppercase mb-1">Assigned Teams:</p>
+                            <p className="text-[9px] font-mono text-secondary uppercase mb-1">Assigned Teams:</p>
                             <div className="flex flex-wrap gap-1.5">
                               {prj.assigned_teams.map((tName, i) => (
                                 <span
                                   key={i}
-                                  className="px-2 py-0.5 bg-violet-500/15 border border-violet-500/30 text-violet-300 text-[9px] font-mono rounded-md"
+                                  className="px-2 py-0.5 bg-violet-500/15 border border-violet-500/30 text-tone-violet text-[9px] font-mono rounded-md"
                                 >
                                   {tName}
                                 </span>
@@ -433,19 +433,19 @@ export default function OrganizationProfile() {
                         )}
                       </div>
 
-                      <div className="pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-1.5 text-xs font-mono text-white/80">
-                          <span className="text-white/40 text-[10px]">Key:</span>
-                          <span className="bg-black/60 px-2 py-1 rounded-md border border-white/10 text-[10px]">
+                      <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-1.5 text-xs font-mono text-secondary">
+                          <span className="text-secondary text-[10px]">Key:</span>
+                          <span className="bg-inset px-2 py-1 rounded-md border border-line text-[10px]">
                             {prj.connection_code}
                           </span>
                           <button
                             onClick={() => handleCopyCode(prj.connection_code)}
-                            className="p-1 hover:text-white text-white/40 cursor-pointer"
+                            className="p-1 hover:text-ink text-secondary cursor-pointer"
                             title="Copy code"
                           >
                             {copiedCode === prj.connection_code ? (
-                              <Check className="w-3 h-3 text-emerald-400" />
+                              <Check className="w-3 h-3 text-tone-emerald" />
                             ) : (
                               <Copy className="w-3 h-3" />
                             )}
@@ -455,17 +455,17 @@ export default function OrganizationProfile() {
                         <div className="flex items-center gap-2">
                           <Link
                             to={`/dashboard/projects/${prj.id}`}
-                            className="px-3 py-1 rounded-full bg-violet-600/20 hover:bg-violet-600 border border-violet-500/30 text-violet-300 hover:text-white text-[10px] font-mono font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                            className="px-3 py-1 rounded-full bg-violet-600/20 hover:bg-violet-600 border border-violet-500/30 text-tone-violet hover:text-white text-[10px] font-mono font-semibold flex items-center gap-1 transition-all cursor-pointer"
                           >
                             <span>Open Workspace</span>
                             <ArrowRight className="w-3 h-3" />
                           </Link>
                           <Link
                             to={`/dashboard/projects/${prj.id}/analytics`}
-                            className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white transition-all cursor-pointer"
+                            className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink transition-all cursor-pointer"
                             title="View Analytics"
                           >
-                            <BarChart3 className="w-3.5 h-3.5 text-violet-400" />
+                            <BarChart3 className="w-3.5 h-3.5 text-tone-violet" />
                           </Link>
                         </div>
                       </div>
@@ -479,11 +479,11 @@ export default function OrganizationProfile() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-                    <UserCheck className="w-5 h-5 text-emerald-400" />
+                  <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+                    <UserCheck className="w-5 h-5 text-tone-emerald" />
                     <span>Company Engineers Roster</span>
                   </h2>
-                  <p className="text-xs text-white/50 font-mono mt-0.5">
+                  <p className="text-xs text-secondary font-mono mt-0.5">
                     Active team members on the {company.company_name} engineering roster
                   </p>
                 </div>
@@ -493,16 +493,16 @@ export default function OrganizationProfile() {
                 {activeDevs.map((dev) => (
                   <div
                     key={dev.id}
-                    className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center gap-3"
+                    className="p-4 rounded-2xl bg-white/5 border border-line backdrop-blur-md flex items-center gap-3"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 font-bold text-sm">
+                    <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-tone-violet font-bold text-sm">
                       {dev.username.substring(0, 2).toUpperCase()}
                     </div>
                     <div className="overflow-hidden">
-                      <h4 className="text-xs font-bold text-white truncate">
+                      <h4 className="text-xs font-bold text-ink truncate">
                         {dev.first_name || dev.last_name ? `${dev.first_name} ${dev.last_name}`.trim() : dev.username}
                       </h4>
-                      <p className="text-[10px] font-mono text-white/50 truncate">{dev.email}</p>
+                      <p className="text-[10px] font-mono text-secondary truncate">{dev.email}</p>
                     </div>
                   </div>
                 ))}

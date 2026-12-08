@@ -385,12 +385,12 @@ function formatParamsSummary(type: string, params: Record<string, any> = {}): st
 
 function getScoreGradeColor(grade: string | null): string {
   switch (grade?.toUpperCase()) {
-    case 'A': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
-    case 'B': return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30';
-    case 'C': return 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+    case 'A': return 'text-tone-emerald bg-emerald-500/10 border-emerald-500/30';
+    case 'B': return 'text-tone-cyan bg-cyan-500/10 border-cyan-500/30';
+    case 'C': return 'text-tone-amber bg-amber-500/10 border-amber-500/30';
     case 'D':
-    case 'F': return 'text-rose-400 bg-rose-500/10 border-rose-500/30';
-    default: return 'text-zinc-400 bg-zinc-800/40 border-zinc-700/40';
+    case 'F': return 'text-tone-rose bg-rose-500/10 border-rose-500/30';
+    default: return 'text-muted bg-inset/40 border-line';
   }
 }
 
@@ -399,25 +399,25 @@ function getVerdictBadge(verdict: string): { label: string; color: string; icon:
     case 'VALIDATED':
       return {
         label: 'VALIDATED',
-        color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+        color: 'text-tone-emerald bg-emerald-500/10 border-emerald-500/30',
         icon: <CheckCircle2 className="w-3.5 h-3.5" />
       };
     case 'PARTIALLY VALIDATED':
       return {
         label: 'PARTIALLY VALIDATED',
-        color: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+        color: 'text-tone-amber bg-amber-500/10 border-amber-500/30',
         icon: <AlertTriangle className="w-3.5 h-3.5" />
       };
     case 'VIOLATED':
       return {
         label: 'VIOLATED',
-        color: 'text-rose-400 bg-rose-500/10 border-rose-500/30',
+        color: 'text-tone-rose bg-rose-500/10 border-rose-500/30',
         icon: <XCircle className="w-3.5 h-3.5" />
       };
     default:
       return {
         label: 'INCONCLUSIVE',
-        color: 'text-zinc-400 bg-zinc-800/40 border-zinc-700/40',
+        color: 'text-muted bg-inset/40 border-line',
         icon: <HelpCircle className="w-3.5 h-3.5" />
       };
   }
@@ -1124,24 +1124,24 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
         {/* ===================================================================
             SECTION 1: BREADCRUMBS & PROJECT NAVIGATION
         ==================================================================== */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-800/80 pb-3 no-print">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-line pb-3 no-print">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-              <Link to={`${basePrefix}/projects`} className="hover:text-zinc-200 transition-colors">
+            <div className="flex items-center gap-2 text-xs font-mono text-muted">
+              <Link to={`${basePrefix}/projects`} className="hover:text-ink transition-colors">
                 Workspaces
               </Link>
               <span>/</span>
-              <Link to={`${basePrefix}/projects/${projectId}`} className="hover:text-zinc-200 transition-colors font-semibold text-zinc-200">
+              <Link to={`${basePrefix}/projects/${projectId}`} className="hover:text-ink transition-colors font-semibold text-ink">
                 {project?.title || 'Project'}
               </Link>
               <span>/</span>
-              <span className="text-emerald-400 font-medium">Resilience Reports</span>
+              <span className="text-tone-emerald font-medium">Resilience Reports</span>
             </div>
             
             <div className="flex items-center gap-3 mt-1.5">
-              <h1 className="text-xl md:text-2xl font-semibold tracking-tight text-white flex items-center gap-2.5">
+              <h1 className="text-xl md:text-2xl font-semibold tracking-tight text-ink flex items-center gap-2.5">
                 <span>{project?.title || 'Workspace Reports'}</span>
-                <span className="text-xs font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-normal border border-zinc-700">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-inset text-secondary font-normal border border-line">
                   {project?.architecture ? project.architecture.toUpperCase() : 'MICROSERVICE'}
                 </span>
               </h1>
@@ -1150,41 +1150,41 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   type="button"
                   onClick={handleCopyCode}
                   title="Copy connection code"
-                  className="h-6 px-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-[11px] font-mono text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-6 px-2 rounded bg-panel border border-line hover:border-line text-[11px] font-mono text-muted hover:text-ink flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>{project.connection_code}</span>
-                  {isCopied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {isCopied ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                 </button>
               )}
             </div>
-            <p className="text-xs text-zinc-400 font-mono mt-0.5">
+            <p className="text-xs text-muted font-mono mt-0.5">
               Chaos engineering and reliability analysis center
             </p>
           </div>
 
           {/* Sub-Navigation Strip (Section 1 Requirement) */}
-          <div className="flex items-center gap-1 bg-zinc-900/90 border border-zinc-800 p-1 rounded-lg text-xs font-medium self-start md:self-auto">
+          <div className="flex items-center gap-1 bg-panel/90 border border-line p-1 rounded-lg text-xs font-medium self-start md:self-auto">
             <Link
               to={`${basePrefix}/projects/${projectId}`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors"
             >
               Overview
             </Link>
             <Link
               to={`${basePrefix}/projects/${projectId}/analytics`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors"
             >
               Experiments
             </Link>
             <Link
               to={`${basePrefix}/projects/${projectId}?tab=faults`}
-              className="px-3 py-1.5 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 transition-colors flex items-center gap-1"
+              className="px-3 py-1.5 rounded-md text-muted hover:text-ink hover:bg-inset/60 transition-colors flex items-center gap-1"
             >
-              <Zap className="w-3 h-3 text-amber-400" />
+              <Zap className="w-3 h-3 text-tone-amber" />
               <span>Fault Injection</span>
             </Link>
             <span
-              className="px-3 py-1.5 rounded-md bg-zinc-800 text-white font-semibold flex items-center gap-1.5 shadow-sm border border-zinc-700/60"
+              className="px-3 py-1.5 rounded-md bg-inset text-ink font-semibold flex items-center gap-1.5 shadow-sm border border-line"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>Reports</span>
@@ -1195,19 +1195,19 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
         {/* ===================================================================
             SECTION 3: PAGE HEADER & META SUMMARY
         ==================================================================== */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+        <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-line pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs uppercase font-mono tracking-wider font-semibold text-emerald-400">
+                <Shield className="w-4 h-4 text-tone-emerald" />
+                <span className="text-xs uppercase font-mono tracking-wider font-semibold text-tone-emerald">
                   Resilience & Chaos Engineering Analysis
                 </span>
               </div>
-              <h2 className="text-lg font-semibold text-zinc-100 mt-1">
+              <h2 className="text-lg font-semibold text-ink mt-1">
                 Reliability Verification Summary & Observability Findings
               </h2>
-              <p className="text-xs text-zinc-400 font-mono mt-0.5">
+              <p className="text-xs text-muted font-mono mt-0.5">
                 Scientific evaluation of service resilience under injected faults, network anomalies, and resource saturation.
               </p>
             </div>
@@ -1217,10 +1217,10 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               <button
                 type="button"
                 onClick={handleExportMarkdown}
-                className="h-8 px-3 rounded-md bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="h-8 px-3 rounded-md bg-panel border border-line hover:bg-inset text-ink text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Download complete technical report as Markdown"
               >
-                <Download className="w-3.5 h-3.5 text-cyan-400" />
+                <Download className="w-3.5 h-3.5 text-tone-cyan" />
                 <span>Export Markdown</span>
               </button>
 
@@ -1238,35 +1238,35 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
 
           {/* Meta Summary Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs font-mono">
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Analyzed</span>
-              <span className="text-sm font-semibold text-zinc-100">{collective?.summary.total_experiments || experiments.length} runs</span>
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Analyzed</span>
+              <span className="text-sm font-semibold text-ink">{collective?.summary.total_experiments || experiments.length} runs</span>
             </div>
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Total Faults</span>
-              <span className="text-sm font-semibold text-zinc-100">{experiments.length}</span>
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Total Faults</span>
+              <span className="text-sm font-semibold text-ink">{experiments.length}</span>
             </div>
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Completed</span>
-              <span className="text-sm font-semibold text-emerald-400">{collective?.summary.completed ?? experiments.filter(e => e.status === 'completed').length}</span>
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Completed</span>
+              <span className="text-sm font-semibold text-tone-emerald">{collective?.summary.completed ?? experiments.filter(e => e.status === 'completed').length}</span>
             </div>
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Failed</span>
-              <span className="text-sm font-semibold text-rose-400">{collective?.summary.failed ?? experiments.filter(e => e.status === 'failed').length}</span>
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Failed</span>
+              <span className="text-sm font-semibold text-tone-rose">{collective?.summary.failed ?? experiments.filter(e => e.status === 'failed').length}</span>
             </div>
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Cancelled</span>
-              <span className="text-sm font-semibold text-amber-400">{collective?.summary.cancelled ?? experiments.filter(e => e.status === 'cancelled').length}</span>
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Cancelled</span>
+              <span className="text-sm font-semibold text-tone-amber">{collective?.summary.cancelled ?? experiments.filter(e => e.status === 'cancelled').length}</span>
             </div>
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Last Experiment</span>
-              <span className="text-sm font-semibold text-cyan-400">
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Last Experiment</span>
+              <span className="text-sm font-semibold text-tone-cyan">
                 #{experiments[0]?.id || '-'}
               </span>
             </div>
-            <div className="bg-zinc-900/60 border border-zinc-800/60 rounded-lg p-2.5">
-              <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Generated At</span>
-              <span className="text-xs font-semibold text-zinc-300 truncate block" title={new Date().toLocaleTimeString()}>
+            <div className="bg-panel/60 border border-line rounded-lg p-2.5">
+              <span className="text-[10px] text-muted uppercase block mb-0.5">Generated At</span>
+              <span className="text-xs font-semibold text-secondary truncate block" title={new Date().toLocaleTimeString()}>
                 {new Date().toLocaleDateString()}
               </span>
             </div>
@@ -1276,16 +1276,16 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
         {/* Loading Skeleton */}
         {isLoading && (
           <div className="space-y-4">
-            <Skeleton className="h-28 w-full bg-zinc-900/60 rounded-xl" />
+            <Skeleton className="h-28 w-full bg-panel/60 rounded-xl" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Skeleton className="h-64 w-full bg-zinc-900/60 rounded-xl" />
-              <Skeleton className="h-64 w-full bg-zinc-900/60 rounded-xl" />
+              <Skeleton className="h-64 w-full bg-panel/60 rounded-xl" />
+              <Skeleton className="h-64 w-full bg-panel/60 rounded-xl" />
             </div>
           </div>
         )}
 
         {error && (
-          <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-4 rounded-xl text-xs font-mono">
+          <div className="bg-rose-500/10 border border-rose-500/30 text-tone-rose p-4 rounded-xl text-xs font-mono">
             {error}
           </div>
         )}
@@ -1295,76 +1295,76 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
             {/* ===================================================================
                 SECTION 4: EXECUTIVE SUMMARY
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3.5 print-break-inside-avoid">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2.5">
-                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                  <Activity className="w-3.5 h-3.5 text-violet-400" />
+            <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3.5 print-break-inside-avoid">
+              <div className="flex items-center justify-between border-b border-line pb-2.5">
+                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                  <Activity className="w-3.5 h-3.5 text-tone-violet" />
                   Executive Reliability Summary
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-400">
-                  Confidence Score: <strong className="text-emerald-400">HIGH</strong> (22 empirical runs)
+                <span className="text-[11px] font-mono text-muted">
+                  Confidence Score: <strong className="text-tone-emerald">HIGH</strong> (22 empirical runs)
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 font-mono text-xs">
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Average Score</span>
+                <div className="bg-panel border border-line rounded-lg p-3">
+                  <span className="text-[10px] text-muted uppercase block">Average Score</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-xl font-bold text-white">{collective?.summary.overall_resilience_score ?? 80}</span>
-                    <span className="text-xs text-zinc-400">/ 100</span>
+                    <span className="text-xl font-bold text-ink">{collective?.summary.overall_resilience_score ?? 80}</span>
+                    <span className="text-xs text-muted">/ 100</span>
                     <span className={`px-1.5 py-0.2 rounded text-[10px] border ${getScoreGradeColor(collective?.summary.overall_resilience_grade || 'B')}`}>
                       Grade {collective?.summary.overall_resilience_grade || 'B'}
                     </span>
                   </div>
-                  <span className="text-[10px] text-zinc-500 mt-1 block">Min: 22 (#69) • Max: 100</span>
+                  <span className="text-[10px] text-muted mt-1 block">Min: 22 (#69) • Max: 100</span>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Fault Vectors Tested</span>
-                  <div className="text-xl font-bold text-white mt-1">
+                <div className="bg-panel border border-line rounded-lg p-3">
+                  <span className="text-[10px] text-muted uppercase block">Fault Vectors Tested</span>
+                  <div className="text-xl font-bold text-ink mt-1">
                     {faultTypeSummary.length}
                   </div>
                   <div className="flex flex-wrap gap-1 mt-1">
                     {faultTypeSummary.slice(0, 3).map(f => (
-                      <span key={f.fault_type} className="text-[9px] px-1 py-0.2 rounded bg-zinc-800 text-zinc-300">
+                      <span key={f.fault_type} className="text-[9px] px-1 py-0.2 rounded bg-inset text-secondary">
                         {f.name}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3">
-                  <span className="text-[10px] text-zinc-500 uppercase block">RTO Objective Status</span>
+                <div className="bg-panel border border-line rounded-lg p-3">
+                  <span className="text-[10px] text-muted uppercase block">RTO Objective Status</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-xl font-bold text-emerald-400">
+                    <span className="text-xl font-bold text-tone-emerald">
                       {experiments.length - (collective?.summary.rto_violations_count ?? 3)}
                     </span>
-                    <span className="text-xs text-zinc-400">/ {experiments.length} met</span>
+                    <span className="text-xs text-muted">/ {experiments.length} met</span>
                   </div>
-                  <span className="text-[10px] text-rose-400 mt-1 block">
+                  <span className="text-[10px] text-tone-rose mt-1 block">
                     {collective?.summary.rto_violations_count ?? 3} experiments missed target
                   </span>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Mean Recovery Time</span>
+                <div className="bg-panel border border-line rounded-lg p-3">
+                  <span className="text-[10px] text-muted uppercase block">Mean Recovery Time</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-xl font-bold text-white">
+                    <span className="text-xl font-bold text-ink">
                       {collective?.summary.avg_recovery_seconds ?? 1.24}s
                     </span>
-                    <span className="text-[10px] text-zinc-400">steady-state</span>
+                    <span className="text-[10px] text-muted">steady-state</span>
                   </div>
-                  <span className="text-[10px] text-zinc-500 mt-1 block">
+                  <span className="text-[10px] text-muted mt-1 block">
                     Longest: {collective?.summary.longest_recovery_seconds ?? 6.01}s (#68)
                   </span>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Evidence Confidence</span>
+                <div className="bg-panel border border-line rounded-lg p-3">
+                  <span className="text-[10px] text-muted uppercase block">Evidence Confidence</span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-xl font-bold text-emerald-400">HIGH</span>
+                    <span className="text-xl font-bold text-tone-emerald">HIGH</span>
                   </div>
-                  <span className="text-[10px] text-zinc-400 mt-1 block">
+                  <span className="text-[10px] text-muted mt-1 block">
                     Full in-fault synthetic probe telemetry
                   </span>
                 </div>
@@ -1374,92 +1374,92 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
             {/* ===================================================================
                 SECTION 30: PROJECT-LEVEL KEY FINDINGS
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-5 space-y-3 print-break-inside-avoid">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                  <Target className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="bg-panel border border-line rounded-xl p-4 md:p-5 space-y-3 print-break-inside-avoid">
+              <div className="flex items-center justify-between border-b border-line pb-2">
+                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                  <Target className="w-3.5 h-3.5 text-tone-cyan" />
                   Key Observability Findings (Empirical Evidence)
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-500">
+                <span className="text-[11px] font-mono text-muted">
                   Derived from raw experiment observations
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3.5 space-y-1.5">
+                <div className="bg-panel border border-line rounded-lg p-3.5 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-rose-400" />
-                    <h4 className="text-xs font-semibold text-zinc-200">Severe Latency Amplification Under Packet Loss</h4>
+                    <h4 className="text-xs font-semibold text-ink">Severe Latency Amplification Under Packet Loss</h4>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-                    35% packet loss (<Link to={`?experimentId=70`} className="text-cyan-400 hover:underline font-mono">#70</Link>) caused mean response times to explode 231x from <strong>8.15ms</strong> to <strong>1883.58ms</strong>, with P95 reaching <strong>3729.67ms</strong> and 13 consecutive latency spikes.
+                  <p className="text-xs text-muted leading-relaxed font-sans">
+                    35% packet loss (<Link to={`?experimentId=70`} className="text-tone-cyan hover:underline font-mono">#70</Link>) caused mean response times to explode 231x from <strong>8.15ms</strong> to <strong>1883.58ms</strong>, with P95 reaching <strong>3729.67ms</strong> and 13 consecutive latency spikes.
                   </p>
-                  <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60">
+                  <div className="text-[10px] font-mono text-muted pt-1 border-t border-line">
                     Baseline: 8.15ms • In-Fault: 1883.58ms • Delta: +23011.4%
                   </div>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3.5 space-y-1.5">
+                <div className="bg-panel border border-line rounded-lg p-3.5 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-rose-500" />
-                    <h4 className="text-xs font-semibold text-zinc-200">Availability Collapse at High Loss Threshold</h4>
+                    <h4 className="text-xs font-semibold text-ink">Availability Collapse at High Loss Threshold</h4>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-                    Under 80% packet loss (<Link to={`?experimentId=69`} className="text-cyan-400 hover:underline font-mono">#69</Link>), request availability collapsed to <strong>8.33%</strong> with 11 consecutive probe failures, failing to sustain HTTP connections.
+                  <p className="text-xs text-muted leading-relaxed font-sans">
+                    Under 80% packet loss (<Link to={`?experimentId=69`} className="text-tone-cyan hover:underline font-mono">#69</Link>), request availability collapsed to <strong>8.33%</strong> with 11 consecutive probe failures, failing to sustain HTTP connections.
                   </p>
-                  <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60">
+                  <div className="text-[10px] font-mono text-muted pt-1 border-t border-line">
                     1/12 successful probes • 11 timeout events (3.0s threshold)
                   </div>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3.5 space-y-1.5">
+                <div className="bg-panel border border-line rounded-lg p-3.5 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <h4 className="text-xs font-semibold text-zinc-200">Robust Containment Under CPU & Memory Saturation</h4>
+                    <h4 className="text-xs font-semibold text-ink">Robust Containment Under CPU & Memory Saturation</h4>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-                    Injected CPU stress (<Link to={`?experimentId=68`} className="text-cyan-400 hover:underline font-mono">#68</Link>) and memory pressure maintained <strong>100% availability</strong> with near-baseline mean latency (7.62ms vs 8.62ms baseline).
+                  <p className="text-xs text-muted leading-relaxed font-sans">
+                    Injected CPU stress (<Link to={`?experimentId=68`} className="text-tone-cyan hover:underline font-mono">#68</Link>) and memory pressure maintained <strong>100% availability</strong> with near-baseline mean latency (7.62ms vs 8.62ms baseline).
                   </p>
-                  <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60">
+                  <div className="text-[10px] font-mono text-muted pt-1 border-t border-line">
                     CPU workers: 2 • Availability: 100% • P95: 8.37ms
                   </div>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3.5 space-y-1.5">
+                <div className="bg-panel border border-line rounded-lg p-3.5 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400" />
-                    <h4 className="text-xs font-semibold text-zinc-200">Recovery Exceeded Configured RTO Deadlines</h4>
+                    <h4 className="text-xs font-semibold text-ink">Recovery Exceeded Configured RTO Deadlines</h4>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-                    3 experiments (<Link to={`?experimentId=68`} className="text-cyan-400 hover:underline font-mono">#68</Link>, <Link to={`?experimentId=69`} className="text-cyan-400 hover:underline font-mono">#69</Link>, <Link to={`?experimentId=72`} className="text-cyan-400 hover:underline font-mono">#72</Link>) exceeded RTO targets (taking 5.0s–6.0s to confirm steady state vs 0.5s–5.0s goals) due to consecutive-healthy requirements.
+                  <p className="text-xs text-muted leading-relaxed font-sans">
+                    3 experiments (<Link to={`?experimentId=68`} className="text-tone-cyan hover:underline font-mono">#68</Link>, <Link to={`?experimentId=69`} className="text-tone-cyan hover:underline font-mono">#69</Link>, <Link to={`?experimentId=72`} className="text-tone-cyan hover:underline font-mono">#72</Link>) exceeded RTO targets (taking 5.0s–6.0s to confirm steady state vs 0.5s–5.0s goals) due to consecutive-healthy requirements.
                   </p>
-                  <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60">
+                  <div className="text-[10px] font-mono text-muted pt-1 border-t border-line">
                     Required 3 consecutive healthy probes for stability signoff
                   </div>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3.5 space-y-1.5">
+                <div className="bg-panel border border-line rounded-lg p-3.5 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-violet-400" />
-                    <h4 className="text-xs font-semibold text-zinc-200">Tail Latency Divergence From Mean</h4>
+                    <h4 className="text-xs font-semibold text-ink">Tail Latency Divergence From Mean</h4>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                  <p className="text-xs text-muted leading-relaxed font-sans">
                     Tail latency (P95) diverged drastically during partial network degradation, with P95 being 2x higher than mean latency in #70 (3729ms P95 vs 1883ms mean), proving tail risk.
                   </p>
-                  <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60">
+                  <div className="text-[10px] font-mono text-muted pt-1 border-t border-line">
                     Mean hides extreme tail degradation; P95 exposes client impact
                   </div>
                 </div>
 
-                <div className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3.5 space-y-1.5">
+                <div className="bg-panel border border-line rounded-lg p-3.5 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                    <h4 className="text-xs font-semibold text-zinc-200">Nonlinear Packet Loss Threshold</h4>
+                    <h4 className="text-xs font-semibold text-ink">Nonlinear Packet Loss Threshold</h4>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                  <p className="text-xs text-muted leading-relaxed font-sans">
                     Service absorbs 5%–35% loss with &gt;92% availability through TCP retransmissions, followed by a steep cliff between 35% and 50% where availability drops to 35.7% and 8.3%.
                   </p>
-                  <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60">
+                  <div className="text-[10px] font-mono text-muted pt-1 border-t border-line">
                     Empirical cliff: 5% (100%) → 20% (92%) → 35% (93.3%) → 80% (8.3%)
                   </div>
                 </div>
@@ -1470,12 +1470,12 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                 SECTIONS 5 - 11: PROJECT-LEVEL GRAPHS & VISUALIZATIONS
             ==================================================================== */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                  <BarChart3 className="w-3.5 h-3.5 text-violet-400" />
+              <div className="flex items-center justify-between border-b border-line pb-2">
+                <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                  <BarChart3 className="w-3.5 h-3.5 text-tone-violet" />
                   Comparative Chaos Engineering Telemetry Charts
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-500">
+                <span className="text-[11px] font-mono text-muted">
                   {chronologicalExperiments.length} experiments plotted chronologically
                 </span>
               </div>
@@ -1484,13 +1484,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 
                 {/* Section 5: Outcome Distribution */}
-                <div className="lg:col-span-4 bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="lg:col-span-4 bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div>
-                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                      <PieChart className="w-3.5 h-3.5 text-emerald-400" />
+                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                      <PieChart className="w-3.5 h-3.5 text-tone-emerald" />
                       Experiment Outcome Distribution
                     </h4>
-                    <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    <p className="text-[11px] text-muted font-mono mt-0.5">
                       Execution completion and measurement validity
                     </p>
                   </div>
@@ -1520,39 +1520,39 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-[11px] font-mono border-t border-zinc-800/80 pt-2.5">
-                    <div className="flex items-center justify-between text-zinc-400">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] font-mono border-t border-line pt-2.5">
+                    <div className="flex items-center justify-between text-muted">
                       <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-400" /> Completed</span>
-                      <strong className="text-zinc-200">{outcomeData.find(d => d.name === 'Completed')?.value || 0}</strong>
+                      <strong className="text-ink">{outcomeData.find(d => d.name === 'Completed')?.value || 0}</strong>
                     </div>
-                    <div className="flex items-center justify-between text-zinc-400">
+                    <div className="flex items-center justify-between text-muted">
                       <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-400" /> Failed</span>
-                      <strong className="text-zinc-200">{outcomeData.find(d => d.name === 'Failed')?.value || 0}</strong>
+                      <strong className="text-ink">{outcomeData.find(d => d.name === 'Failed')?.value || 0}</strong>
                     </div>
-                    <div className="flex items-center justify-between text-zinc-400">
+                    <div className="flex items-center justify-between text-muted">
                       <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400" /> Cancelled</span>
-                      <strong className="text-zinc-200">{outcomeData.find(d => d.name === 'Cancelled')?.value || 0}</strong>
+                      <strong className="text-ink">{outcomeData.find(d => d.name === 'Cancelled')?.value || 0}</strong>
                     </div>
-                    <div className="flex items-center justify-between text-zinc-400">
+                    <div className="flex items-center justify-between text-muted">
                       <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-zinc-500" /> Inconclusive</span>
-                      <strong className="text-zinc-200">{outcomeData.find(d => d.name === 'Inconclusive')?.value || 0}</strong>
+                      <strong className="text-ink">{outcomeData.find(d => d.name === 'Inconclusive')?.value || 0}</strong>
                     </div>
                   </div>
                 </div>
 
                 {/* Section 6: Resilience Score Trend Line Chart */}
-                <div className="lg:col-span-8 bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="lg:col-span-8 bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                        <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                        <TrendingUp className="w-3.5 h-3.5 text-tone-cyan" />
                         Resilience Score Progression (0–100)
                       </h4>
-                      <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                      <p className="text-[11px] text-muted font-mono mt-0.5">
                         Plotted across completed chaos experiments chronologically
                       </p>
                     </div>
-                    <span className="text-[10px] font-mono text-zinc-400">
+                    <span className="text-[10px] font-mono text-muted">
                       Click point to inspect forensic detail
                     </span>
                   </div>
@@ -1587,11 +1587,11 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-muted border-t border-line pt-2">
                     <span>90+ Grade A (Excellent)</span>
                     <span>75–89 Grade B (Resilient)</span>
                     <span>60–74 Grade C (Degraded)</span>
-                    <span className="text-rose-400">&lt;60 Grade F (Fragile)</span>
+                    <span className="text-tone-rose">&lt;60 Grade F (Fragile)</span>
                   </div>
                 </div>
 
@@ -1601,18 +1601,18 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 
                 {/* Section 7: Recovery Time Trend Line Chart */}
-                <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div>
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-amber-400" />
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5 text-tone-amber" />
                         Recovery Time vs RTO Target (seconds)
                       </h4>
-                      <span className="text-[10px] font-mono text-rose-400">
+                      <span className="text-[10px] font-mono text-tone-rose">
                         Highlights recovery_time &gt; RTO
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    <p className="text-[11px] text-muted font-mono mt-0.5">
                       Empirical recovery time vs experiment-specific RTO deadline
                     </p>
                   </div>
@@ -1663,21 +1663,21 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-muted border-t border-line pt-2">
                     <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#10B981]" /> Measured Recovery</span>
                     <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#F59E0B] border-dashed" /> Configured RTO</span>
-                    <span className="text-rose-400">● Red point = RTO violated</span>
+                    <span className="text-tone-rose">● Red point = RTO violated</span>
                   </div>
                 </div>
 
                 {/* Section 8: Baseline vs Fault Latency */}
-                <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div>
-                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                      <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
+                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                      <BarChart3 className="w-3.5 h-3.5 text-tone-cyan" />
                       Baseline vs In-Fault Mean Latency (ms)
                     </h4>
-                    <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    <p className="text-[11px] text-muted font-mono mt-0.5">
                       Steady-state baseline mean compared to in-fault request latency
                     </p>
                   </div>
@@ -1701,7 +1701,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-muted border-t border-line pt-2">
                     <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded bg-[#06B6D4]" /> Baseline Mean Latency</span>
                     <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded bg-[#F43F5E]" /> In-Fault Mean Latency</span>
                     <span>Last 12 experiments displayed</span>
@@ -1714,13 +1714,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 
                 {/* Section 9: P95 Latency Comparison */}
-                <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div>
-                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                      <Activity className="w-3.5 h-3.5 text-violet-400" />
+                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                      <Activity className="w-3.5 h-3.5 text-tone-violet" />
                       P95 Tail Latency Comparison (ms)
                     </h4>
-                    <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    <p className="text-[11px] text-muted font-mono mt-0.5">
                       Tail latency (P95) uncovers tail lag hidden by mean values
                     </p>
                   </div>
@@ -1744,20 +1744,20 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2 flex items-center justify-between">
+                  <div className="text-[10px] font-mono text-muted border-t border-line pt-2 flex items-center justify-between">
                     <span>#70 P95 exploded to 3729.67ms</span>
-                    <span className="text-amber-400">#69 P95 unavailable (1 sample)</span>
+                    <span className="text-tone-amber">#69 P95 unavailable (1 sample)</span>
                   </div>
                 </div>
 
                 {/* Section 10: Availability by Experiment */}
-                <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div>
-                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                       Availability by Experiment (%)
                     </h4>
-                    <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    <p className="text-[11px] text-muted font-mono mt-0.5">
                       Percentage of successful HTTP requests during fault injection
                     </p>
                   </div>
@@ -1786,21 +1786,21 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2 flex items-center justify-between">
-                    <span className="text-emerald-400">Green &gt;= 90%</span>
-                    <span className="text-amber-400">Amber 70-89%</span>
-                    <span className="text-rose-400">Red &lt; 70% (#69: 8.33%)</span>
+                  <div className="text-[10px] font-mono text-muted border-t border-line pt-2 flex items-center justify-between">
+                    <span className="text-tone-emerald">Green &gt;= 90%</span>
+                    <span className="text-tone-amber">Amber 70-89%</span>
+                    <span className="text-tone-rose">Red &lt; 70% (#69: 8.33%)</span>
                   </div>
                 </div>
 
                 {/* Section 11: Fault Severity vs Impact Curve */}
-                <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
+                <div className="bg-panel border border-line rounded-xl p-4 flex flex-col justify-between print-break-inside-avoid">
                   <div>
-                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                      <Zap className="w-3.5 h-3.5 text-amber-400" />
+                    <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                      <Zap className="w-3.5 h-3.5 text-tone-amber" />
                       Fault Severity vs Impact (Resilience Curve)
                     </h4>
-                    <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                    <p className="text-[11px] text-muted font-mono mt-0.5">
                       Packet loss severity vs availability % across 7 experiments
                     </p>
                   </div>
@@ -1830,9 +1830,9 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2 flex items-center justify-between">
+                  <div className="text-[10px] font-mono text-muted border-t border-line pt-2 flex items-center justify-between">
                     <span>Cliff identified between 35% and 50%</span>
-                    <span className="text-cyan-400">Nonlinear cliff</span>
+                    <span className="text-tone-cyan">Nonlinear cliff</span>
                   </div>
                 </div>
 
@@ -1846,13 +1846,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               
               {/* Section 13: Project Resilience Matrix */}
-              <div className="lg:col-span-7 bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 space-y-3 print-break-inside-avoid">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                    <Shield className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="lg:col-span-7 bg-panel border border-line rounded-xl p-4 space-y-3 print-break-inside-avoid">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                    <Shield className="w-3.5 h-3.5 text-tone-emerald" />
                     Project Resilience Objective Matrix
                   </h4>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     High-density engineering scorecard
                   </span>
                 </div>
@@ -1860,7 +1860,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-zinc-800 text-zinc-500 font-mono text-[10px] uppercase">
+                      <tr className="border-b border-line text-muted font-mono text-[10px] uppercase">
                         <th className="py-2 px-2.5 font-medium">Fault Vector</th>
                         <th className="py-2 px-2.5 font-medium">Availability</th>
                         <th className="py-2 px-2.5 font-medium">Latency Impact</th>
@@ -1871,37 +1871,37 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </thead>
                     <tbody className="divide-y divide-zinc-800/50 font-mono text-[11px]">
                       {resilienceMatrix.map(m => (
-                        <tr key={m.fault_type} className="hover:bg-zinc-900/30 text-zinc-300">
-                          <td className="py-2.5 px-2.5 font-semibold text-zinc-200">
+                        <tr key={m.fault_type} className="hover:bg-panel/30 text-secondary">
+                          <td className="py-2.5 px-2.5 font-semibold text-ink">
                             {m.name}
-                            <span className="text-[10px] text-zinc-500 block font-normal">{m.count} runs</span>
+                            <span className="text-[10px] text-muted block font-normal">{m.count} runs</span>
                           </td>
                           <td className="py-2.5 px-2.5">
                             <span className={`inline-flex items-center gap-1 ${
-                              m.availStatus === 'pass' ? 'text-emerald-400' : (m.availStatus === 'warn' ? 'text-amber-400' : 'text-rose-400')
+                              m.availStatus === 'pass' ? 'text-tone-emerald' : (m.availStatus === 'warn' ? 'text-tone-amber' : 'text-tone-rose')
                             }`}>
                               {m.availStatus === 'pass' ? '✓' : (m.availStatus === 'warn' ? '⚠' : '✕')}
                               <span>{m.avg_avail}</span>
                             </span>
                           </td>
-                          <td className="py-2.5 px-2.5 text-zinc-400 truncate max-w-[140px]" title={m.max_degradation}>
+                          <td className="py-2.5 px-2.5 text-muted truncate max-w-[140px]" title={m.max_degradation}>
                             {m.max_degradation}
                           </td>
                           <td className="py-2.5 px-2.5">
-                            <span className={m.recoveryStatus === 'pass' ? 'text-zinc-200' : 'text-amber-400'}>
+                            <span className={m.recoveryStatus === 'pass' ? 'text-ink' : 'text-tone-amber'}>
                               {m.avg_recovery}
                             </span>
                           </td>
                           <td className="py-2.5 px-2.5">
                             <span className={`inline-flex items-center gap-1 ${
-                              m.rtoStatus === 'pass' ? 'text-emerald-400' : 'text-rose-400'
+                              m.rtoStatus === 'pass' ? 'text-tone-emerald' : 'text-tone-rose'
                             }`}>
                               {m.rtoStatus === 'pass' ? '✓' : '✕'}
                               <span>{m.rto_compliance}</span>
                             </span>
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-bold text-zinc-100">
-                            {m.avg_score} <span className="text-[10px] text-zinc-500 font-normal">/ 100</span>
+                          <td className="py-2.5 px-2.5 text-right font-bold text-ink">
+                            {m.avg_score} <span className="text-[10px] text-muted font-normal">/ 100</span>
                           </td>
                         </tr>
                       ))}
@@ -1911,13 +1911,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               </div>
 
               {/* Section 28: Cross-Experiment Patterns */}
-              <div className="lg:col-span-5 bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 space-y-3 print-break-inside-avoid">
-                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                  <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                    <Network className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="lg:col-span-5 bg-panel border border-line rounded-xl p-4 space-y-3 print-break-inside-avoid">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                    <Network className="w-3.5 h-3.5 text-tone-cyan" />
                     Detected Systemic Patterns
                   </h4>
-                  <span className="text-[10px] font-mono text-zinc-500">
+                  <span className="text-[10px] font-mono text-muted">
                     Recurring across tests
                   </span>
                 </div>
@@ -1925,21 +1925,21 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                 <div className="space-y-2.5">
                   {(collective?.cross_experiment_patterns || []).length > 0 ? (
                     collective!.cross_experiment_patterns.map((p, idx) => (
-                      <div key={idx} className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-2.5 space-y-1">
-                        <div className="flex items-center justify-between text-xs font-semibold text-zinc-200">
+                      <div key={idx} className="bg-panel border border-line rounded-lg p-2.5 space-y-1">
+                        <div className="flex items-center justify-between text-xs font-semibold text-ink">
                           <span>{p.pattern}</span>
                         </div>
-                        <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">
+                        <p className="text-[11px] text-muted leading-relaxed font-sans">
                           {p.impact}
                         </p>
-                        <div className="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/60 flex items-center justify-between">
-                          <span className="text-cyan-400 truncate max-w-[200px]" title={p.evidence}>{p.evidence}</span>
-                          <span className="text-zinc-500">Root cause indicated</span>
+                        <div className="text-[10px] font-mono text-muted pt-1 border-t border-line flex items-center justify-between">
+                          <span className="text-tone-cyan truncate max-w-[200px]" title={p.evidence}>{p.evidence}</span>
+                          <span className="text-muted">Root cause indicated</span>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <div className="text-xs text-zinc-500 font-mono py-4 text-center">
+                    <div className="text-xs text-muted font-mono py-4 text-center">
                       No recurring failure patterns detected.
                     </div>
                   )}
@@ -1951,30 +1951,30 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
             {/* ===================================================================
                 SECTION 14 - 27: INDIVIDUAL EXPERIMENT FORENSIC INSPECTION
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl p-4 md:p-6 space-y-6 print-break-inside-avoid">
+            <div className="bg-panel border border-line rounded-xl p-4 md:p-6 space-y-6 print-break-inside-avoid">
               
               {/* Section 14: Experiment Detail Selector */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
                 <div>
-                  <h3 className="text-sm font-semibold font-mono uppercase tracking-wider text-white flex items-center gap-2">
-                    <Target className="w-4 h-4 text-emerald-400" />
+                  <h3 className="text-sm font-semibold font-mono uppercase tracking-wider text-ink flex items-center gap-2">
+                    <Target className="w-4 h-4 text-tone-emerald" />
                     Forensic Experiment Analysis
                   </h3>
-                  <p className="text-xs text-zinc-400 font-mono mt-0.5">
+                  <p className="text-xs text-muted font-mono mt-0.5">
                     Select an individual experiment to examine raw time-series probes, timeline phases, and root causes
                   </p>
                 </div>
 
                 {/* Dropdown Selector */}
                 <div className="flex items-center gap-2 no-print">
-                  <label htmlFor="exp-select" className="text-xs font-mono text-zinc-400">
+                  <label htmlFor="exp-select" className="text-xs font-mono text-muted">
                     Analyze Experiment:
                   </label>
                   <select
                     id="exp-select"
                     value={selectedExperimentId || ''}
                     onChange={(e) => setSelectedExperimentId(Number(e.target.value))}
-                    className="h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-200 focus:outline-none focus:border-cyan-500 cursor-pointer"
+                    className="h-8 px-2.5 rounded-md bg-panel border border-line text-xs font-mono text-ink focus:outline-none focus:border-cyan-500 cursor-pointer"
                   >
                     {experiments.map(exp => (
                       <option key={exp.id} value={exp.id}>
@@ -1986,10 +1986,10 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   {selectedExperimentId && (
                     <Link
                       to={`${basePrefix}/projects/${projectId}/chaos/reports/${selectedExperimentId}`}
-                      className="h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
+                      className="h-8 px-2.5 rounded-md bg-panel border border-line hover:bg-inset text-xs font-mono text-secondary hover:text-ink flex items-center gap-1.5 transition-colors"
                       title="Open standalone dedicated report page"
                     >
-                      <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+                      <ExternalLink className="w-3.5 h-3.5 text-tone-cyan" />
                       <span>Dedicated URL</span>
                     </Link>
                   )}
@@ -1999,7 +1999,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               {isLoadingDetail && (
                 <div className="space-y-3 py-6 text-center">
                   <div className="w-6 h-6 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto" />
-                  <p className="text-xs text-zinc-500 font-mono">Loading telemetry and forensic findings for experiment #{selectedExperimentId}...</p>
+                  <p className="text-xs text-muted font-mono">Loading telemetry and forensic findings for experiment #{selectedExperimentId}...</p>
                 </div>
               )}
 
@@ -2007,45 +2007,45 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                 <div className="space-y-6">
                   
                   {/* Section 15: Individual Experiment Header */}
-                  <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="bg-panel border border-line rounded-lg p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold font-mono text-white">
+                        <span className="text-sm font-bold font-mono text-ink">
                           #{selectedExpReport.metadata.id} — {formatFaultName(selectedExpReport.metadata.fault_type)}
                         </span>
                         <span className={`px-2 py-0.2 rounded text-[11px] font-mono border ${
                           selectedExpReport.metadata.status === 'completed'
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                            : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                            ? 'bg-emerald-500/10 border-emerald-500/30 text-tone-emerald'
+                            : 'bg-rose-500/10 border-rose-500/30 text-tone-rose'
                         }`}>
                           {selectedExpReport.metadata.status.toUpperCase()}
                         </span>
                       </div>
-                      <div className="text-xs font-mono text-zinc-400 flex flex-wrap gap-x-3 gap-y-1">
-                        <span>Target: <strong className="text-zinc-200">{selectedExpReport.metadata.target}</strong></span>
+                      <div className="text-xs font-mono text-muted flex flex-wrap gap-x-3 gap-y-1">
+                        <span>Target: <strong className="text-ink">{selectedExpReport.metadata.target}</strong></span>
                         <span>•</span>
-                        <span>Config: <strong className="text-zinc-200">{formatParamsSummary(selectedExpReport.metadata.fault_type, selectedExpReport.metadata.parameters)}</strong></span>
+                        <span>Config: <strong className="text-ink">{formatParamsSummary(selectedExpReport.metadata.fault_type, selectedExpReport.metadata.parameters)}</strong></span>
                         <span>•</span>
-                        <span>Duration: <strong className="text-zinc-200">{selectedExpReport.metadata.fault_window_seconds || selectedExpReport.metadata.duration_seconds}s</strong></span>
+                        <span>Duration: <strong className="text-ink">{selectedExpReport.metadata.fault_window_seconds || selectedExpReport.metadata.duration_seconds}s</strong></span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3">
                       <div className="text-right font-mono">
-                        <span className="text-[10px] text-zinc-500 uppercase block">Resilience Score</span>
+                        <span className="text-[10px] text-muted uppercase block">Resilience Score</span>
                         <div className="flex items-baseline gap-1.5 justify-end">
-                          <span className="text-xl font-bold text-white">
+                          <span className="text-xl font-bold text-ink">
                             {selectedExpReport.score_summary.score !== null ? selectedExpReport.score_summary.score : 'INCONCLUSIVE'}
                           </span>
-                          {selectedExpReport.score_summary.score !== null && <span className="text-xs text-zinc-400">/ 100</span>}
+                          {selectedExpReport.score_summary.score !== null && <span className="text-xs text-muted">/ 100</span>}
                           <span className={`px-1.5 py-0.2 rounded text-[10px] border ${getScoreGradeColor(selectedExpReport.score_summary.grade)}`}>
                             {selectedExpReport.score_summary.grade || 'INCONCLUSIVE'}
                           </span>
                         </div>
                       </div>
 
-                      <div className="pl-3 border-l border-zinc-800 text-right font-mono">
-                        <span className="text-[10px] text-zinc-500 uppercase block">Hypothesis</span>
+                      <div className="pl-3 border-l border-line text-right font-mono">
+                        <span className="text-[10px] text-muted uppercase block">Hypothesis</span>
                         {(() => {
                           const vb = getVerdictBadge(selectedExpReport.hypothesis.verdict);
                           return (
@@ -2060,60 +2060,60 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   </div>
 
                   {/* Section 16: Experiment Timeline Graph */}
-                  <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-3">
-                    <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-4 space-y-3">
+                    <div className="flex items-center justify-between border-b border-line pb-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5 text-tone-violet" />
                         Experiment Phase Timeline
                       </h4>
-                      <span className="text-[11px] font-mono text-zinc-500">
+                      <span className="text-[11px] font-mono text-muted">
                         {selectedExpReport.timeline?.length || 0} discrete lifecycle phases recorded
                       </span>
                     </div>
 
                     {/* Horizontal Visual Phase Bar */}
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs font-mono">
-                      <div className="bg-zinc-900 border border-zinc-800 p-2.5 rounded">
-                        <span className="text-[10px] text-emerald-400 block uppercase font-semibold">1. Baseline Phase</span>
-                        <span className="text-zinc-200 block text-xs mt-0.5">
+                      <div className="bg-panel border border-line p-2.5 rounded">
+                        <span className="text-[10px] text-tone-emerald block uppercase font-semibold">1. Baseline Phase</span>
+                        <span className="text-ink block text-xs mt-0.5">
                           {selectedExpReport.baseline.probes_count || 10} probes measured
                         </span>
-                        <span className="text-[10px] text-zinc-500">
+                        <span className="text-[10px] text-muted">
                           Mean: {selectedExpReport.baseline.mean_latency_ms || 8.15}ms
                         </span>
                       </div>
 
-                      <div className="bg-zinc-900 border border-zinc-800 p-2.5 rounded">
-                        <span className="text-[10px] text-rose-400 block uppercase font-semibold">2. Fault Injection</span>
-                        <span className="text-zinc-200 block text-xs mt-0.5">
+                      <div className="bg-panel border border-line p-2.5 rounded">
+                        <span className="text-[10px] text-tone-rose block uppercase font-semibold">2. Fault Injection</span>
+                        <span className="text-ink block text-xs mt-0.5">
                           {selectedExpReport.metadata.fault_window_seconds || selectedExpReport.metadata.duration_seconds}s active fault
                         </span>
-                        <span className="text-[10px] text-zinc-500">
+                        <span className="text-[10px] text-muted">
                           Avail: {selectedExpReport.experiment_metrics.availability_percent}%
                         </span>
                       </div>
 
-                      <div className="bg-zinc-900 border border-zinc-800 p-2.5 rounded">
-                        <span className="text-[10px] text-amber-400 block uppercase font-semibold">3. Rollback & State Clean</span>
-                        <span className="text-zinc-200 block text-xs mt-0.5">
+                      <div className="bg-panel border border-line p-2.5 rounded">
+                        <span className="text-[10px] text-tone-amber block uppercase font-semibold">3. Rollback & State Clean</span>
+                        <span className="text-ink block text-xs mt-0.5">
                           Container uncorrupted
                         </span>
-                        <span className="text-[10px] text-zinc-500">
+                        <span className="text-[10px] text-muted">
                           Workload rules removed
                         </span>
                       </div>
 
-                      <div className="bg-zinc-900 border border-zinc-800 p-2.5 rounded">
-                        <span className="text-[10px] text-cyan-400 block uppercase font-semibold">4. Steady-State Recovery</span>
-                        <span className="text-zinc-200 block text-xs mt-0.5">
+                      <div className="bg-panel border border-line p-2.5 rounded">
+                        <span className="text-[10px] text-tone-cyan block uppercase font-semibold">4. Steady-State Recovery</span>
+                        <span className="text-ink block text-xs mt-0.5">
                           {selectedExpReport.recovery.recovery_time_seconds !== null && selectedExpReport.recovery.recovery_time_seconds !== undefined
                             ? `${selectedExpReport.recovery.recovery_time_seconds}s recovery`
                             : 'Inconclusive recovery'}
                         </span>
                         <span className={`text-[10px] ${
                           selectedExpReport.recovery.rto_target_met === true
-                            ? 'text-emerald-400'
-                            : (selectedExpReport.recovery.rto_target_met === false ? 'text-rose-400' : 'text-zinc-400')
+                            ? 'text-tone-emerald'
+                            : (selectedExpReport.recovery.rto_target_met === false ? 'text-tone-rose' : 'text-muted')
                         }`}>
                           {selectedExpReport.recovery.rto_target_met === true
                             ? `RTO Met (Target ${selectedExpReport.recovery.rto_target_seconds}s)`
@@ -2127,10 +2127,10 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     {/* Discrete Events Timeline */}
                     <div className="space-y-1.5 pt-2">
                       {selectedExpReport.timeline?.map((ev, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-xs font-mono text-zinc-300">
-                          <span className="text-zinc-500 text-[10px] w-14 shrink-0 pt-0.5">{ev.time}</span>
+                        <div key={idx} className="flex items-start gap-2.5 text-xs font-mono text-secondary">
+                          <span className="text-muted text-[10px] w-14 shrink-0 pt-0.5">{ev.time}</span>
                           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 shrink-0" />
-                          <span className="leading-snug text-zinc-300">{ev.event}</span>
+                          <span className="leading-snug text-secondary">{ev.event}</span>
                         </div>
                       ))}
                     </div>
@@ -2140,17 +2140,17 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     
                     {/* Section 17: Latency Time-Series */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-2">
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-2">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                          <Activity className="w-3.5 h-3.5 text-rose-400" />
+                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                          <Activity className="w-3.5 h-3.5 text-tone-rose" />
                           Raw Probe Latency Time-Series (ms)
                         </h4>
-                        <span className="text-[10px] font-mono text-zinc-500">
+                        <span className="text-[10px] font-mono text-muted">
                           {selectedExpReport.experiment_metrics.probe_events?.length || 0} observations
                         </span>
                       </div>
-                      <p className="text-[11px] text-zinc-500 font-mono">
+                      <p className="text-[11px] text-muted font-mono">
                         Reveals latency explosion, spikes, oscillation, or gradual recovery
                       </p>
 
@@ -2195,30 +2195,30 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                             </LineChart>
                           </ResponsiveContainer>
                         ) : (
-                          <div className="h-full flex items-center justify-center text-xs text-zinc-500 font-mono">
+                          <div className="h-full flex items-center justify-center text-xs text-muted font-mono">
                             No discrete probe time-series recorded for this experiment.
                           </div>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2">
+                      <div className="flex items-center justify-between text-[10px] font-mono text-muted border-t border-line pt-2">
                         <span className="flex items-center gap-1.5"><span className="w-2.5 h-0.5 bg-[#06B6D4] border-dashed" /> Baseline Reference ({selectedExpReport.baseline.mean_latency_ms}ms)</span>
-                        <span className="text-rose-400">Peak: {selectedExpReport.experiment_metrics.max_latency_ms || 3729.67}ms</span>
+                        <span className="text-tone-rose">Peak: {selectedExpReport.experiment_metrics.max_latency_ms || 3729.67}ms</span>
                       </div>
                     </div>
 
                     {/* Section 18: Availability Time-Series Probe Strip */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-2">
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-2">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                           Probe-by-Probe Availability Timeline
                         </h4>
-                        <span className="text-[10px] font-mono text-zinc-500">
+                        <span className="text-[10px] font-mono text-muted">
                           ● Healthy • × Failed • T Timeout
                         </span>
                       </div>
-                      <p className="text-[11px] text-zinc-500 font-mono">
+                      <p className="text-[11px] text-muted font-mono">
                         Unmasks intermittent dropped requests and consecutive failure bursts
                       </p>
 
@@ -2230,13 +2230,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                               const isFail = !p.success && !p.timeout;
                               const isPass = p.success;
 
-                              let bg = 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400';
+                              let bg = 'bg-emerald-500/10 border-emerald-500/30 text-tone-emerald';
                               let symbol = '●';
                               if (isTimeout) {
-                                bg = 'bg-amber-500/20 border-amber-500/40 text-amber-400 font-bold';
+                                bg = 'bg-amber-500/20 border-amber-500/40 text-tone-amber font-bold';
                                 symbol = 'T';
                               } else if (isFail) {
-                                bg = 'bg-rose-500/20 border-rose-500/40 text-rose-400 font-bold';
+                                bg = 'bg-rose-500/20 border-rose-500/40 text-tone-rose font-bold';
                                 symbol = '×';
                               }
 
@@ -2254,15 +2254,15 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                             })}
                           </div>
                         ) : (
-                          <div className="py-8 text-center text-xs text-zinc-500 font-mono">
+                          <div className="py-8 text-center text-xs text-muted font-mono">
                             No discrete probe events available.
                           </div>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-zinc-800/80 pt-2">
+                      <div className="flex items-center justify-between text-[10px] font-mono text-muted border-t border-line pt-2">
                         <span>Successful: {selectedExpReport.experiment_metrics.successful_probes}</span>
-                        <span className="text-rose-400">Failed / Timeout: {selectedExpReport.experiment_metrics.failed_probes}</span>
+                        <span className="text-tone-rose">Failed / Timeout: {selectedExpReport.experiment_metrics.failed_probes}</span>
                         <span>Overall: {selectedExpReport.experiment_metrics.availability_percent}%</span>
                       </div>
                     </div>
@@ -2270,13 +2270,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   </div>
 
                   {/* Section 19: Resource Utilization Charts */}
-                  <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-3">
-                    <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                        <Cpu className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-4 space-y-3">
+                    <div className="flex items-center justify-between border-b border-line pb-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                        <Cpu className="w-3.5 h-3.5 text-tone-violet" />
                         Host & Container Resource Utilization Telemetry
                       </h4>
-                      <span className="text-[10px] font-mono text-zinc-500">
+                      <span className="text-[10px] font-mono text-muted">
                         Target container cgroup metrics
                       </span>
                     </div>
@@ -2284,8 +2284,8 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     {selectedExpReport.experiment_metrics.probe_events && selectedExpReport.experiment_metrics.probe_events.some(p => p.cpu_percent !== null || p.memory_percent !== null) ? (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* CPU Utilization */}
-                        <div className="bg-zinc-950 border border-zinc-800/80 rounded p-3">
-                          <span className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">CPU Utilization (%)</span>
+                        <div className="bg-panel border border-line rounded p-3">
+                          <span className="text-[10px] font-mono text-muted uppercase block mb-1">CPU Utilization (%)</span>
                           <div className="h-40 w-full">
                             <ResponsiveContainer width="100%" height="100%">
                               <LineChart data={selectedExpReport.experiment_metrics.probe_events}>
@@ -2300,8 +2300,8 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                         </div>
 
                         {/* Memory Utilization */}
-                        <div className="bg-zinc-950 border border-zinc-800/80 rounded p-3">
-                          <span className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Memory Utilization (%)</span>
+                        <div className="bg-panel border border-line rounded p-3">
+                          <span className="text-[10px] font-mono text-muted uppercase block mb-1">Memory Utilization (%)</span>
                           <div className="h-40 w-full">
                             <ResponsiveContainer width="100%" height="100%">
                               <LineChart data={selectedExpReport.experiment_metrics.probe_events}>
@@ -2316,7 +2316,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                         </div>
                       </div>
                     ) : (
-                      <div className="py-4 text-center text-xs text-zinc-500 font-mono">
+                      <div className="py-4 text-center text-xs text-muted font-mono">
                         Resource telemetry unavailable for this experiment.
                       </div>
                     )}
@@ -2326,101 +2326,101 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     
                     {/* Section 20: Latency Distribution */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-3">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2 border-b border-zinc-800/80 pb-2">
-                        <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-3">
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2 border-b border-line pb-2">
+                        <BarChart3 className="w-3.5 h-3.5 text-tone-cyan" />
                         Latency Percentile Distribution
                       </h4>
 
                       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono text-xs">
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">P50</span>
-                          <span className="text-zinc-200 font-semibold">{selectedExpReport.experiment_metrics.p50_latency_ms ? `${selectedExpReport.experiment_metrics.p50_latency_ms}ms` : 'N/A'}</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">P50</span>
+                          <span className="text-ink font-semibold">{selectedExpReport.experiment_metrics.p50_latency_ms ? `${selectedExpReport.experiment_metrics.p50_latency_ms}ms` : 'N/A'}</span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">P75</span>
-                          <span className="text-zinc-200 font-semibold">{selectedExpReport.experiment_metrics.p75_latency_ms ? `${selectedExpReport.experiment_metrics.p75_latency_ms}ms` : 'N/A'}</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">P75</span>
+                          <span className="text-ink font-semibold">{selectedExpReport.experiment_metrics.p75_latency_ms ? `${selectedExpReport.experiment_metrics.p75_latency_ms}ms` : 'N/A'}</span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">P90</span>
-                          <span className="text-zinc-200 font-semibold">{selectedExpReport.experiment_metrics.p90_latency_ms ? `${selectedExpReport.experiment_metrics.p90_latency_ms}ms` : 'N/A'}</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">P90</span>
+                          <span className="text-ink font-semibold">{selectedExpReport.experiment_metrics.p90_latency_ms ? `${selectedExpReport.experiment_metrics.p90_latency_ms}ms` : 'N/A'}</span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-rose-400 uppercase block">P95</span>
-                          <span className="text-rose-400 font-semibold">{selectedExpReport.experiment_metrics.p95_latency_ms ? `${selectedExpReport.experiment_metrics.p95_latency_ms}ms` : 'P95 unavail.'}</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-tone-rose uppercase block">P95</span>
+                          <span className="text-tone-rose font-semibold">{selectedExpReport.experiment_metrics.p95_latency_ms ? `${selectedExpReport.experiment_metrics.p95_latency_ms}ms` : 'P95 unavail.'}</span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">P99</span>
-                          <span className="text-zinc-400 font-semibold">{selectedExpReport.experiment_metrics.p99_latency_ms ? `${selectedExpReport.experiment_metrics.p99_latency_ms}ms` : 'N/A (<20)'}</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">P99</span>
+                          <span className="text-muted font-semibold">{selectedExpReport.experiment_metrics.p99_latency_ms ? `${selectedExpReport.experiment_metrics.p99_latency_ms}ms` : 'N/A (<20)'}</span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">Max</span>
-                          <span className="text-zinc-200 font-semibold">{selectedExpReport.experiment_metrics.max_latency_ms ? `${selectedExpReport.experiment_metrics.max_latency_ms}ms` : 'N/A'}</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">Max</span>
+                          <span className="text-ink font-semibold">{selectedExpReport.experiment_metrics.max_latency_ms ? `${selectedExpReport.experiment_metrics.max_latency_ms}ms` : 'N/A'}</span>
                         </div>
                       </div>
 
-                      <div className="bg-zinc-950 border border-zinc-800/80 rounded p-2.5 text-xs font-mono space-y-1 text-zinc-400">
+                      <div className="bg-panel border border-line rounded p-2.5 text-xs font-mono space-y-1 text-muted">
                         <div className="flex justify-between">
                           <span>Steady-State Baseline Mean:</span>
-                          <span className="text-zinc-200 font-semibold">{selectedExpReport.baseline.mean_latency_ms || 8.15}ms</span>
+                          <span className="text-ink font-semibold">{selectedExpReport.baseline.mean_latency_ms || 8.15}ms</span>
                         </div>
                         <div className="flex justify-between">
                           <span>In-Fault Mean Latency:</span>
-                          <span className="text-rose-400 font-semibold">{selectedExpReport.experiment_metrics.mean_latency_ms || 1883.58}ms (+{selectedExpReport.experiment_metrics.latency_multiplier ? ((selectedExpReport.experiment_metrics.latency_multiplier - 1) * 100).toFixed(0) : 0}%)</span>
+                          <span className="text-tone-rose font-semibold">{selectedExpReport.experiment_metrics.mean_latency_ms || 1883.58}ms (+{selectedExpReport.experiment_metrics.latency_multiplier ? ((selectedExpReport.experiment_metrics.latency_multiplier - 1) * 100).toFixed(0) : 0}%)</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Section 24: Recovery Analysis */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                          <RotateCcw className="w-3.5 h-3.5 text-emerald-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-line pb-2">
+                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                          <RotateCcw className="w-3.5 h-3.5 text-tone-emerald" />
                           Recovery Analysis & RTO Compliance
                         </h4>
                         <span className={`px-2 py-0.2 rounded text-[10px] font-mono border font-semibold ${
                           selectedExpReport.recovery.rto_target_met === true
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                            : (selectedExpReport.recovery.rto_target_met === false ? 'bg-rose-500/10 border-rose-500/30 text-rose-400' : 'bg-zinc-500/10 border-zinc-500/30 text-zinc-400')
+                            ? 'bg-emerald-500/10 border-emerald-500/30 text-tone-emerald'
+                            : (selectedExpReport.recovery.rto_target_met === false ? 'bg-rose-500/10 border-rose-500/30 text-tone-rose' : 'bg-zinc-500/10 border-zinc-500/30 text-muted')
                         }`}>
                           RTO {selectedExpReport.recovery.rto_target_met === true ? 'MET' : (selectedExpReport.recovery.rto_target_met === false ? 'EXCEEDED' : 'INCONCLUSIVE')}
                         </span>
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">Recovery Time</span>
-                          <span className="text-sm font-bold text-white">
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">Recovery Time</span>
+                          <span className="text-sm font-bold text-ink">
                             {selectedExpReport.recovery.recovery_time_seconds !== null && selectedExpReport.recovery.recovery_time_seconds !== undefined
                               ? `${selectedExpReport.recovery.recovery_time_seconds}s`
                               : 'Inconclusive'}
                           </span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">RTO Target</span>
-                          <span className="text-sm font-bold text-amber-400">{selectedExpReport.recovery.rto_target_seconds}s</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">RTO Target</span>
+                          <span className="text-sm font-bold text-tone-amber">{selectedExpReport.recovery.rto_target_seconds}s</span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">Delta</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">Delta</span>
                           <span className={`text-sm font-bold ${
                             selectedExpReport.recovery.recovery_time_seconds !== null && selectedExpReport.recovery.recovery_time_seconds !== undefined
                               ? (selectedExpReport.recovery.recovery_time_seconds <= selectedExpReport.recovery.rto_target_seconds
-                                ? 'text-emerald-400'
-                                : 'text-rose-400')
-                              : 'text-zinc-400'
+                                ? 'text-tone-emerald'
+                                : 'text-tone-rose')
+                              : 'text-muted'
                           }`}>
                             {selectedExpReport.recovery.recovery_time_seconds !== null && selectedExpReport.recovery.recovery_time_seconds !== undefined
                               ? `${(selectedExpReport.recovery.recovery_time_seconds - selectedExpReport.recovery.rto_target_seconds).toFixed(3)}s`
                               : 'N/A'}
                           </span>
                         </div>
-                        <div className="bg-zinc-950 border border-zinc-800/80 p-2 rounded">
-                          <span className="text-[10px] text-zinc-500 uppercase block">Requirement</span>
-                          <span className="text-xs text-zinc-300 mt-0.5 block">{selectedExpReport.recovery.consecutive_healthy_required || 3} healthy</span>
+                        <div className="bg-panel border border-line p-2 rounded">
+                          <span className="text-[10px] text-muted uppercase block">Requirement</span>
+                          <span className="text-xs text-secondary mt-0.5 block">{selectedExpReport.recovery.consecutive_healthy_required || 3} healthy</span>
                         </div>
                       </div>
 
-                      <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+                      <p className="text-[11px] text-muted font-sans leading-relaxed">
                         Recovery is not defined as the first single successful probe; the Noir verification engine requires {selectedExpReport.recovery.consecutive_healthy_required || 3} consecutive steady-state responses to confirm stability and eliminate flapping.
                       </p>
                     </div>
@@ -2431,33 +2431,33 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     
                     {/* Section 21: Detected Anomalies */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                          <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-line pb-2">
+                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                          <AlertTriangle className="w-3.5 h-3.5 text-tone-amber" />
                           Detected Anomalies & Spikes ({experimentAnomalies.length})
                         </h4>
-                        <span className="text-[10px] font-mono text-zinc-500">
+                        <span className="text-[10px] font-mono text-muted">
                           {selectedExpReport.anomaly_summary?.spike_count ? `${selectedExpReport.anomaly_summary.spike_count} verified spikes` : 'Algorithmic deviations'}
                         </span>
                       </div>
 
                       {/* Anomaly Summary Metrics Strip */}
                       {selectedExpReport.anomaly_summary && (
-                        <div className="grid grid-cols-3 gap-2 text-[10px] font-mono bg-zinc-950/80 p-2 rounded border border-zinc-800/60">
+                        <div className="grid grid-cols-3 gap-2 text-[10px] font-mono bg-panel/80 p-2 rounded border border-line">
                           <div>
-                            <span className="text-zinc-500 uppercase block">Spikes:</span>
-                            <span className="font-semibold text-amber-400">{selectedExpReport.anomaly_summary.spike_count ?? experimentAnomalies.length} spikes</span>
+                            <span className="text-muted uppercase block">Spikes:</span>
+                            <span className="font-semibold text-tone-amber">{selectedExpReport.anomaly_summary.spike_count ?? experimentAnomalies.length} spikes</span>
                           </div>
                           <div>
-                            <span className="text-zinc-500 uppercase block">Peak Latency:</span>
-                            <span className="font-semibold text-rose-400">
+                            <span className="text-muted uppercase block">Peak Latency:</span>
+                            <span className="font-semibold text-tone-rose">
                               {selectedExpReport.anomaly_summary.peak_impact ? `${selectedExpReport.anomaly_summary.peak_impact.peak_latency_ms}ms` : 'N/A'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-zinc-500 uppercase block">First Impact:</span>
-                            <span className="font-semibold text-cyan-400">
+                            <span className="text-muted uppercase block">First Impact:</span>
+                            <span className="font-semibold text-tone-cyan">
                               {selectedExpReport.anomaly_summary.time_to_first_failure_sec !== undefined 
                                 ? `T+${selectedExpReport.anomaly_summary.time_to_first_failure_sec.toFixed(1)}s` 
                                 : 'Immediate'}
@@ -2469,32 +2469,32 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                       <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                         {experimentAnomalies.length > 0 ? (
                           experimentAnomalies.map((ano, idx) => (
-                            <div key={idx} className="bg-zinc-950 border border-zinc-800/80 rounded p-2.5 text-xs font-mono space-y-1">
+                            <div key={idx} className="bg-panel border border-line rounded p-2.5 text-xs font-mono space-y-1">
                               <div className="flex items-center justify-between">
-                                <span className="font-semibold text-zinc-200 flex items-center gap-1.5">
+                                <span className="font-semibold text-ink flex items-center gap-1.5">
                                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                                   <span>{ano.description}</span>
                                 </span>
                                 <span className={`text-[10px] px-1.5 py-0.2 rounded uppercase font-semibold ${
-                                  ano.severity === 'critical' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'
+                                  ano.severity === 'critical' ? 'bg-rose-500/20 text-tone-rose' : 'bg-amber-500/20 text-tone-amber'
                                 }`}>
                                   {ano.severity}
                                 </span>
                               </div>
-                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[11px] text-zinc-400 pt-0.5">
-                                <div>Obs: <strong className="text-rose-400">{ano.observed_value}ms</strong></div>
-                                <div>Base: <span className="text-cyan-400">{ano.baseline_value}ms</span></div>
-                                <div>Delta: <span className="text-zinc-300">+{ano.absolute_delta}ms</span></div>
-                                <div>Pct: <span className="text-rose-400 font-semibold">+{ano.deviation_pct}%</span></div>
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[11px] text-muted pt-0.5">
+                                <div>Obs: <strong className="text-tone-rose">{ano.observed_value}ms</strong></div>
+                                <div>Base: <span className="text-tone-cyan">{ano.baseline_value}ms</span></div>
+                                <div>Delta: <span className="text-secondary">+{ano.absolute_delta}ms</span></div>
+                                <div>Pct: <span className="text-tone-rose font-semibold">+{ano.deviation_pct}%</span></div>
                               </div>
-                              <div className="text-[10px] text-zinc-500 border-t border-zinc-850/60 pt-1 flex items-center justify-between">
+                              <div className="text-[10px] text-muted border-t border-line pt-1 flex items-center justify-between">
                                 <span className="truncate pr-2">Evidence: {ano.evidence}</span>
                                 {ano.timestamp && <span>{new Date(ano.timestamp).toLocaleTimeString()}</span>}
                               </div>
                             </div>
                           ))
                         ) : (
-                          <div className="text-xs text-zinc-500 font-mono py-6 text-center">
+                          <div className="text-xs text-muted font-mono py-6 text-center">
                             No anomalous deviations or spikes detected.
                           </div>
                         )}
@@ -2502,21 +2502,21 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </div>
 
                     {/* Section 25: Score Breakdown */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2">
-                          <Shield className="w-3.5 h-3.5 text-cyan-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-line pb-2">
+                        <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2">
+                          <Shield className="w-3.5 h-3.5 text-tone-cyan" />
                           Resilience Score Breakdown ({selectedExpReport.score_summary.score !== null ? `${selectedExpReport.score_summary.score}/100` : 'INCONCLUSIVE'})
                         </h4>
-                        <span className="text-[10px] font-mono text-zinc-500">
+                        <span className="text-[10px] font-mono text-muted">
                           Additive verification criteria
                         </span>
                       </div>
 
                       <div className="space-y-1.5 font-mono text-xs">
                         {selectedExpReport.score_summary.why?.map((explanation, idx) => (
-                          <div key={idx} className="bg-zinc-950 border border-zinc-800/60 rounded p-2 text-zinc-300 text-[11px] flex items-start gap-2">
-                            <span className="text-cyan-400 font-bold">•</span>
+                          <div key={idx} className="bg-panel border border-line rounded p-2 text-secondary text-[11px] flex items-start gap-2">
+                            <span className="text-tone-cyan font-bold">•</span>
                             <span className="leading-snug">{explanation}</span>
                           </div>
                         ))}
@@ -2529,23 +2529,23 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     
                     {/* Section 22: Evidence-Backed Findings */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2 border-b border-zinc-800/80 pb-2">
-                        <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2 border-b border-line pb-2">
+                        <FileText className="w-3.5 h-3.5 text-tone-emerald" />
                         Observability Findings
                       </h4>
 
                       <div className="space-y-2.5">
                         {selectedExpReport.findings?.map((f, idx) => (
                           <div key={idx} className="space-y-1">
-                            <h5 className="text-xs font-semibold text-zinc-200">{f.title}</h5>
+                            <h5 className="text-xs font-semibold text-ink">{f.title}</h5>
                             {f.evidence && (
-                              <p className="text-[11px] font-mono text-zinc-400 leading-relaxed bg-zinc-950 p-2 rounded border border-zinc-800/60">
+                              <p className="text-[11px] font-mono text-muted leading-relaxed bg-panel p-2 rounded border border-line">
                                 {f.evidence}
                               </p>
                             )}
                             {f.impact && (
-                              <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+                              <p className="text-[11px] text-muted font-sans leading-relaxed">
                                 <strong>Impact:</strong> {f.impact}
                               </p>
                             )}
@@ -2555,53 +2555,53 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                     </div>
 
                     {/* Section 23: Hypothesis Section */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2 border-b border-zinc-800/80 pb-2">
-                        <Target className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2 border-b border-line pb-2">
+                        <Target className="w-3.5 h-3.5 text-tone-amber" />
                         Hypothesis Validation
                       </h4>
 
                       <div className="space-y-2 font-mono text-xs">
                         <div>
-                          <span className="text-[10px] text-zinc-500 uppercase block">Stated Hypothesis</span>
-                          <p className="text-[11px] text-zinc-300 font-sans mt-0.5 leading-relaxed bg-zinc-950 p-2 rounded border border-zinc-800/60">
+                          <span className="text-[10px] text-muted uppercase block">Stated Hypothesis</span>
+                          <p className="text-[11px] text-secondary font-sans mt-0.5 leading-relaxed bg-panel p-2 rounded border border-line">
                             {selectedExpReport.hypothesis.hypothesis}
                           </p>
                         </div>
 
                         <div>
-                          <span className="text-[10px] text-zinc-500 uppercase block">Expected vs Observed</span>
-                          <p className="text-[11px] text-zinc-400 font-sans mt-0.5 leading-relaxed">
+                          <span className="text-[10px] text-muted uppercase block">Expected vs Observed</span>
+                          <p className="text-[11px] text-muted font-sans mt-0.5 leading-relaxed">
                             {selectedExpReport.hypothesis.expected_behavior}
                           </p>
                         </div>
 
-                        <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between">
-                          <span className="text-zinc-500">Evaluation Result:</span>
-                          <strong className="text-zinc-100">{selectedExpReport.hypothesis.verdict}</strong>
+                        <div className="pt-2 border-t border-line flex items-center justify-between">
+                          <span className="text-muted">Evaluation Result:</span>
+                          <strong className="text-ink">{selectedExpReport.hypothesis.verdict}</strong>
                         </div>
                       </div>
                     </div>
 
                     {/* Section 27: Recommendations */}
-                    <div className="bg-[#090A0F] border border-zinc-800 rounded-lg p-4 space-y-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-300 flex items-center gap-2 border-b border-zinc-800/80 pb-2">
-                        <Terminal className="w-3.5 h-3.5 text-violet-400" />
+                    <div className="bg-panel border border-line rounded-lg p-4 space-y-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-secondary flex items-center gap-2 border-b border-line pb-2">
+                        <Terminal className="w-3.5 h-3.5 text-tone-violet" />
                         Actionable Engineering Advice
                       </h4>
 
                       <div className="space-y-2.5">
                         {selectedExpReport.recommendations?.map((r, idx) => (
-                          <div key={idx} className="bg-zinc-950 border border-zinc-800/80 rounded p-2.5 space-y-1 text-xs">
+                          <div key={idx} className="bg-panel border border-line rounded p-2.5 space-y-1 text-xs">
                             <div className="flex items-center justify-between">
-                              <h5 className="font-semibold text-zinc-200">{r.title}</h5>
+                              <h5 className="font-semibold text-ink">{r.title}</h5>
                               <span className={`text-[9px] px-1 py-0.2 rounded uppercase ${
-                                r.priority === 'High' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'
+                                r.priority === 'High' ? 'bg-rose-500/20 text-tone-rose' : 'bg-amber-500/20 text-tone-amber'
                               }`}>{r.priority}</span>
                             </div>
-                            <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">{r.action}</p>
+                            <p className="text-[11px] text-muted font-sans leading-relaxed">{r.action}</p>
                             {r.next_experiment && (
-                              <div className="mt-1 pt-1 border-t border-zinc-800/60 font-mono text-[10px] text-cyan-400">
+                              <div className="mt-1 pt-1 border-t border-line font-mono text-[10px] text-tone-cyan">
                                 <code>{r.next_experiment.command}</code>
                               </div>
                             )}
@@ -2619,16 +2619,16 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
             {/* ===================================================================
                 SECTION 29: DENSE RECENT EXPERIMENTS TABLE
             ==================================================================== */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-xl overflow-hidden print-break-inside-avoid">
+            <div className="bg-panel border border-line rounded-xl overflow-hidden print-break-inside-avoid">
               
               {/* Table Toolbar */}
-              <div className="p-4 border-b border-zinc-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-zinc-900/40">
+              <div className="p-4 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-3 bg-panel/40">
                 <div>
-                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                    <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                  <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                    <Activity className="w-3.5 h-3.5 text-tone-emerald" />
                     All Project Chaos Engineering Experiments ({filteredExperiments.length})
                   </h3>
-                  <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                  <p className="text-[11px] text-muted font-mono mt-0.5">
                     Click any experiment row to load its forensic analysis in the inspector above
                   </p>
                 </div>
@@ -2637,13 +2637,13 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                 <div className="flex flex-wrap items-center gap-2 no-print">
                   {/* Search */}
                   <div className="relative">
-                    <Search className="w-3 h-3 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3 h-3 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       placeholder="Search ID, target, fault..."
                       value={tableSearch}
                       onChange={(e) => setTableSearch(e.target.value)}
-                      className="h-7 pl-7 pr-2.5 rounded bg-zinc-900 border border-zinc-700/80 text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-cyan-500 w-44"
+                      className="h-7 pl-7 pr-2.5 rounded bg-panel border border-line text-xs font-mono text-ink placeholder:text-muted focus:outline-none focus:border-cyan-500 w-44"
                     />
                   </div>
 
@@ -2651,7 +2651,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   <select
                     value={tableStatusFilter}
                     onChange={(e) => setTableStatusFilter(e.target.value)}
-                    className="h-7 px-2 rounded bg-zinc-900 border border-zinc-700/80 text-xs font-mono text-zinc-300 focus:outline-none focus:border-cyan-500 cursor-pointer"
+                    className="h-7 px-2 rounded bg-panel border border-line text-xs font-mono text-secondary focus:outline-none focus:border-cyan-500 cursor-pointer"
                   >
                     <option value="all">Status: All</option>
                     <option value="completed">Completed</option>
@@ -2663,7 +2663,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                   <select
                     value={tableTypeFilter}
                     onChange={(e) => setTableTypeFilter(e.target.value)}
-                    className="h-7 px-2 rounded bg-zinc-900 border border-zinc-700/80 text-xs font-mono text-zinc-300 focus:outline-none focus:border-cyan-500 cursor-pointer"
+                    className="h-7 px-2 rounded bg-panel border border-line text-xs font-mono text-secondary focus:outline-none focus:border-cyan-500 cursor-pointer"
                   >
                     <option value="all">Fault: All</option>
                     {faultTypeSummary.map(f => (
@@ -2677,9 +2677,9 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-zinc-800 text-zinc-400 font-mono text-[10px] uppercase bg-zinc-900/30">
+                    <tr className="border-b border-line text-muted font-mono text-[10px] uppercase bg-panel/30">
                       <th
-                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-zinc-200"
+                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-ink"
                         onClick={() => { setSortField('id'); setSortAsc(!sortAsc); }}
                       >
                         ID {sortField === 'id' && (sortAsc ? '↑' : '↓')}
@@ -2689,27 +2689,27 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                       <th className="py-2.5 px-3 font-medium">Configuration / Severity</th>
                       <th className="py-2.5 px-3 font-medium">Duration</th>
                       <th
-                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-zinc-200"
+                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-ink"
                         onClick={() => { setSortField('avail'); setSortAsc(!sortAsc); }}
                       >
                         Availability {sortField === 'avail' && (sortAsc ? '↑' : '↓')}
                       </th>
                       <th
-                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-zinc-200"
+                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-ink"
                         onClick={() => { setSortField('latency'); setSortAsc(!sortAsc); }}
                       >
                         Mean Latency {sortField === 'latency' && (sortAsc ? '↑' : '↓')}
                       </th>
                       <th className="py-2.5 px-3 font-medium">P95 Tail</th>
                       <th
-                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-zinc-200"
+                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-ink"
                         onClick={() => { setSortField('recovery'); setSortAsc(!sortAsc); }}
                       >
                         Recovery {sortField === 'recovery' && (sortAsc ? '↑' : '↓')}
                       </th>
                       <th className="py-2.5 px-3 font-medium">RTO SLA</th>
                       <th
-                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-zinc-200"
+                        className="py-2.5 px-3 font-medium cursor-pointer hover:text-ink"
                         onClick={() => { setSortField('score'); setSortAsc(!sortAsc); }}
                       >
                         Score {sortField === 'score' && (sortAsc ? '↑' : '↓')}
@@ -2738,46 +2738,46 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                             onClick={() => setSelectedExperimentId(exp.id)}
                             className={`transition-colors cursor-pointer ${
                               isSelected
-                                ? 'bg-cyan-500/10 hover:bg-cyan-500/15 text-zinc-100'
-                                : 'hover:bg-zinc-900/50 text-zinc-300'
+                                ? 'bg-cyan-500/10 hover:bg-cyan-500/15 text-ink'
+                                : 'hover:bg-panel/50 text-secondary'
                             }`}
                           >
-                            <td className="py-2.5 px-3 font-bold text-zinc-200">
+                            <td className="py-2.5 px-3 font-bold text-ink">
                               <span className="flex items-center gap-1.5">
                                 {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />}
                                 #{exp.id}
                               </span>
                             </td>
-                            <td className="py-2.5 px-3 font-semibold text-zinc-100">
+                            <td className="py-2.5 px-3 font-semibold text-ink">
                               {formatFaultName(exp.fault_type)}
                             </td>
-                            <td className="py-2.5 px-3 text-cyan-400">
+                            <td className="py-2.5 px-3 text-tone-cyan">
                               {exp.target}
                             </td>
-                            <td className="py-2.5 px-3 text-zinc-400">
+                            <td className="py-2.5 px-3 text-muted">
                               {formatParamsSummary(exp.fault_type, exp.parameters)}
                             </td>
-                            <td className="py-2.5 px-3 text-zinc-400">
+                            <td className="py-2.5 px-3 text-muted">
                               {exp.duration_seconds || exp.parameters?.duration || '-'}s
                             </td>
                             <td className="py-2.5 px-3">
-                              <span className={avail >= 90 ? 'text-emerald-400' : (avail >= 70 ? 'text-amber-400' : 'text-rose-400')}>
+                              <span className={avail >= 90 ? 'text-tone-emerald' : (avail >= 70 ? 'text-tone-amber' : 'text-tone-rose')}>
                                 {avail.toFixed(1)}%
                               </span>
                             </td>
                             <td className="py-2.5 px-3">
                               {meanLat !== '-' ? `${meanLat}ms` : '-'}
                             </td>
-                            <td className="py-2.5 px-3 text-zinc-400">
+                            <td className="py-2.5 px-3 text-muted">
                               {p95}
                             </td>
                             <td className="py-2.5 px-3">
-                              <span className={rtoMet ? 'text-zinc-200' : 'text-rose-400'}>
+                              <span className={rtoMet ? 'text-ink' : 'text-tone-rose'}>
                                 {recSec !== undefined && recSec !== null ? `${recSec}s` : '0.01s'}
                               </span>
                             </td>
                             <td className="py-2.5 px-3">
-                              <span className={`inline-flex items-center gap-1 ${rtoMet ? 'text-emerald-400' : 'text-rose-400'}`}>
+                              <span className={`inline-flex items-center gap-1 ${rtoMet ? 'text-tone-emerald' : 'text-tone-rose'}`}>
                                 {rtoMet ? '✓' : '✕'} {rtoTarget}s
                               </span>
                             </td>
@@ -2791,8 +2791,8 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                             <td className="py-2.5 px-3 text-right">
                               <span className={`px-1.5 py-0.2 rounded text-[10px] ${
                                 exp.status === 'completed'
-                                  ? 'bg-emerald-500/10 text-emerald-400'
-                                  : (exp.status === 'failed' ? 'bg-rose-500/10 text-rose-400' : 'bg-amber-500/10 text-amber-400')
+                                  ? 'bg-emerald-500/10 text-tone-emerald'
+                                  : (exp.status === 'failed' ? 'bg-rose-500/10 text-tone-rose' : 'bg-amber-500/10 text-tone-amber')
                               }`}>
                                 {exp.status}
                               </span>
@@ -2802,7 +2802,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
                       })
                     ) : (
                       <tr>
-                        <td colSpan={12} className="py-8 text-center text-zinc-500 font-mono">
+                        <td colSpan={12} className="py-8 text-center text-muted font-mono">
                           No chaos engineering experiments matched the search filter.
                         </td>
                       </tr>
@@ -2813,7 +2813,7 @@ export default function ProjectReportsPage({ isCompanyView = false }: { isCompan
             </div>
 
             {/* Print Footer */}
-            <div className="hidden print-header text-center text-xs text-zinc-500 font-mono pt-8 border-t border-zinc-300">
+            <div className="hidden print-header text-center text-xs text-muted font-mono pt-8 border-t border-zinc-300">
               <p>Noir Resilience Verification Engine • Project: {project?.title} • Generated on {new Date().toLocaleString()}</p>
             </div>
 

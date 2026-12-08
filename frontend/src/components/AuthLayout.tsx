@@ -45,7 +45,7 @@ export default function AuthLayout({
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#000000] dark:text-white font-sans selection:bg-violet-600 selection:text-white transition-colors duration-200"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-canvas text-ink font-sans selection:bg-violet-600 selection:text-white transition-colors duration-200"
     >
       {/* Background Boids */}
       <BackgroundBoids mouseRef={mouseRef} />

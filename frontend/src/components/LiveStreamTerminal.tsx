@@ -153,15 +153,15 @@ export default function LiveStreamTerminal({
   }, [logs]);
 
   return (
-    <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-2.5">
+    <div className="bg-panel border border-line rounded-lg p-3.5 space-y-2.5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <h2 className="text-xs font-semibold flex items-center gap-2 text-zinc-200 uppercase tracking-wider font-mono">
-            <Terminal className="w-3.5 h-3.5 text-violet-400" />
+          <h2 className="text-xs font-semibold flex items-center gap-2 text-ink uppercase tracking-wider font-mono">
+            <Terminal className="w-3.5 h-3.5 text-tone-violet" />
             Real-Time Telemetry & Process Stream
           </h2>
-          <p className="text-[11px] text-zinc-400 mt-0.5 font-mono">
-            WebSocket telemetry from <code className="text-zinc-300">noir run</code> or <code className="text-zinc-300">noir fault listen</code>.
+          <p className="text-[11px] text-muted mt-0.5 font-mono">
+            WebSocket telemetry from <code className="text-secondary">noir run</code> or <code className="text-secondary">noir fault listen</code>.
           </p>
         </div>
 
@@ -169,8 +169,8 @@ export default function LiveStreamTerminal({
           {/* Status Badge */}
           <span className={`flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded border transition-all ${
             isWsConnected 
-              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 font-medium'
-              : 'bg-zinc-800/80 border-zinc-750 text-zinc-400'
+              ? 'bg-emerald-500/10 border-emerald-500/20 text-tone-emerald font-medium'
+              : 'bg-inset/80 border-line text-muted'
           }`}>
             <span className={`w-1.5 h-1.5 rounded-full ${isWsConnected ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-500'}`} />
             {isWsConnected ? 'WS CONNECTED' : 'WS IDLE (WAITING)'}
@@ -179,7 +179,7 @@ export default function LiveStreamTerminal({
           {logs.length > 0 && (
             <button
               onClick={() => setLogs([])}
-              className="text-[10px] font-mono text-zinc-400 hover:text-zinc-200 px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 rounded border border-zinc-800 transition-colors cursor-pointer"
+              className="text-[10px] font-mono text-muted hover:text-ink px-2 py-0.5 bg-panel hover:bg-inset rounded border border-line transition-colors cursor-pointer"
             >
               Clear
             </button>
@@ -189,25 +189,25 @@ export default function LiveStreamTerminal({
 
       <div 
         ref={terminalRef}
-        className="bg-[#090A0F] border border-zinc-800/80 rounded-md p-3 font-mono text-[11px] text-zinc-300 h-64 overflow-y-auto space-y-1 shadow-inner select-text preserve-dark"
+        className="bg-panel border border-line rounded-md p-3 font-mono text-[11px] text-secondary h-64 overflow-y-auto space-y-1 shadow-inner select-text preserve-dark"
       >
         {logs.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center text-zinc-500 space-y-1.5 py-6">
-            <Activity className={`w-6 h-6 text-zinc-600 ${isWsConnected ? 'animate-pulse text-emerald-500' : ''}`} />
-            <p className="text-xs font-medium text-zinc-400">
+          <div className="h-full flex flex-col items-center justify-center text-center text-muted space-y-1.5 py-6">
+            <Activity className={`w-6 h-6 text-muted ${isWsConnected ? 'animate-pulse text-emerald-500' : ''}`} />
+            <p className="text-xs font-medium text-muted">
               {isWsConnected ? 'Live stream connected. Awaiting agent output...' : 'Stream automatically activates when agent runs.'}
             </p>
-            <p className="text-[10px] font-mono text-zinc-500">
-              Execute <span className="text-zinc-300">noir run</span> or <span className="text-zinc-300">noir fault listen</span> in your workspace.
+            <p className="text-[10px] font-mono text-muted">
+              Execute <span className="text-secondary">noir run</span> or <span className="text-secondary">noir fault listen</span> in your workspace.
             </p>
           </div>
         ) : (
           logs.map((item, idx) => (
-            <div key={idx} className="flex items-start gap-2 hover:bg-zinc-900/60 p-0.5 rounded transition-colors">
-              <span className="text-zinc-500 text-[10px] select-none min-w-[55px] font-mono">
+            <div key={idx} className="flex items-start gap-2 hover:bg-panel/60 p-0.5 rounded transition-colors">
+              <span className="text-muted text-[10px] select-none min-w-[55px] font-mono">
                 {item.timestamp}
               </span>
-              <span className={item.stream === 'stderr' ? 'text-rose-400' : 'text-emerald-400'}>
+              <span className={item.stream === 'stderr' ? 'text-tone-rose' : 'text-tone-emerald'}>
                 {item.log}
               </span>
             </div>

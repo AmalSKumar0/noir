@@ -160,12 +160,12 @@ function formatParams(type: string, params: Record<string, any> = {}): string {
 
 function getGradeBadge(grade: string | null) {
   switch (grade?.toUpperCase()) {
-    case 'A': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
-    case 'B': return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30';
-    case 'C': return 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+    case 'A': return 'text-tone-emerald bg-emerald-500/10 border-emerald-500/30';
+    case 'B': return 'text-tone-cyan bg-cyan-500/10 border-cyan-500/30';
+    case 'C': return 'text-tone-amber bg-amber-500/10 border-amber-500/30';
     case 'D':
-    case 'F': return 'text-rose-400 bg-rose-500/10 border-rose-500/30';
-    default: return 'text-zinc-400 bg-zinc-800/40 border-zinc-700/40';
+    case 'F': return 'text-tone-rose bg-rose-500/10 border-rose-500/30';
+    default: return 'text-muted bg-inset/40 border-line';
   }
 }
 
@@ -404,24 +404,24 @@ export default function AdminProjectDetailPage() {
         {/* ===================================================================
             HEADER: BACK BUTTON, IDENTITY & PRIMARY ACTIONS
         ==================================================================== */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line pb-4">
           <div>
             <div className="flex items-center gap-2">
               <Link
                 to="/admin/projects"
-                className="text-zinc-400 hover:text-purple-300 transition-colors flex items-center gap-1 font-semibold"
+                className="text-muted hover:text-tone-purple transition-colors flex items-center gap-1 font-semibold"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Projects</span>
               </Link>
-              <span className="text-zinc-600">/</span>
-              <span className="text-purple-400 font-semibold">
+              <span className="text-muted">/</span>
+              <span className="text-tone-purple font-semibold">
                 Node #{project?.id || projectId}
               </span>
             </div>
 
             <div className="flex items-center flex-wrap gap-2.5 mt-1.5">
-              <h1 className="text-2xl font-bold tracking-tight text-white font-sans">
+              <h1 className="text-2xl font-bold tracking-tight text-ink font-sans">
                 {project?.title || 'Loading Project...'}
               </h1>
               {project && (
@@ -431,19 +431,19 @@ export default function AdminProjectDetailPage() {
                     type="button"
                     onClick={handleCopyCode}
                     title="Copy connection code"
-                    className="h-6 px-2 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-[11px] text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-6 px-2 rounded bg-panel border border-line hover:border-line text-[11px] text-secondary hover:text-ink flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>{project.connection_code}</span>
-                    {isCopied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-zinc-500" />}
+                    {isCopied ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3 text-muted" />}
                   </button>
 
                   {/* Status Badge */}
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${
                     project.status === 'active'
-                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                      ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/30'
                       : project.status === 'completed'
-                      ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
-                      : 'bg-zinc-800/80 text-zinc-400 border-zinc-700/60'
+                      ? 'bg-cyan-500/10 text-tone-cyan border-cyan-500/30'
+                      : 'bg-inset/80 text-muted border-line'
                   }`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${
                       project.status === 'active' ? 'bg-emerald-400' : project.status === 'completed' ? 'bg-cyan-400' : 'bg-zinc-500'
@@ -454,7 +454,7 @@ export default function AdminProjectDetailPage() {
               )}
             </div>
 
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {project?.description || 'Project infrastructure node and reliability audit center'}
             </p>
           </div>
@@ -466,36 +466,36 @@ export default function AdminProjectDetailPage() {
               onClick={fetchAllProjectData}
               disabled={isLoading}
               title="Refresh project data"
-              className="h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 px-2.5 rounded-md bg-panel border border-line hover:border-line text-secondary hover:text-ink text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-purple-400' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-tone-purple' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsEditModalOpen(true)}
-              className="h-8 px-3 rounded-md bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 px-3 rounded-md bg-panel border border-line hover:bg-inset text-ink text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Edit2 className="w-3.5 h-3.5 text-purple-400" />
+              <Edit2 className="w-3.5 h-3.5 text-tone-purple" />
               <span>Edit</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(true)}
-              className="h-8 px-3 rounded-md bg-rose-600/15 border border-rose-500/30 hover:bg-rose-600/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 px-3 rounded-md bg-rose-600/15 border border-rose-500/30 hover:bg-rose-600/30 text-tone-rose text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+              <Trash2 className="w-3.5 h-3.5 text-tone-rose" />
               <span>Delete</span>
             </button>
 
             <Link
               to={`/dashboard/projects/${projectId}`}
-              className="h-8 px-3 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-medium flex items-center gap-1.5 transition-colors"
+              className="h-8 px-3 rounded-md bg-inset hover:bg-zinc-700 text-ink text-xs font-medium flex items-center gap-1.5 transition-colors"
               title="Open User Workspace Dashboard"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-tone-cyan" />
               <span>User Workspace</span>
             </Link>
           </div>
@@ -508,13 +508,13 @@ export default function AdminProjectDetailPage() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between"
+              className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-tone-emerald text-xs flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-tone-emerald shrink-0" />
                 <span>{successToast}</span>
               </div>
-              <button type="button" onClick={() => setSuccessToast(null)} className="text-emerald-400 hover:text-white">
+              <button type="button" onClick={() => setSuccessToast(null)} className="text-tone-emerald hover:text-ink">
                 <X className="w-3.5 h-3.5" />
               </button>
             </motion.div>
@@ -523,8 +523,8 @@ export default function AdminProjectDetailPage() {
 
         {/* ERROR STATE */}
         {fetchError && (
-          <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-rose-400">
+          <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/30 text-tone-rose space-y-2">
+            <div className="flex items-center gap-2 font-bold text-tone-rose">
               <AlertCircle className="w-4 h-4" />
               <span>Failed to Load Project Data</span>
             </div>
@@ -532,7 +532,7 @@ export default function AdminProjectDetailPage() {
             <button
               type="button"
               onClick={fetchAllProjectData}
-              className="px-2.5 py-1 rounded bg-rose-500/20 text-rose-200 text-xs underline"
+              className="px-2.5 py-1 rounded bg-rose-500/20 text-tone-rose text-xs underline"
             >
               Retry
             </button>
@@ -542,9 +542,9 @@ export default function AdminProjectDetailPage() {
         {/* LOADING SKELETON */}
         {isLoading && (
           <div className="space-y-4">
-            <Skeleton className="h-32 w-full rounded-lg bg-zinc-900/60" />
-            <Skeleton className="h-64 w-full rounded-lg bg-zinc-900/60" />
-            <Skeleton className="h-48 w-full rounded-lg bg-zinc-900/60" />
+            <Skeleton className="h-32 w-full rounded-lg bg-panel/60" />
+            <Skeleton className="h-64 w-full rounded-lg bg-panel/60" />
+            <Skeleton className="h-48 w-full rounded-lg bg-panel/60" />
           </div>
         )}
 
@@ -556,34 +556,34 @@ export default function AdminProjectDetailPage() {
                 SECTION 5: PROJECT STATISTICS BAR
             ==================================================================== */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3">
-                <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Total Tests</span>
-                <span className="text-base font-bold text-zinc-100">{stats.totalTests} runs</span>
-                <span className="text-[10px] text-zinc-500 block mt-0.5">
+              <div className="bg-panel/80 border border-line rounded-lg p-3">
+                <span className="text-[10px] text-muted uppercase block mb-0.5">Total Tests</span>
+                <span className="text-base font-bold text-ink">{stats.totalTests} runs</span>
+                <span className="text-[10px] text-muted block mt-0.5">
                   {stats.passedTests} passed • {stats.failedTests} failed
                 </span>
               </div>
 
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3">
-                <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Test Pass Rate</span>
-                <span className={`text-base font-bold ${stats.passRate >= 90 ? 'text-emerald-400' : 'text-rose-400'}`}>
+              <div className="bg-panel/80 border border-line rounded-lg p-3">
+                <span className="text-[10px] text-muted uppercase block mb-0.5">Test Pass Rate</span>
+                <span className={`text-base font-bold ${stats.passRate >= 90 ? 'text-tone-emerald' : 'text-tone-rose'}`}>
                   {stats.totalTests > 0 ? `${stats.passRate}%` : 'N/A'}
                 </span>
-                <span className="text-[10px] text-zinc-500 block mt-0.5">Integration status</span>
+                <span className="text-[10px] text-muted block mt-0.5">Integration status</span>
               </div>
 
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3">
-                <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Chaos Experiments</span>
-                <span className="text-base font-bold text-purple-300">{stats.totalExperiments} runs</span>
-                <span className="text-[10px] text-zinc-500 block mt-0.5">
+              <div className="bg-panel/80 border border-line rounded-lg p-3">
+                <span className="text-[10px] text-muted uppercase block mb-0.5">Chaos Experiments</span>
+                <span className="text-base font-bold text-tone-purple">{stats.totalExperiments} runs</span>
+                <span className="text-[10px] text-muted block mt-0.5">
                   {stats.completedExperiments} completed
                 </span>
               </div>
 
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3">
-                <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Resilience Score</span>
+              <div className="bg-panel/80 border border-line rounded-lg p-3">
+                <span className="text-[10px] text-muted uppercase block mb-0.5">Resilience Score</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base font-bold text-zinc-100">
+                  <span className="text-base font-bold text-ink">
                     {stats.latestScore !== null ? `${stats.latestScore}/100` : 'Unscored'}
                   </span>
                   {stats.latestGrade && (
@@ -592,21 +592,21 @@ export default function AdminProjectDetailPage() {
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] text-zinc-500 block mt-0.5">Collective benchmark</span>
+                <span className="text-[10px] text-muted block mt-0.5">Collective benchmark</span>
               </div>
 
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3">
-                <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Avg Recovery</span>
-                <span className="text-base font-bold text-cyan-400">{stats.avgRecovery}</span>
-                <span className="text-[10px] text-zinc-500 block mt-0.5">Steady state restore</span>
+              <div className="bg-panel/80 border border-line rounded-lg p-3">
+                <span className="text-[10px] text-muted uppercase block mb-0.5">Avg Recovery</span>
+                <span className="text-base font-bold text-tone-cyan">{stats.avgRecovery}</span>
+                <span className="text-[10px] text-muted block mt-0.5">Steady state restore</span>
               </div>
 
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3">
-                <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Docker Containers</span>
-                <span className="text-base font-bold text-zinc-100">
+              <div className="bg-panel/80 border border-line rounded-lg p-3">
+                <span className="text-[10px] text-muted uppercase block mb-0.5">Docker Containers</span>
+                <span className="text-base font-bold text-ink">
                   {project.profile?.docker_containers?.length || 0}
                 </span>
-                <span className="text-[10px] text-zinc-500 block mt-0.5">
+                <span className="text-[10px] text-muted block mt-0.5">
                   {project.profile?.operating_system || 'Host environment'}
                 </span>
               </div>
@@ -615,13 +615,13 @@ export default function AdminProjectDetailPage() {
             {/* ===================================================================
                 SECTION 4: COMPACT PROJECT OVERVIEW
             ==================================================================== */}
-            <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-4 space-y-4">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
-                <h3 className="text-xs uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-purple-400" />
+            <div className="bg-panel/80 border border-line rounded-lg p-4 space-y-4">
+              <div className="flex items-center justify-between border-b border-line pb-2">
+                <h3 className="text-xs uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                  <Layers className="w-3.5 h-3.5 text-tone-purple" />
                   Project Configuration & Detected Environment
                 </h3>
-                <span className="text-[10px] text-zinc-500">
+                <span className="text-[10px] text-muted">
                   Detected: {project.profile?.detected_at ? new Date(project.profile.detected_at).toLocaleString() : 'N/A'}
                 </span>
               </div>
@@ -629,57 +629,57 @@ export default function AdminProjectDetailPage() {
               {/* Information Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 text-xs">
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Primary Language</span>
-                  <div className="flex items-center gap-1.5 text-zinc-200 font-semibold">
-                    <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Primary Language</span>
+                  <div className="flex items-center gap-1.5 text-ink font-semibold">
+                    <Cpu className="w-3.5 h-3.5 text-tone-cyan" />
                     <span>{project.profile?.framework?.language || 'Unknown'}</span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Framework</span>
-                  <span className="text-zinc-200 font-semibold">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Framework</span>
+                  <span className="text-ink font-semibold">
                     {project.profile?.framework?.name || 'Generic / None'}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Runtime Version</span>
-                  <span className="text-zinc-300 font-semibold">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Runtime Version</span>
+                  <span className="text-secondary font-semibold">
                     {project.profile?.runtime_version || 'Default System'}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Package Manager</span>
-                  <span className="text-zinc-300">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Package Manager</span>
+                  <span className="text-secondary">
                     {project.profile?.package_manager || 'Standard'}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Operating System</span>
-                  <span className="text-zinc-300">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Operating System</span>
+                  <span className="text-secondary">
                     {project.profile?.operating_system || 'Linux'}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Architecture</span>
-                  <span className="text-zinc-200 capitalize">
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Architecture</span>
+                  <span className="text-ink capitalize">
                     {project.architecture} ({project.analysis_mode} mode)
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Visibility</span>
-                  <span className="text-zinc-300 capitalize">{project.visibility}</span>
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Visibility</span>
+                  <span className="text-secondary capitalize">{project.visibility}</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Owner</span>
-                  <span className="text-zinc-200 font-semibold flex items-center gap-1">
-                    <User className="w-3 h-3 text-zinc-500" />
+                  <span className="text-[10px] text-muted uppercase block mb-0.5">Owner</span>
+                  <span className="text-ink font-semibold flex items-center gap-1">
+                    <User className="w-3 h-3 text-muted" />
                     <span>{project.owner?.username || 'admin'}</span>
                   </span>
                 </div>
@@ -687,17 +687,17 @@ export default function AdminProjectDetailPage() {
 
               {/* Docker Containers Sub-table */}
               {project.profile?.docker_containers && project.profile.docker_containers.length > 0 && (
-                <div className="pt-2 border-t border-zinc-850/60">
-                  <div className="flex items-center justify-between text-[11px] mb-2 text-zinc-400">
+                <div className="pt-2 border-t border-line">
+                  <div className="flex items-center justify-between text-[11px] mb-2 text-muted">
                     <span className="font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                      <Boxes className="w-3 h-3 text-cyan-400" />
+                      <Boxes className="w-3 h-3 text-tone-cyan" />
                       <span>Docker & Compose Specification ({project.profile.docker_containers.length} containers)</span>
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto rounded border border-zinc-800/60">
+                  <div className="overflow-x-auto rounded border border-line">
                     <table className="w-full text-left text-[11px] font-mono">
-                      <thead className="bg-zinc-900/80 text-[10px] text-zinc-500 uppercase">
+                      <thead className="bg-panel/80 text-[10px] text-muted uppercase">
                         <tr>
                           <th className="py-1.5 px-2.5">Container / Service</th>
                           <th className="py-1.5 px-2.5">Image</th>
@@ -708,26 +708,26 @@ export default function AdminProjectDetailPage() {
                       </thead>
                       <tbody className="divide-y divide-zinc-800/40">
                         {project.profile.docker_containers.map((c, idx) => (
-                          <tr key={idx} className="hover:bg-zinc-900/30 text-zinc-300">
-                            <td className="py-1.5 px-2.5 font-semibold text-zinc-200">
+                          <tr key={idx} className="hover:bg-panel/30 text-secondary">
+                            <td className="py-1.5 px-2.5 font-semibold text-ink">
                               {c.name || c.service || 'Container'}
                             </td>
-                            <td className="py-1.5 px-2.5 text-zinc-400 font-sans text-xs">
+                            <td className="py-1.5 px-2.5 text-muted font-sans text-xs">
                               {c.image || '-'}
                             </td>
                             <td className="py-1.5 px-2.5">
                               <span className={`px-1.5 py-0.2 rounded text-[10px] ${
                                 c.status === 'running'
-                                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                                  : 'bg-zinc-800 text-zinc-400'
+                                  ? 'bg-emerald-500/10 text-tone-emerald border border-emerald-500/20'
+                                  : 'bg-inset text-muted'
                               }`}>
                                 {c.status || 'defined'}
                               </span>
                             </td>
-                            <td className="py-1.5 px-2.5 text-zinc-400 text-[10px]">
+                            <td className="py-1.5 px-2.5 text-muted text-[10px]">
                               {c.ports && c.ports.length > 0 ? c.ports.join(', ') : '-'}
                             </td>
-                            <td className="py-1.5 px-2.5 text-zinc-500 text-[10px]">
+                            <td className="py-1.5 px-2.5 text-muted text-[10px]">
                               {c.source || 'compose'}
                             </td>
                           </tr>
@@ -742,30 +742,30 @@ export default function AdminProjectDetailPage() {
             {/* ===================================================================
                 SECTION 6: TESTS SECTION
             ==================================================================== */}
-            <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
+            <div className="bg-panel/80 border border-line rounded-lg p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-line pb-2">
                 <div>
-                  <h3 className="text-xs uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                    <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+                  <h3 className="text-xs uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                    <Terminal className="w-3.5 h-3.5 text-tone-cyan" />
                     Test Runs & Automated Verification ({testRuns.length})
                   </h3>
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-muted">
                     Integration and unit test execution records from platform runners
                   </p>
                 </div>
                 
                 <Link
                   to={`/dashboard/projects/${projectId}/analytics`}
-                  className="text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1"
+                  className="text-xs text-tone-purple hover:text-tone-purple flex items-center gap-1"
                 >
                   <span>Test Analytics</span>
                   <ExternalLink className="w-3 h-3" />
                 </Link>
               </div>
 
-              <div className="overflow-x-auto rounded border border-zinc-800/60">
+              <div className="overflow-x-auto rounded border border-line">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-zinc-900/80 text-[10px] text-zinc-500 uppercase">
+                  <thead className="bg-panel/80 text-[10px] text-muted uppercase">
                     <tr>
                       <th className="py-2 px-2.5">ID</th>
                       <th className="py-2 px-2.5">Suite Name</th>
@@ -780,36 +780,36 @@ export default function AdminProjectDetailPage() {
                   <tbody className="divide-y divide-zinc-800/50">
                     {testRuns.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-zinc-500 font-mono">
+                        <td colSpan={8} className="py-8 text-center text-muted font-mono">
                           No test runs recorded for this project yet.
                         </td>
                       </tr>
                     ) : (
                       testRuns.map((tr) => (
-                        <tr key={tr.id} className="hover:bg-zinc-900/30 text-zinc-300">
-                          <td className="py-2 px-2.5 text-zinc-500">#{tr.id}</td>
-                          <td className="py-2 px-2.5 font-semibold text-zinc-200">{tr.suite_name}</td>
-                          <td className="py-2 px-2.5 text-zinc-400 text-[11px] font-mono">
+                        <tr key={tr.id} className="hover:bg-panel/30 text-secondary">
+                          <td className="py-2 px-2.5 text-muted">#{tr.id}</td>
+                          <td className="py-2 px-2.5 font-semibold text-ink">{tr.suite_name}</td>
+                          <td className="py-2 px-2.5 text-muted text-[11px] font-mono">
                             <code>{tr.command}</code>
                           </td>
                           <td className="py-2 px-2.5">
                             <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold uppercase ${
                               tr.status === 'passed'
-                                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                                : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
+                                ? 'bg-emerald-500/10 text-tone-emerald border border-emerald-500/30'
+                                : 'bg-rose-500/10 text-tone-rose border border-rose-500/30'
                             }`}>
                               {tr.status}
                             </span>
                           </td>
                           <td className="py-2 px-2.5 text-center">
-                            <span className="text-emerald-400 font-semibold">{tr.passed_tests}</span>
-                            <span className="text-zinc-600"> / </span>
-                            <span className="text-zinc-300">{tr.total_tests}</span>
+                            <span className="text-tone-emerald font-semibold">{tr.passed_tests}</span>
+                            <span className="text-muted"> / </span>
+                            <span className="text-secondary">{tr.total_tests}</span>
                           </td>
-                          <td className="py-2 px-2.5 text-zinc-400">
+                          <td className="py-2 px-2.5 text-muted">
                             {tr.duration_ms > 1000 ? `${(tr.duration_ms / 1000).toFixed(2)}s` : `${tr.duration_ms}ms`}
                           </td>
-                          <td className="py-2 px-2.5 text-zinc-500 text-[11px]">
+                          <td className="py-2 px-2.5 text-muted text-[11px]">
                             {new Date(tr.created_at).toLocaleString()}
                           </td>
                           <td className="py-2 px-2.5 text-right">
@@ -819,7 +819,7 @@ export default function AdminProjectDetailPage() {
                                 setSelectedTestRun(tr);
                                 setIsLogsModalOpen(true);
                               }}
-                              className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 hover:border-purple-500 text-zinc-300 hover:text-white text-[10px] transition-colors"
+                              className="px-2 py-0.5 rounded bg-panel border border-line hover:border-purple-500 text-secondary hover:text-ink text-[10px] transition-colors"
                             >
                               Logs
                             </button>
@@ -835,30 +835,30 @@ export default function AdminProjectDetailPage() {
             {/* ===================================================================
                 SECTION 7: CHAOS / EXPERIMENT SECTION
             ==================================================================== */}
-            <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
+            <div className="bg-panel/80 border border-line rounded-lg p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-line pb-2">
                 <div>
-                  <h3 className="text-xs uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                    <Zap className="w-3.5 h-3.5 text-purple-400" />
+                  <h3 className="text-xs uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                    <Zap className="w-3.5 h-3.5 text-tone-purple" />
                     Chaos Engineering Experiments ({faults.length})
                   </h3>
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-muted">
                     Fault injection audits, resilience scores, and recovery SLAs
                   </p>
                 </div>
 
                 <Link
                   to={`/dashboard/projects/${projectId}/reports`}
-                  className="text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1"
+                  className="text-xs text-tone-purple hover:text-tone-purple flex items-center gap-1"
                 >
                   <span>Resilience Center</span>
                   <ExternalLink className="w-3 h-3" />
                 </Link>
               </div>
 
-              <div className="overflow-x-auto rounded border border-zinc-800/60">
+              <div className="overflow-x-auto rounded border border-line">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-zinc-900/80 text-[10px] text-zinc-500 uppercase">
+                  <thead className="bg-panel/80 text-[10px] text-muted uppercase">
                     <tr>
                       <th className="py-2 px-2.5">ID</th>
                       <th className="py-2 px-2.5">Fault Type</th>
@@ -874,7 +874,7 @@ export default function AdminProjectDetailPage() {
                   <tbody className="divide-y divide-zinc-800/50">
                     {faults.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="py-8 text-center text-zinc-500 font-mono">
+                        <td colSpan={9} className="py-8 text-center text-muted font-mono">
                           No chaos experiments executed on this project node yet.
                         </td>
                       </tr>
@@ -886,28 +886,28 @@ export default function AdminProjectDetailPage() {
                         const rtoMet = recM?.rto_target_met ?? (recTime ? recTime <= rtoTarget : true);
 
                         return (
-                          <tr key={f.id} className="hover:bg-zinc-900/30 text-zinc-300">
-                            <td className="py-2 px-2.5 text-zinc-500 font-semibold">#{f.id}</td>
-                            <td className="py-2 px-2.5 font-semibold text-zinc-200">
+                          <tr key={f.id} className="hover:bg-panel/30 text-secondary">
+                            <td className="py-2 px-2.5 text-muted font-semibold">#{f.id}</td>
+                            <td className="py-2 px-2.5 font-semibold text-ink">
                               {formatFaultName(f.fault_type)}
                             </td>
-                            <td className="py-2 px-2.5 text-zinc-300">{f.target}</td>
-                            <td className="py-2 px-2.5 text-zinc-400 text-[11px]">
+                            <td className="py-2 px-2.5 text-secondary">{f.target}</td>
+                            <td className="py-2 px-2.5 text-muted text-[11px]">
                               {formatParams(f.fault_type, f.parameters)}
                             </td>
                             <td className="py-2 px-2.5">
                               <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold uppercase ${
                                 f.status === 'completed'
-                                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                                  : (f.status === 'failed' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30' : 'bg-amber-500/10 text-amber-400')
+                                  ? 'bg-emerald-500/10 text-tone-emerald border border-emerald-500/30'
+                                  : (f.status === 'failed' ? 'bg-rose-500/10 text-tone-rose border border-rose-500/30' : 'bg-amber-500/10 text-tone-amber')
                               }`}>
                                 {f.status}
                               </span>
                             </td>
                             <td className="py-2 px-2.5 text-[11px]">
                               {recTime !== undefined ? (
-                                <span className={rtoMet ? 'text-zinc-200' : 'text-amber-400'}>
-                                  {recTime.toFixed(2)}s <span className="text-[10px] text-zinc-500">(RTO {rtoTarget}s)</span>
+                                <span className={rtoMet ? 'text-ink' : 'text-tone-amber'}>
+                                  {recTime.toFixed(2)}s <span className="text-[10px] text-muted">(RTO {rtoTarget}s)</span>
                                 </span>
                               ) : '-'}
                             </td>
@@ -918,13 +918,13 @@ export default function AdminProjectDetailPage() {
                                 </span>
                               ) : '-'}
                             </td>
-                            <td className="py-2 px-2.5 text-zinc-500 text-[11px]">
+                            <td className="py-2 px-2.5 text-muted text-[11px]">
                               {new Date(f.completed_at || f.requested_at).toLocaleString()}
                             </td>
                             <td className="py-2 px-2.5 text-right">
                               <Link
                                 to={`/dashboard/projects/${projectId}/chaos/reports/${f.id}`}
-                                className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 hover:border-purple-500 text-purple-300 hover:text-white text-[10px] transition-colors inline-flex items-center gap-1"
+                                className="px-2 py-0.5 rounded bg-panel border border-line hover:border-purple-500 text-tone-purple hover:text-ink text-[10px] transition-colors inline-flex items-center gap-1"
                               >
                                 <span>Report</span>
                                 <ExternalLink className="w-2.5 h-2.5" />
@@ -942,37 +942,37 @@ export default function AdminProjectDetailPage() {
             {/* ===================================================================
                 SECTION 8: PROJECT REPORTS
             ==================================================================== */}
-            <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-4 space-y-3">
-              <div className="border-b border-zinc-800/80 pb-2">
-                <h3 className="text-xs uppercase tracking-wider font-semibold text-zinc-200 flex items-center gap-2">
-                  <Shield className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="bg-panel/80 border border-line rounded-lg p-4 space-y-3">
+              <div className="border-b border-line pb-2">
+                <h3 className="text-xs uppercase tracking-wider font-semibold text-ink flex items-center gap-2">
+                  <Shield className="w-3.5 h-3.5 text-tone-cyan" />
                   Available Reliability & Analytics Reports
                 </h3>
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-muted">
                   Forensic audit documents and test historical reports
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                 {/* 1. Resilience Report */}
-                <div className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800 hover:border-purple-500/40 transition-colors flex items-start justify-between gap-3">
+                <div className="p-3 rounded-lg bg-panel/60 border border-line hover:border-purple-500/40 transition-colors flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                      <h4 className="text-xs font-bold text-zinc-100 font-sans">
+                      <h4 className="text-xs font-bold text-ink font-sans">
                         Resilience & Chaos Engineering Report
                       </h4>
                     </div>
-                    <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+                    <p className="text-[11px] text-muted font-sans leading-relaxed">
                       Comprehensive project chaos report with score trends, recovery analysis, and fault degradation matrix.
                     </p>
-                    <div className="text-[10px] text-zinc-500 pt-1">
+                    <div className="text-[10px] text-muted pt-1">
                       {faults.length} experiments evaluated • Benchmark score: {stats.latestScore ?? 'N/A'}/100
                     </div>
                   </div>
                   <Link
                     to={`/dashboard/projects/${projectId}/reports`}
-                    className="h-7 px-2.5 rounded bg-zinc-800 hover:bg-purple-600 text-white text-xs font-semibold flex items-center gap-1 transition-colors shrink-0"
+                    className="h-7 px-2.5 rounded bg-inset hover:bg-purple-600 text-white text-xs font-semibold flex items-center gap-1 transition-colors shrink-0"
                   >
                     <span>Open</span>
                     <ArrowRight className="w-3 h-3" />
@@ -980,24 +980,24 @@ export default function AdminProjectDetailPage() {
                 </div>
 
                 {/* 2. Integration Test Analytics */}
-                <div className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800 hover:border-purple-500/40 transition-colors flex items-start justify-between gap-3">
+                <div className="p-3 rounded-lg bg-panel/60 border border-line hover:border-purple-500/40 transition-colors flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                      <h4 className="text-xs font-bold text-zinc-100 font-sans">
+                      <h4 className="text-xs font-bold text-ink font-sans">
                         Test & Integration Analytics
                       </h4>
                     </div>
-                    <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+                    <p className="text-[11px] text-muted font-sans leading-relaxed">
                       Historical test run telemetry, pass/fail trends, duration tracking, and test suite execution logs.
                     </p>
-                    <div className="text-[10px] text-zinc-500 pt-1">
+                    <div className="text-[10px] text-muted pt-1">
                       {testRuns.length} test executions recorded • Pass rate: {stats.passRate}%
                     </div>
                   </div>
                   <Link
                     to={`/dashboard/projects/${projectId}/analytics`}
-                    className="h-7 px-2.5 rounded bg-zinc-800 hover:bg-cyan-600 text-white text-xs font-semibold flex items-center gap-1 transition-colors shrink-0"
+                    className="h-7 px-2.5 rounded bg-inset hover:bg-cyan-600 text-ink text-xs font-semibold flex items-center gap-1 transition-colors shrink-0"
                   >
                     <span>Open</span>
                     <ArrowRight className="w-3 h-3" />
@@ -1021,8 +1021,8 @@ export default function AdminProjectDetailPage() {
       >
         <form onSubmit={handleUpdateProject} className="space-y-3 font-mono text-xs">
           <div className="space-y-1">
-            <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
-              Project Title <span className="text-rose-400">*</span>
+            <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
+              Project Title <span className="text-tone-rose">*</span>
             </label>
             <input
               type="text"
@@ -1030,32 +1030,32 @@ export default function AdminProjectDetailPage() {
               maxLength={100}
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-purple-500 text-xs"
+              className="w-full px-3 py-1.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
-              Description <span className="text-rose-400">*</span>
+            <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
+              Description <span className="text-tone-rose">*</span>
             </label>
             <textarea
               required
               rows={2}
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-purple-500 text-xs resize-none"
+              className="w-full px-3 py-1.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs resize-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+              <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                 Architecture
               </label>
               <select
                 value={formData.architecture}
                 onChange={(e) => setFormData({ ...formData, architecture: e.target.value })}
-                className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
               >
                 <option value="monolith">Monolith</option>
                 <option value="microservice">Microservice</option>
@@ -1063,13 +1063,13 @@ export default function AdminProjectDetailPage() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+              <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                 Visibility
               </label>
               <select
                 value={formData.visibility}
                 onChange={(e) => setFormData({ ...formData, visibility: e.target.value })}
-                className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
               >
                 <option value="private">Private</option>
                 <option value="public">Public</option>
@@ -1079,13 +1079,13 @@ export default function AdminProjectDetailPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+              <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                 Analysis Mode
               </label>
               <select
                 value={formData.analysis_mode}
                 onChange={(e) => setFormData({ ...formData, analysis_mode: e.target.value })}
-                className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
               >
                 <option value="manual">Manual</option>
                 <option value="scheduled">Scheduled</option>
@@ -1093,13 +1093,13 @@ export default function AdminProjectDetailPage() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+              <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                 Status
               </label>
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
               >
                 <option value="active">Active</option>
                 <option value="completed">Completed</option>
@@ -1109,18 +1109,18 @@ export default function AdminProjectDetailPage() {
           </div>
 
           {actionError && (
-            <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-400" />
+            <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-tone-rose text-xs flex items-center gap-2">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0 text-tone-rose" />
               <span>{actionError}</span>
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-line">
             <button
               type="button"
               onClick={() => setIsEditModalOpen(false)}
               disabled={isActionLoading}
-              className="h-8 px-3 rounded bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs cursor-pointer"
+              className="h-8 px-3 rounded bg-panel border border-line hover:bg-inset text-secondary text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -1144,31 +1144,31 @@ export default function AdminProjectDetailPage() {
         title={`Delete Project: ${project?.title}`}
       >
         <div className="space-y-4 font-mono text-xs">
-          <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-rose-400">
+          <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-tone-rose space-y-2">
+            <div className="flex items-center gap-2 font-bold text-tone-rose">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>Destructive Operation</span>
             </div>
             <p className="leading-relaxed">
-              Are you sure you want to permanently delete workspace <strong className="text-white">"{project?.title}"</strong>?
+              Are you sure you want to permanently delete workspace <strong className="text-ink">"{project?.title}"</strong>?
             </p>
-            <p className="text-[11px] text-rose-400/80 leading-relaxed font-sans">
+            <p className="text-[11px] text-tone-rose leading-relaxed font-sans">
               This action will remove the workspace node and cascade-delete all {testRuns.length} test run logs, {faults.length} chaos experiment records, and collective resilience audits. This action cannot be reversed.
             </p>
           </div>
 
           {actionError && (
-            <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+            <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-tone-rose text-xs">
               {actionError}
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-line">
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(false)}
               disabled={isActionLoading}
-              className="h-8 px-3 rounded bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs cursor-pointer"
+              className="h-8 px-3 rounded bg-panel border border-line hover:bg-inset text-secondary text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -1194,17 +1194,17 @@ export default function AdminProjectDetailPage() {
         maxWidthClass="max-w-2xl"
       >
         <div className="space-y-3 font-mono text-xs">
-          <div className="flex items-center justify-between text-[11px] text-zinc-400 bg-zinc-900 p-2 rounded border border-zinc-800">
-            <span>Command: <code className="text-cyan-400">{selectedTestRun?.command}</code></span>
+          <div className="flex items-center justify-between text-[11px] text-muted bg-panel p-2 rounded border border-line">
+            <span>Command: <code className="text-tone-cyan">{selectedTestRun?.command}</code></span>
             <span>Duration: {selectedTestRun?.duration_ms}ms</span>
             <span className={`px-1.5 py-0.2 rounded font-bold uppercase ${
-              selectedTestRun?.status === 'passed' ? 'text-emerald-400' : 'text-rose-400'
+              selectedTestRun?.status === 'passed' ? 'text-tone-emerald' : 'text-tone-rose'
             }`}>
               {selectedTestRun?.status}
             </span>
           </div>
 
-          <div className="bg-black/80 border border-zinc-800 rounded-lg p-3 max-h-96 overflow-y-auto font-mono text-[11px] text-zinc-300 whitespace-pre-wrap leading-relaxed">
+          <div className="bg-inset border border-line rounded-lg p-3 max-h-96 overflow-y-auto font-mono text-[11px] text-secondary whitespace-pre-wrap leading-relaxed">
             {selectedTestRun?.logs || 'No logs recorded for this test execution.'}
           </div>
 
@@ -1212,7 +1212,7 @@ export default function AdminProjectDetailPage() {
             <button
               type="button"
               onClick={() => setIsLogsModalOpen(false)}
-              className="h-8 px-3 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white text-xs cursor-pointer"
+              className="h-8 px-3 rounded bg-panel border border-line text-secondary hover:text-ink text-xs cursor-pointer"
             >
               Close
             </button>

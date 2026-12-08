@@ -88,14 +88,14 @@ export default function CompanyStatus() {
         status === 'pending' ? (
           <>
             Verification in progress for <br />
-            <span className="font-medium text-white drop-shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+            <span className="font-medium text-ink drop-shadow-[0_0_30px_rgba(245,158,11,0.2)]">
               {companyName}.
             </span>
           </>
         ) : (
           <>
             Registration declined for <br />
-            <span className="font-medium text-white drop-shadow-[0_0_30px_rgba(239,68,68,0.2)]">
+            <span className="font-medium text-ink drop-shadow-[0_0_30px_rgba(239,68,68,0.2)]">
               {companyName}.
             </span>
           </>
@@ -115,12 +115,12 @@ export default function CompanyStatus() {
       >
         {/* Status Pill Badge */}
         {status === 'pending' ? (
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-mono tracking-widest uppercase w-fit shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 text-tone-amber text-xs font-mono tracking-widest uppercase w-fit shadow-[0_0_20px_rgba(245,158,11,0.15)]">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span>Application Pending Review</span>
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-xs font-mono tracking-widest uppercase w-fit shadow-[0_0_20px_rgba(239,68,68,0.15)]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 text-tone-red text-xs font-mono tracking-widest uppercase w-fit shadow-[0_0_20px_rgba(239,68,68,0.15)]">
             <span className="w-2 h-2 rounded-full bg-red-400"></span>
             <span>Application Declined</span>
           </div>
@@ -128,10 +128,10 @@ export default function CompanyStatus() {
 
         {/* Company & Status Info */}
         <div className="flex flex-col gap-2">
-          <h2 className="text-2xl font-medium tracking-tight text-white font-sans">
+          <h2 className="text-2xl font-medium tracking-tight text-ink font-sans">
             {companyName}
           </h2>
-          <p className="text-stone-400 text-xs font-mono tracking-wide leading-relaxed">
+          <p className="text-muted text-xs font-mono tracking-wide leading-relaxed">
             {status === 'pending'
               ? 'Our administrative team usually reviews company accounts within 24 to 48 hours.'
               : 'Your registration was declined. You may contact support for further guidance.'}
@@ -139,16 +139,16 @@ export default function CompanyStatus() {
         </div>
 
         {/* Status Indicators List */}
-        <div className="flex flex-col gap-3 font-mono text-xs text-stone-300 py-3 border-y border-white/10">
+        <div className="flex flex-col gap-3 font-mono text-xs text-secondary py-3 border-y border-line">
           <div className="flex items-center justify-between">
-            <span className="text-stone-500 uppercase tracking-widest text-[10px]">Review Status</span>
-            <span className={status === 'pending' ? 'text-amber-400 font-semibold' : 'text-red-400 font-semibold'}>
+            <span className="text-muted uppercase tracking-widest text-[10px]">Review Status</span>
+            <span className={status === 'pending' ? 'text-tone-amber font-semibold' : 'text-tone-red font-semibold'}>
               {status === 'pending' ? 'In Queue' : 'Declined'}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-stone-500 uppercase tracking-widest text-[10px]">Admin Notification</span>
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+            <span className="text-muted uppercase tracking-widest text-[10px]">Admin Notification</span>
+            <span className="text-tone-emerald font-semibold flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Dispatched
             </span>
           </div>
@@ -174,7 +174,7 @@ export default function CompanyStatus() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="button"
-            className="w-full sm:w-1/2 h-11 px-4 rounded-full bg-stone-900/80 border border-white/20 text-white font-semibold text-xs font-mono uppercase tracking-widest hover:bg-stone-800 hover:border-white/40 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-1/2 h-11 px-4 rounded-full bg-panel/80 border border-line text-ink font-semibold text-xs font-mono uppercase tracking-widest hover:bg-inset hover:border-line transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <LogOut className="w-4 h-4" />
             <span>{isLoggingOut ? 'Logging Out...' : 'Logout'}</span>
@@ -186,7 +186,7 @@ export default function CompanyStatus() {
           <button
             onClick={fetchStatus}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-2 text-xs font-mono text-stone-500 hover:text-stone-300 transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-mono text-muted hover:text-secondary transition-colors disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? 'Checking status...' : 'Refresh Status'}</span>

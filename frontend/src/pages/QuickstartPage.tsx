@@ -201,21 +201,21 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
         {/* =========================================================================
             1. COMPACT COMMAND HEADER BAR
            ========================================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-              <Link to="/dashboard" className="hover:text-zinc-300">Noir</Link>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-300">Developer Documentation</span>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-400">CLI & Architecture</span>
+            <div className="flex items-center gap-2 text-[11px] font-mono text-muted">
+              <Link to="/dashboard" className="hover:text-secondary">Noir</Link>
+              <span className="text-muted">/</span>
+              <span className="text-secondary">Developer Documentation</span>
+              <span className="text-muted">/</span>
+              <span className="text-muted">CLI & Architecture</span>
             </div>
             <div className="flex items-center gap-2.5 mt-0.5">
-              <h1 className="text-xl font-semibold tracking-tight text-zinc-100 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-violet-400" />
+              <h1 className="text-xl font-semibold tracking-tight text-ink flex items-center gap-2">
+                <Terminal className="w-4 h-4 text-tone-violet" />
                 <span>CLI Agent & Telemetry Guide</span>
               </h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-medium">
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald font-medium">
                 v1.2.0-stable
               </span>
             </div>
@@ -243,7 +243,7 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
         {/* =========================================================================
             2. LINEAR TAB NAVIGATION
            ========================================================================= */}
-        <div className="flex items-center gap-1 border-b border-zinc-800/80 pb-2 text-xs font-medium overflow-x-auto">
+        <div className="flex items-center gap-1 border-b border-line pb-2 text-xs font-medium overflow-x-auto">
           {[
             { id: 'quickstart', label: '1. Quickstart Workflow', icon: Zap },
             { id: 'commands', label: '2. Command Reference', icon: Terminal, badge: COMMANDS.length },
@@ -258,14 +258,14 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isActive 
-                    ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm' 
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                    ? 'bg-inset text-ink font-semibold shadow-sm'
+                    : 'text-muted hover:text-ink hover:bg-inset/50'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-violet-400' : 'text-zinc-500'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-tone-violet' : 'text-muted'}`} />
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && (
-                  <span className="px-1 py-0.2 rounded text-[10px] font-mono bg-zinc-900 text-zinc-400">
+                  <span className="px-1 py-0.2 rounded text-[10px] font-mono bg-panel text-muted">
                     {tab.badge}
                   </span>
                 )}
@@ -280,14 +280,14 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
         {activeTab === 'quickstart' && (
           <div className="space-y-3.5">
             {/* Summary strip */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-violet-400 shrink-0" />
-                <span className="text-zinc-300 font-medium">
+                <Sparkles className="w-4 h-4 text-tone-violet shrink-0" />
+                <span className="text-secondary font-medium">
                   Connect any Dockerized codebase to Noir in 4 commands: authenticate, pair, execute, and inspect.
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-zinc-500 shrink-0">
+              <span className="text-[11px] font-mono text-muted shrink-0">
                 Setup time: &lt; 60 seconds
               </span>
             </div>
@@ -296,105 +296,105 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               
               {/* Step 1 */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 flex flex-col justify-between hover:border-zinc-700 transition-colors">
+              <div className="bg-panel border border-line rounded-lg p-3 flex flex-col justify-between hover:border-line transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-tone-violet border border-violet-500/20">
                       STEP 01
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-500">Auth</span>
+                    <span className="text-[10px] font-mono text-muted">Auth</span>
                   </div>
-                  <h4 className="text-xs font-semibold text-zinc-200">Authenticate Agent</h4>
-                  <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  <h4 className="text-xs font-semibold text-ink">Authenticate Agent</h4>
+                  <p className="text-[11px] text-muted mt-1 leading-relaxed">
                     Authenticate your local CLI agent with your Noir user account session.
                   </p>
                 </div>
-                <div className="mt-3 bg-[#090A0F] border border-zinc-800/80 rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-emerald-400">
+                <div className="mt-3 bg-panel border border-line rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-tone-emerald">
                   <span>noir login</span>
                   <button 
                     onClick={() => copyToClipboard('noir login')}
-                    className="text-zinc-500 hover:text-zinc-200 p-0.5 transition-colors cursor-pointer"
+                    className="text-muted hover:text-ink p-0.5 transition-colors cursor-pointer"
                     title="Copy command"
                   >
-                    {copiedText === 'noir login' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    {copiedText === 'noir login' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                   </button>
                 </div>
               </div>
 
               {/* Step 2 */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 flex flex-col justify-between hover:border-zinc-700 transition-colors">
+              <div className="bg-panel border border-line rounded-lg p-3 flex flex-col justify-between hover:border-line transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-tone-violet border border-violet-500/20">
                       STEP 02
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-500">Pairing</span>
+                    <span className="text-[10px] font-mono text-muted">Pairing</span>
                   </div>
-                  <h4 className="text-xs font-semibold text-zinc-200">Connect Workspace</h4>
-                  <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  <h4 className="text-xs font-semibold text-ink">Connect Workspace</h4>
+                  <p className="text-[11px] text-muted mt-1 leading-relaxed">
                     Pair your current working directory using your unique connection code.
                   </p>
                 </div>
-                <div className="mt-3 bg-[#090A0F] border border-zinc-800/80 rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-emerald-400 truncate">
+                <div className="mt-3 bg-panel border border-line rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-tone-emerald truncate">
                   <span className="truncate">noir connect &lt;CODE&gt;</span>
                   <button 
                     onClick={() => copyToClipboard('noir connect NR-KO2Y3DZZ')}
-                    className="text-zinc-500 hover:text-zinc-200 p-0.5 transition-colors cursor-pointer shrink-0 ml-1"
+                    className="text-muted hover:text-ink p-0.5 transition-colors cursor-pointer shrink-0 ml-1"
                     title="Copy command"
                   >
-                    {copiedText === 'noir connect NR-KO2Y3DZZ' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    {copiedText === 'noir connect NR-KO2Y3DZZ' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                   </button>
                 </div>
               </div>
 
               {/* Step 3 */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 flex flex-col justify-between hover:border-zinc-700 transition-colors">
+              <div className="bg-panel border border-line rounded-lg p-3 flex flex-col justify-between hover:border-line transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-tone-violet border border-violet-500/20">
                       STEP 03
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-500">Execution</span>
+                    <span className="text-[10px] font-mono text-muted">Execution</span>
                   </div>
-                  <h4 className="text-xs font-semibold text-zinc-200">Stream Telemetry</h4>
-                  <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  <h4 className="text-xs font-semibold text-ink">Stream Telemetry</h4>
+                  <p className="text-[11px] text-muted mt-1 leading-relaxed">
                     Builds container, runs tests inside container, and streams real-time logs.
                   </p>
                 </div>
-                <div className="mt-3 bg-[#090A0F] border border-zinc-800/80 rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-emerald-400">
+                <div className="mt-3 bg-panel border border-line rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-tone-emerald">
                   <span>noir run</span>
                   <button 
                     onClick={() => copyToClipboard('noir run')}
-                    className="text-zinc-500 hover:text-zinc-200 p-0.5 transition-colors cursor-pointer"
+                    className="text-muted hover:text-ink p-0.5 transition-colors cursor-pointer"
                     title="Copy command"
                   >
-                    {copiedText === 'noir run' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    {copiedText === 'noir run' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                   </button>
                 </div>
               </div>
 
               {/* Step 4 */}
-              <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 flex flex-col justify-between hover:border-zinc-700 transition-colors">
+              <div className="bg-panel border border-line rounded-lg p-3 flex flex-col justify-between hover:border-line transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/10 text-tone-violet border border-violet-500/20">
                       STEP 04
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-500">Chaos</span>
+                    <span className="text-[10px] font-mono text-muted">Chaos</span>
                   </div>
-                  <h4 className="text-xs font-semibold text-zinc-200">Chaos Daemon</h4>
-                  <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  <h4 className="text-xs font-semibold text-ink">Chaos Daemon</h4>
+                  <p className="text-[11px] text-muted mt-1 leading-relaxed">
                     Starts listener daemon to execute network delays, stops, and stress injections.
                   </p>
                 </div>
-                <div className="mt-3 bg-[#090A0F] border border-zinc-800/80 rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-emerald-400">
+                <div className="mt-3 bg-panel border border-line rounded px-2 py-1.5 flex items-center justify-between font-mono text-[11px] text-tone-emerald">
                   <span>noir fault listen</span>
                   <button 
                     onClick={() => copyToClipboard('noir fault listen')}
-                    className="text-zinc-500 hover:text-zinc-200 p-0.5 transition-colors cursor-pointer"
+                    className="text-muted hover:text-ink p-0.5 transition-colors cursor-pointer"
                     title="Copy command"
                   >
-                    {copiedText === 'noir fault listen' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    {copiedText === 'noir fault listen' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                   </button>
                 </div>
               </div>
@@ -402,22 +402,22 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
             </div>
 
             {/* Quick Diagnostic Doctor bar */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-              <div className="flex items-center gap-2 text-zinc-400">
-                <Activity className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+            <div className="bg-panel border border-line rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+              <div className="flex items-center gap-2 text-muted">
+                <Activity className="w-3.5 h-3.5 text-tone-blue shrink-0" />
                 <span>Verify local environment dependencies (Docker daemon, Python, Git):</span>
               </div>
               <div className="flex items-center gap-2">
-                <code className="text-zinc-200 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded text-[11px]">
+                <code className="text-ink bg-panel border border-line px-2 py-0.5 rounded text-[11px]">
                   noir doctor
                 </code>
                 <button
                   type="button"
                   onClick={() => copyToClipboard('noir doctor')}
-                  className="text-zinc-400 hover:text-white p-1 transition-colors cursor-pointer"
+                  className="text-muted hover:text-ink p-1 transition-colors cursor-pointer"
                   title="Copy doctor command"
                 >
-                  {copiedText === 'noir doctor' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copiedText === 'noir doctor' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                 </button>
               </div>
             </div>
@@ -431,15 +431,15 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
           <div className="space-y-3">
             
             {/* Filter Controls Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-2.5 px-3">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 bg-panel border border-line rounded-lg p-2.5 px-3">
               <div className="relative w-full sm:w-72">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Filter commands (run, connect, fault)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full h-7 bg-zinc-900 border border-zinc-800 rounded-md pl-7 pr-2.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors font-mono"
+                  className="w-full h-7 bg-panel border border-line rounded-md pl-7 pr-2.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-zinc-600 transition-colors font-mono"
                 />
               </div>
 
@@ -450,8 +450,8 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
                     onClick={() => setSelectedCategory(cat)}
                     className={`h-6 px-2.5 rounded text-[11px] font-mono transition-colors cursor-pointer whitespace-nowrap ${
                       selectedCategory === cat
-                        ? 'bg-zinc-800 text-zinc-100 font-semibold'
-                        : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40'
+                        ? 'bg-inset text-ink font-semibold'
+                        : 'text-muted hover:text-ink hover:bg-inset/40'
                     }`}
                   >
                     {cat}
@@ -461,11 +461,11 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
             </div>
 
             {/* Commands Table */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg overflow-hidden">
+            <div className="bg-panel border border-line rounded-lg overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-zinc-800/60 text-zinc-400 font-mono text-[11px] uppercase bg-zinc-900/20">
+                    <tr className="border-b border-line text-muted font-mono text-[11px] uppercase bg-panel/20">
                       <th className="py-2 px-3.5 font-medium">Command</th>
                       <th className="py-2 px-3 font-medium">Category</th>
                       <th className="py-2 px-3 font-medium">Description</th>
@@ -474,31 +474,31 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
                   </thead>
                   <tbody className="divide-y divide-zinc-800/40 font-mono text-[11px]">
                     {filteredCommands.map((cmd) => (
-                      <tr key={cmd.cmd} className="hover:bg-zinc-900/40 text-zinc-300">
-                        <td className="py-2.5 px-3.5 font-bold text-violet-300 whitespace-nowrap">
-                          noir {cmd.cmd} {cmd.args && <span className="text-zinc-500 font-normal">{cmd.args}</span>}
+                      <tr key={cmd.cmd} className="hover:bg-panel/40 text-secondary">
+                        <td className="py-2.5 px-3.5 font-bold text-tone-violet whitespace-nowrap">
+                          noir {cmd.cmd} {cmd.args && <span className="text-muted font-normal">{cmd.args}</span>}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono uppercase ${
-                            cmd.category === 'Execution' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                            cmd.category === 'Core' ? 'bg-violet-500/10 text-violet-400 border border-violet-500/20' :
-                            cmd.category === 'Diagnostics' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
-                            'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                            cmd.category === 'Execution' ? 'bg-emerald-500/10 text-tone-emerald border border-emerald-500/20' :
+                            cmd.category === 'Core' ? 'bg-violet-500/10 text-tone-violet border border-violet-500/20' :
+                            cmd.category === 'Diagnostics' ? 'bg-amber-500/10 text-tone-amber border border-amber-500/20' :
+                            'bg-blue-500/10 text-tone-blue border border-blue-500/20'
                           }`}>
                             {cmd.category}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-zinc-400 font-sans max-w-sm">
+                        <td className="py-2.5 px-3 text-muted font-sans max-w-sm">
                           {cmd.desc}
                         </td>
                         <td className="py-2.5 px-3.5 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => copyToClipboard(cmd.example)}
-                            className="inline-flex items-center gap-1.5 px-2 py-1 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 rounded text-emerald-400 font-mono text-[11px] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-2 py-1 bg-panel hover:bg-inset border border-line hover:border-line rounded text-tone-emerald font-mono text-[11px] transition-colors cursor-pointer"
                           >
                             <span>{cmd.example}</span>
-                            {copiedText === cmd.example ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-zinc-500" />}
+                            {copiedText === cmd.example ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3 text-muted" />}
                           </button>
                         </td>
                       </tr>
@@ -518,18 +518,18 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
           <div className="space-y-3.5">
             
             {/* ASCII Architecture Diagram Panel */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between pb-2 border-b border-zinc-800/80">
-                <h3 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200 flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-violet-400" />
+            <div className="bg-panel border border-line rounded-lg p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between pb-2 border-b border-line">
+                <h3 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink flex items-center gap-2">
+                  <Layers className="w-3.5 h-3.5 text-tone-violet" />
                   Noir Telemetry Architecture & Data Flow
                 </h3>
-                <span className="text-[10px] font-mono text-zinc-500">
+                <span className="text-[10px] font-mono text-muted">
                   Full-Duplex ASGI + WebSockets
                 </span>
               </div>
 
-              <div className="bg-[#090A0F] border border-zinc-800/80 rounded p-4 font-mono text-[11px] text-zinc-300 overflow-x-auto leading-tight select-text">
+              <div className="bg-panel border border-line rounded p-4 font-mono text-[11px] text-secondary overflow-x-auto leading-tight select-text">
 {`                              ┌─────────────────────────────────────────┐
                               │             Noir CLI Agent              │
                               ├─────────────────────────────────────────┤
@@ -554,36 +554,36 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
             </div>
 
             {/* Execution Sequence Grid */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-2.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200">
-                Execution Lifecycle (<code className="text-violet-400">noir run</code>)
+            <div className="bg-panel border border-line rounded-lg p-3.5 space-y-2.5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink">
+                Execution Lifecycle (<code className="text-tone-violet">noir run</code>)
               </h4>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                <div className="p-2.5 bg-[#090A0F] border border-zinc-800/80 rounded">
-                  <span className="font-mono text-violet-400 font-bold block mb-1 text-[11px]">01. Profiling</span>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed">
-                    Scans active workspace with <strong className="text-zinc-200">Lynx Engine</strong>, detecting languages & test runners.
+                <div className="p-2.5 bg-panel border border-line rounded">
+                  <span className="font-mono text-tone-violet font-bold block mb-1 text-[11px]">01. Profiling</span>
+                  <p className="text-[11px] text-muted leading-relaxed">
+                    Scans active workspace with <strong className="text-ink">Lynx Engine</strong>, detecting languages & test runners.
                   </p>
                 </div>
 
-                <div className="p-2.5 bg-[#090A0F] border border-zinc-800/80 rounded">
-                  <span className="font-mono text-violet-400 font-bold block mb-1 text-[11px]">02. Guard Check</span>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                <div className="p-2.5 bg-panel border border-line rounded">
+                  <span className="font-mono text-tone-violet font-bold block mb-1 text-[11px]">02. Guard Check</span>
+                  <p className="text-[11px] text-muted leading-relaxed">
                     Verifies test suite exists before building containers to prevent empty Docker builds.
                   </p>
                 </div>
 
-                <div className="p-2.5 bg-[#090A0F] border border-zinc-800/80 rounded">
-                  <span className="font-mono text-violet-400 font-bold block mb-1 text-[11px]">03. In-Container Exec</span>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed">
-                    Builds container image and executes test runner inside isolated runtime (<code className="text-zinc-300">docker exec</code>).
+                <div className="p-2.5 bg-panel border border-line rounded">
+                  <span className="font-mono text-tone-violet font-bold block mb-1 text-[11px]">03. In-Container Exec</span>
+                  <p className="text-[11px] text-muted leading-relaxed">
+                    Builds container image and executes test runner inside isolated runtime (<code className="text-secondary">docker exec</code>).
                   </p>
                 </div>
 
-                <div className="p-2.5 bg-[#090A0F] border border-zinc-800/80 rounded">
-                  <span className="font-mono text-violet-400 font-bold block mb-1 text-[11px]">04. Live Telemetry</span>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                <div className="p-2.5 bg-panel border border-line rounded">
+                  <span className="font-mono text-tone-violet font-bold block mb-1 text-[11px]">04. Live Telemetry</span>
+                  <p className="text-[11px] text-muted leading-relaxed">
                     Streams stdout/stderr across WebSockets (&lt;10ms latency) to dashboard monitors.
                   </p>
                 </div>
@@ -600,14 +600,14 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
           <div className="space-y-3.5">
             
             {/* ADR Grid */}
-            <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-3">
-              <div className="pb-2 border-b border-zinc-800/80 flex items-center justify-between">
+            <div className="bg-panel border border-line rounded-lg p-3.5 space-y-3">
+              <div className="pb-2 border-b border-line flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200 flex items-center gap-2">
-                    <Cpu className="w-3.5 h-3.5 text-violet-400" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink flex items-center gap-2">
+                    <Cpu className="w-3.5 h-3.5 text-tone-violet" />
                     Architectural Decision Records (ADR)
                   </h3>
-                  <p className="text-[11px] text-zinc-500 mt-0.5">
+                  <p className="text-[11px] text-muted mt-0.5">
                     Engineering self-evaluation of technology choices and performance tradeoffs.
                   </p>
                 </div>
@@ -615,23 +615,23 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {ADR_DECISIONS.map((adr, i) => (
-                  <div key={i} className="bg-[#090A0F] border border-zinc-800/80 rounded-lg p-3 space-y-2">
-                    <h4 className="text-xs font-bold text-zinc-200 font-mono">{adr.title}</h4>
+                  <div key={i} className="bg-panel border border-line rounded-lg p-3 space-y-2">
+                    <h4 className="text-xs font-bold text-ink font-mono">{adr.title}</h4>
                     
                     <div className="space-y-1.5 text-[11px]">
                       <div>
-                        <span className="text-zinc-500 font-mono">Decision: </span>
-                        <span className="text-zinc-300">{adr.why}</span>
+                        <span className="text-muted font-mono">Decision: </span>
+                        <span className="text-secondary">{adr.why}</span>
                       </div>
 
                       <div className="bg-rose-950/20 border border-rose-600/30 rounded p-2">
-                        <span className="text-rose-400 font-mono font-semibold block mb-0.5">❓ {adr.question}</span>
-                        <span className="text-zinc-400">{adr.evaluation}</span>
+                        <span className="text-tone-rose font-mono font-semibold block mb-0.5">❓ {adr.question}</span>
+                        <span className="text-muted">{adr.evaluation}</span>
                       </div>
 
                       <div className="bg-emerald-950/20 border border-emerald-600/30 rounded p-2">
-                        <span className="text-emerald-400 font-mono font-semibold block mb-0.5">🚀 High-Performance Alternative:</span>
-                        <span className="text-zinc-400">{adr.alternative}</span>
+                        <span className="text-tone-emerald font-mono font-semibold block mb-0.5">🚀 High-Performance Alternative:</span>
+                        <span className="text-muted">{adr.alternative}</span>
                       </div>
                     </div>
                   </div>
@@ -641,28 +641,28 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
 
             {/* Performance Benchmarks Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3 bg-[#0D0F17] border border-zinc-800/80 rounded-lg">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase block">Scan Latency (10k files)</span>
-                <span className="text-xl font-bold font-mono text-emerald-400 mt-1 block">140ms</span>
-                <span className="text-[10px] text-zinc-500 font-mono">Lynx AST Engine</span>
+              <div className="p-3 bg-panel border border-line rounded-lg">
+                <span className="text-[10px] font-mono text-muted uppercase block">Scan Latency (10k files)</span>
+                <span className="text-xl font-bold font-mono text-tone-emerald mt-1 block">140ms</span>
+                <span className="text-[10px] text-muted font-mono">Lynx AST Engine</span>
               </div>
 
-              <div className="p-3 bg-[#0D0F17] border border-zinc-800/80 rounded-lg">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase block">RAM Baseline Overhead</span>
-                <span className="text-xl font-bold font-mono text-violet-400 mt-1 block">~35MB</span>
-                <span className="text-[10px] text-zinc-500 font-mono">Rich UI Runtime</span>
+              <div className="p-3 bg-panel border border-line rounded-lg">
+                <span className="text-[10px] font-mono text-muted uppercase block">RAM Baseline Overhead</span>
+                <span className="text-xl font-bold font-mono text-tone-violet mt-1 block">~35MB</span>
+                <span className="text-[10px] text-muted font-mono">Rich UI Runtime</span>
               </div>
 
-              <div className="p-3 bg-[#0D0F17] border border-zinc-800/80 rounded-lg">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase block">Container Exec Latency</span>
-                <span className="text-xl font-bold font-mono text-amber-400 mt-1 block">&lt; 50ms</span>
-                <span className="text-[10px] text-zinc-500 font-mono">Subprocess IPC</span>
+              <div className="p-3 bg-panel border border-line rounded-lg">
+                <span className="text-[10px] font-mono text-muted uppercase block">Container Exec Latency</span>
+                <span className="text-xl font-bold font-mono text-tone-amber mt-1 block">&lt; 50ms</span>
+                <span className="text-[10px] text-muted font-mono">Subprocess IPC</span>
               </div>
 
-              <div className="p-3 bg-[#0D0F17] border border-zinc-800/80 rounded-lg">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase block">WebSocket Stream Latency</span>
-                <span className="text-xl font-bold font-mono text-blue-400 mt-1 block">&lt; 12ms</span>
-                <span className="text-[10px] text-zinc-500 font-mono">Django Channels ASGI</span>
+              <div className="p-3 bg-panel border border-line rounded-lg">
+                <span className="text-[10px] font-mono text-muted uppercase block">WebSocket Stream Latency</span>
+                <span className="text-xl font-bold font-mono text-tone-blue mt-1 block">&lt; 12ms</span>
+                <span className="text-[10px] text-muted font-mono">Django Channels ASGI</span>
               </div>
             </div>
 

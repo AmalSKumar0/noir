@@ -632,11 +632,11 @@ export default function CompanyDashboard() {
             exit={{ opacity: 0, y: -20 }}
             className={`fixed top-6 right-6 z-50 px-5 py-3 rounded-2xl border backdrop-blur-md shadow-2xl flex items-center gap-3 text-xs font-mono font-semibold ${
               notification.type === 'success'
-                ? 'bg-emerald-950/90 border-emerald-500/30 text-emerald-300'
-                : 'bg-rose-950/90 border-rose-500/30 text-rose-300'
+                ? 'bg-emerald-950/90 border-emerald-500/30 text-tone-emerald'
+                : 'bg-rose-950/90 border-rose-500/30 text-tone-rose'
             }`}
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-tone-emerald" />
             <span>{notification.message}</span>
           </motion.div>
         )}
@@ -649,22 +649,22 @@ export default function CompanyDashboard() {
         transition={{ delay: 0.2 }}
         className="mt-6 md:mt-10 px-2 md:px-6"
       >
-        <div className="w-full bg-white/5 border border-white/10 rounded-[2rem] p-6 md:p-8 backdrop-blur-md shadow-lg flex flex-col lg:flex-row gap-8 lg:items-center">
+        <div className="w-full bg-white/5 border border-line rounded-[2rem] p-6 md:p-8 backdrop-blur-md shadow-lg flex flex-col lg:flex-row gap-8 lg:items-center">
           
           {/* KPI Metrics */}
           <div className="flex flex-col gap-6 lg:w-1/3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-violet-500/20 flex items-center justify-center border border-violet-500/30">
-                <Building2 className="w-5 h-5 text-violet-400" />
+                <Building2 className="w-5 h-5 text-tone-violet" />
               </div>
               <div>
-                <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <h2 className="text-xl font-bold tracking-tight text-ink flex items-center gap-2">
                   <span>{companyName}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[9px] uppercase tracking-wider font-semibold">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald font-mono text-[9px] uppercase tracking-wider font-semibold">
                     Approved SLA
                   </span>
                 </h2>
-                <p className="text-[10px] text-white/40 uppercase tracking-widest font-mono mt-0.5">
+                <p className="text-[10px] text-secondary uppercase tracking-widest font-mono mt-0.5">
                   Enterprise Telemetry Cluster
                 </p>
               </div>
@@ -679,55 +679,55 @@ export default function CompanyDashboard() {
                 </>
               ) : (
                 <>
-                  <div className="p-3.5 rounded-2xl bg-black/40 border border-white/5 hover:border-violet-500/30 transition-colors">
-                    <p className="text-[10px] font-medium text-white/50 uppercase tracking-wider mb-1">Projects</p>
-                    <p className="text-2xl font-bold text-white">{projects.length}</p>
+                  <div className="p-3.5 rounded-2xl bg-inset border border-line hover:border-violet-500/30 transition-colors">
+                    <p className="text-[10px] font-medium text-secondary uppercase tracking-wider mb-1">Projects</p>
+                    <p className="text-2xl font-bold text-ink">{projects.length}</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-black/40 border border-white/5 hover:border-blue-500/30 transition-colors">
-                    <p className="text-[10px] font-medium text-white/50 uppercase tracking-wider mb-1">Team Devs</p>
-                    <p className="text-2xl font-bold text-white flex items-baseline gap-1">
+                  <div className="p-3.5 rounded-2xl bg-inset border border-line hover:border-blue-500/30 transition-colors">
+                    <p className="text-[10px] font-medium text-secondary uppercase tracking-wider mb-1">Team Devs</p>
+                    <p className="text-2xl font-bold text-ink flex items-baseline gap-1">
                       <span>{activeDevs.length}</span>
                       {pendingCount > 0 && (
-                        <span className="text-[9px] text-amber-400 font-mono">+{pendingCount}</span>
+                        <span className="text-[9px] text-tone-amber font-mono">+{pendingCount}</span>
                       )}
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-black/40 border border-white/5 hover:border-emerald-500/30 transition-colors">
-                    <p className="text-[10px] font-medium text-white/50 uppercase tracking-wider mb-1">SLA Uptime</p>
-                    <p className="text-2xl font-bold text-emerald-400">99.9%</p>
+                  <div className="p-3.5 rounded-2xl bg-inset border border-line hover:border-emerald-500/30 transition-colors">
+                    <p className="text-[10px] font-medium text-secondary uppercase tracking-wider mb-1">SLA Uptime</p>
+                    <p className="text-2xl font-bold text-tone-emerald">99.9%</p>
                   </div>
                 </>
               )}
             </div>
 
             {/* Quick Link Actions Row */}
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-line">
               <Link
                 to="/company/projects"
-                className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-line text-ink text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5"
               >
-                <Folder className="w-3.5 h-3.5 text-violet-400" />
+                <Folder className="w-3.5 h-3.5 text-tone-violet" />
                 <span>CRUD Projects ({projects.length})</span>
               </Link>
               <button
                 onClick={() => setBox1Tab('invite')}
-                className="px-3.5 py-1.5 rounded-full bg-violet-600/30 hover:bg-violet-600/50 border border-violet-500/30 text-violet-200 text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 font-bold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-violet-600/30 hover:bg-violet-600/50 border border-violet-500/30 text-tone-violet text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 font-bold cursor-pointer"
               >
-                <UserPlus className="w-3.5 h-3.5 text-violet-300" />
+                <UserPlus className="w-3.5 h-3.5 text-tone-violet" />
                 <span>+ Invite Dev</span>
               </button>
               <button
                 onClick={openCreateTeamModal}
-                className="px-3.5 py-1.5 rounded-full bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/30 text-purple-200 text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 font-bold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/30 text-tone-purple text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 font-bold cursor-pointer"
               >
-                <FolderGit2 className="w-3.5 h-3.5 text-purple-300" />
+                <FolderGit2 className="w-3.5 h-3.5 text-tone-purple" />
                 <span>+ Create Team</span>
               </button>
               <button
                 onClick={() => navigate('/company/quickstart')}
-                className="px-3.5 py-1.5 rounded-full bg-stone-700/40 hover:bg-stone-700/60 border border-white/10 text-stone-200 text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 font-bold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-stone-700/40 hover:bg-stone-700/60 border border-line text-ink text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 font-bold cursor-pointer"
               >
-                <Terminal className="w-3.5 h-3.5 text-stone-300" />
+                <Terminal className="w-3.5 h-3.5 text-secondary" />
                 <span>Quickstart Guide</span>
               </button>
             </div>
@@ -789,7 +789,7 @@ export default function CompanyDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-5xl md:text-7xl lg:text-[5rem] font-bold leading-[0.95] tracking-tight mb-8 text-white"
+            className="text-5xl md:text-7xl lg:text-[5rem] font-bold leading-[0.95] tracking-tight mb-8 text-ink"
           >
             Enterprise<br />
             company<br />
@@ -807,7 +807,7 @@ export default function CompanyDashboard() {
               placeholder="Search company projects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-6 pr-14 py-4 rounded-full border border-white/20 bg-white/5 text-white text-sm font-medium placeholder-white/40 focus:outline-none focus:border-violet-500 backdrop-blur-sm transition-all"
+              className="w-full pl-6 pr-14 py-4 rounded-full border border-line bg-white/5 text-ink text-sm font-medium placeholder-secondary focus:outline-none focus:border-violet-500 backdrop-blur-sm transition-all"
             />
             <button 
               type="button"
@@ -828,26 +828,26 @@ export default function CompanyDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex-1 bg-white/5 border border-white/10 rounded-[2rem] p-6 text-white flex flex-col justify-between shadow-lg relative overflow-hidden backdrop-blur-md hover:border-violet-500/20 transition-colors"
+            className="flex-1 bg-white/5 border border-line rounded-[2rem] p-6 text-ink flex flex-col justify-between shadow-lg relative overflow-hidden backdrop-blur-md hover:border-violet-500/20 transition-colors"
           >
             {isLoading ? (
               <Skeleton className="absolute inset-0 m-6 rounded-xl bg-white/5" />
             ) : (
               <>
                 <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
-                  <Activity className="w-3.5 h-3.5 text-white/70" />
+                  <Activity className="w-3.5 h-3.5 text-secondary" />
                 </div>
 
                 <div className="mt-4 mb-8">
                   <h3 className="text-4xl font-bold mb-2">128.4 k</h3>
-                  <p className="text-xs text-white/50 font-mono">
+                  <p className="text-xs text-secondary font-mono">
                     Traces • {activeDevs.length} Active Engineers Online
                   </p>
                 </div>
 
                 <div className="flex gap-2">
-                  <span className="px-4 py-1.5 rounded-full border border-white/20 text-[10px] uppercase tracking-wider font-mono">Company Tier</span>
-                  <span className="px-4 py-1.5 rounded-full border border-white/20 text-[10px] uppercase tracking-wider font-mono">Live Clusters</span>
+                  <span className="px-4 py-1.5 rounded-full border border-line text-[10px] uppercase tracking-wider font-mono">Company Tier</span>
+                  <span className="px-4 py-1.5 rounded-full border border-line text-[10px] uppercase tracking-wider font-mono">Live Clusters</span>
                 </div>
               </>
             )}
@@ -865,12 +865,12 @@ export default function CompanyDashboard() {
             ) : (
               <>
                 <div className="relative z-10">
-                  <div className="flex items-center gap-1.5 text-violet-400 mb-1">
+                  <div className="flex items-center gap-1.5 text-tone-violet mb-1">
                     <Shield className="w-4 h-4" />
                     <span className="text-[10px] font-bold uppercase tracking-wider font-mono">Enterprise Shield</span>
                   </div>
-                  <h3 className="text-4xl font-bold text-violet-300 mb-2">99.99%</h3>
-                  <p className="text-xs text-violet-300/70 font-medium">
+                  <h3 className="text-4xl font-bold text-tone-violet mb-2">99.99%</h3>
+                  <p className="text-xs text-tone-violet font-medium">
                     Guaranteed System SLA Uptime
                   </p>
                 </div>
@@ -888,13 +888,13 @@ export default function CompanyDashboard() {
 
         {/* Right Column (Socials & Links) */}
         <div className="lg:col-span-1 flex lg:flex-col justify-center lg:items-end gap-3 mt-6 lg:mt-0 lg:pt-16">
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border border-white/20 bg-white/5 text-white flex items-center justify-center hover:bg-white/10 hover:border-violet-500/30 transition-all">
+          <a href="https://github.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border border-line bg-white/5 text-ink flex items-center justify-center hover:bg-white/10 hover:border-violet-500/30 transition-all">
             <Facebook className="w-4 h-4" />
           </a>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border border-white/20 bg-white/5 text-white flex items-center justify-center hover:bg-white/10 hover:border-violet-500/30 transition-all">
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border border-line bg-white/5 text-ink flex items-center justify-center hover:bg-white/10 hover:border-violet-500/30 transition-all">
             <Instagram className="w-4 h-4" />
           </a>
-          <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border border-white/20 bg-white/5 text-white flex items-center justify-center hover:bg-white/10 hover:border-violet-500/30 transition-all">
+          <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border border-line bg-white/5 text-ink flex items-center justify-center hover:bg-white/10 hover:border-violet-500/30 transition-all">
             <Twitter className="w-4 h-4" />
           </a>
         </div>
@@ -905,22 +905,22 @@ export default function CompanyDashboard() {
       <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 px-2 md:px-6 pb-20">
 
         {/* BOX 1: 01 / Active Engineer Roster, Email Search & Invites */}
-        <div className="lg:col-span-4 min-h-[460px] h-[480px] rounded-[2rem] bg-gradient-to-tr from-[#311756] to-[#45276B] shadow-xl border border-white/10 flex flex-col justify-between p-6 relative overflow-hidden group hover:border-violet-500/40 transition-all">
+        <div className="lg:col-span-4 min-h-[460px] h-[480px] rounded-[2rem] bg-gradient-to-tr from-[#311756] to-[#45276B] shadow-xl border border-line flex flex-col justify-between p-6 relative overflow-hidden group hover:border-violet-500/40 transition-all">
           <div className="absolute inset-0 bg-radial-gradient from-violet-500/10 via-transparent to-transparent pointer-events-none" />
 
           {/* Card Header & Sub-Tabs */}
-          <div className="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-white/10 pb-3">
-            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[9px] font-mono uppercase tracking-widest text-violet-300 font-bold flex items-center gap-1.5">
-              <UserCheck className="w-3 h-3 text-violet-400" />
+          <div className="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-line pb-3">
+            <span className="px-3 py-1 rounded-full bg-white/10 border border-line text-[9px] font-mono uppercase tracking-widest text-tone-violet font-bold flex items-center gap-1.5">
+              <UserCheck className="w-3 h-3 text-tone-violet" />
               01 / Dev Roster
             </span>
 
             {/* Sub-tab pills inside Box 1 */}
-            <div className="flex items-center gap-1 bg-black/40 p-1 rounded-full border border-white/10">
+            <div className="flex items-center gap-1 bg-inset p-1 rounded-full border border-line">
               <button
                 onClick={() => setBox1Tab('roster')}
                 className={`px-2.5 py-1 rounded-full text-[9px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                  box1Tab === 'roster' ? 'bg-white text-black font-bold' : 'text-white/60 hover:text-white'
+                  box1Tab === 'roster' ? 'bg-white text-black font-bold' : 'text-secondary hover:text-ink'
                 }`}
               >
                 Roster ({activeDevs.length})
@@ -928,7 +928,7 @@ export default function CompanyDashboard() {
               <button
                 onClick={() => setBox1Tab('invite')}
                 className={`px-2.5 py-1 rounded-full text-[9px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                  box1Tab === 'invite' ? 'bg-white text-black font-bold' : 'text-white/60 hover:text-white'
+                  box1Tab === 'invite' ? 'bg-white text-black font-bold' : 'text-secondary hover:text-ink'
                 }`}
               >
                 + Invite
@@ -936,7 +936,7 @@ export default function CompanyDashboard() {
               <button
                 onClick={() => setBox1Tab('sent')}
                 className={`px-2.5 py-1 rounded-full text-[9px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                  box1Tab === 'sent' ? 'bg-white text-black font-bold' : 'text-white/60 hover:text-white'
+                  box1Tab === 'sent' ? 'bg-white text-black font-bold' : 'text-secondary hover:text-ink'
                 }`}
               >
                 Sent ({sentRequests.length})
@@ -951,9 +951,9 @@ export default function CompanyDashboard() {
               <>
                 {activeDevs.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center py-10">
-                    <Users className="w-10 h-10 text-white/20 mb-2" />
-                    <p className="text-xs text-white/60 font-bold">No Active Engineers</p>
-                    <p className="text-[10px] text-white/40 font-mono mt-1 mb-4">Click "+ Invite" to search and onboard developers.</p>
+                    <Users className="w-10 h-10 text-secondary mb-2" />
+                    <p className="text-xs text-secondary font-bold">No Active Engineers</p>
+                    <p className="text-[10px] text-secondary font-mono mt-1 mb-4">Click "+ Invite" to search and onboard developers.</p>
                     <button
                       onClick={() => setBox1Tab('invite')}
                       className="px-4 py-2 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-[10px] font-mono font-bold uppercase"
@@ -965,22 +965,22 @@ export default function CompanyDashboard() {
                   activeDevs.map((dev) => (
                     <div
                       key={dev.id}
-                      className="p-3 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-3 hover:border-violet-500/30 transition-colors"
+                      className="p-3 rounded-2xl bg-inset border border-line flex items-center justify-between gap-3 hover:border-violet-500/30 transition-colors"
                     >
                       <div className="flex items-center gap-3 overflow-hidden">
-                        <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-tone-violet font-bold text-xs shrink-0">
                           {dev.username.substring(0, 2).toUpperCase()}
                         </div>
                         <div className="overflow-hidden">
-                          <p className="text-xs font-bold text-white truncate">
+                          <p className="text-xs font-bold text-ink truncate">
                             {dev.first_name || dev.last_name ? `${dev.first_name} ${dev.last_name}`.trim() : dev.username}
                           </p>
-                          <p className="text-[9px] font-mono text-white/40 truncate">{dev.email}</p>
+                          <p className="text-[9px] font-mono text-secondary truncate">{dev.email}</p>
                         </div>
                       </div>
                       <button
                         onClick={() => setRemovingDev(dev)}
-                        className="p-1.5 text-white/40 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-secondary hover:text-tone-rose hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
                         title="Remove engineer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1000,7 +1000,7 @@ export default function CompanyDashboard() {
                     placeholder="Enter dev email..."
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    className="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white text-xs font-mono placeholder-white/30 focus:outline-none focus:border-violet-500"
+                    className="flex-1 px-3 py-2 rounded-xl bg-inset border border-line text-ink text-xs font-mono placeholder-secondary focus:outline-none focus:border-violet-500"
                     required
                   />
                   <button
@@ -1015,7 +1015,7 @@ export default function CompanyDashboard() {
                 {isSearching ? (
                   <Skeleton className="h-20 rounded-xl bg-white/5" />
                 ) : hasSearched && searchResults.length === 0 ? (
-                  <p className="text-[10px] font-mono text-amber-400/80 bg-black/40 p-3 rounded-xl border border-white/5">
+                  <p className="text-[10px] font-mono text-tone-amber bg-inset p-3 rounded-xl border border-line">
                     No available developer found matching "{emailInput}".
                   </p>
                 ) : (
@@ -1025,14 +1025,14 @@ export default function CompanyDashboard() {
                       className="p-3 rounded-2xl bg-black/50 border border-violet-500/30 flex items-center justify-between gap-3"
                     >
                       <div className="overflow-hidden">
-                        <p className="text-xs font-bold text-white truncate">
+                        <p className="text-xs font-bold text-ink truncate">
                           {dev.first_name || dev.last_name ? `${dev.first_name} ${dev.last_name}`.trim() : dev.username}
                         </p>
-                        <p className="text-[9px] font-mono text-violet-300 truncate">{dev.email}</p>
+                        <p className="text-[9px] font-mono text-tone-violet truncate">{dev.email}</p>
                       </div>
 
                       {dev.request_status === 'pending' ? (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-mono">
+                        <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-tone-amber text-[9px] font-mono">
                           Pending
                         </span>
                       ) : (
@@ -1054,30 +1054,30 @@ export default function CompanyDashboard() {
             {box1Tab === 'sent' && (
               <>
                 {sentRequests.length === 0 ? (
-                  <p className="text-[10px] font-mono text-white/40 text-center py-8">No invitation requests sent.</p>
+                  <p className="text-[10px] font-mono text-secondary text-center py-8">No invitation requests sent.</p>
                 ) : (
                   sentRequests.map((req) => (
                     <div
                       key={req.id}
-                      className="p-3 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2"
+                      className="p-3 rounded-2xl bg-inset border border-line flex items-center justify-between gap-2"
                     >
                       <div className="overflow-hidden">
-                        <p className="text-xs font-bold text-white truncate">
+                        <p className="text-xs font-bold text-ink truncate">
                           {req.developer_first_name || req.developer_last_name
                             ? `${req.developer_first_name} ${req.developer_last_name}`.trim()
                             : req.developer_username}
                         </p>
-                        <p className="text-[9px] font-mono text-white/40 truncate">{req.developer_email}</p>
+                        <p className="text-[9px] font-mono text-secondary truncate">{req.developer_email}</p>
                       </div>
 
                       <div className="flex items-center gap-2">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[9px] font-mono uppercase font-bold ${
                             req.status === 'pending'
-                              ? 'bg-amber-500/20 text-amber-300'
+                              ? 'bg-amber-500/20 text-tone-amber'
                               : req.status === 'accepted'
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-rose-500/20 text-rose-300'
+                              ? 'bg-emerald-500/20 text-tone-emerald'
+                              : 'bg-rose-500/20 text-tone-rose'
                           }`}
                         >
                           {req.status}
@@ -1085,7 +1085,7 @@ export default function CompanyDashboard() {
                         {req.status === 'pending' && (
                           <button
                             onClick={() => handleCancelRequest(req.id)}
-                            className="text-rose-400 hover:text-rose-300 text-[9px] font-mono underline cursor-pointer"
+                            className="text-tone-rose hover:text-tone-rose text-[9px] font-mono underline cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1099,20 +1099,20 @@ export default function CompanyDashboard() {
           </div>
 
           {/* Footer inside Box 1 */}
-          <div className="relative z-10 mt-auto pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40 font-mono">
+          <div className="relative z-10 mt-auto pt-3 border-t border-line flex items-center justify-between text-[10px] text-secondary font-mono">
             <span>{activeDevs.length} Engineers Active</span>
             <span>{pendingCount} Invites Pending</span>
           </div>
         </div>
 
         {/* BOX 2: 02 / Developer Teams & Squad Workloads */}
-        <div className="lg:col-span-4 min-h-[460px] h-[480px] rounded-[2rem] bg-[#1A1838] border border-white/10 shadow-xl flex flex-col justify-between p-6 relative overflow-hidden group hover:border-pink-500/40 transition-all">
+        <div className="lg:col-span-4 min-h-[460px] h-[480px] rounded-[2rem] bg-panel border border-line shadow-xl flex flex-col justify-between p-6 relative overflow-hidden group hover:border-pink-500/40 transition-all">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-violet-500/10 pointer-events-none" />
 
           {/* Header */}
-          <div className="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-white/10 pb-3">
-            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] font-mono uppercase tracking-widest text-pink-300 font-bold flex items-center gap-1.5">
-              <FolderGit2 className="w-3 h-3 text-pink-400" />
+          <div className="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-line pb-3">
+            <span className="px-3 py-1 rounded-full bg-white/5 border border-line text-[9px] font-mono uppercase tracking-widest text-tone-pink font-bold flex items-center gap-1.5">
+              <FolderGit2 className="w-3 h-3 text-tone-pink" />
               02 / Team Synergy
             </span>
 
@@ -1129,12 +1129,12 @@ export default function CompanyDashboard() {
           <div className="relative z-10 flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-3">
             {teams.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-10">
-                <FolderGit2 className="w-10 h-10 text-white/20 mb-2" />
-                <p className="text-xs text-white/60 font-bold">No Developer Teams</p>
-                <p className="text-[10px] text-white/40 font-mono mt-1 mb-4">Group engineers into teams and attach telemetry workloads.</p>
+                <FolderGit2 className="w-10 h-10 text-secondary mb-2" />
+                <p className="text-xs text-secondary font-bold">No Developer Teams</p>
+                <p className="text-[10px] text-secondary font-mono mt-1 mb-4">Group engineers into teams and attach telemetry workloads.</p>
                 <button
                   onClick={openCreateTeamModal}
-                  className="px-4 py-2 rounded-full bg-pink-600 hover:bg-pink-500 text-white text-[10px] font-mono font-bold uppercase"
+                  className="px-4 py-2 rounded-full bg-pink-600 hover:bg-pink-500 text-ink text-[10px] font-mono font-bold uppercase"
                 >
                   + Create First Team
                 </button>
@@ -1143,24 +1143,24 @@ export default function CompanyDashboard() {
               teams.map((t) => (
                 <div
                   key={t.id}
-                  className="p-3.5 rounded-2xl bg-black/40 border border-white/10 hover:border-pink-500/30 transition-colors space-y-2"
+                  className="p-3.5 rounded-2xl bg-inset border border-line hover:border-pink-500/30 transition-colors space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <FolderGit2 className="w-3.5 h-3.5 text-pink-400" />
+                    <h4 className="text-xs font-bold text-ink flex items-center gap-1.5">
+                      <FolderGit2 className="w-3.5 h-3.5 text-tone-pink" />
                       {t.name}
                     </h4>
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => openEditTeamModal(t)}
-                        className="p-1 text-white/50 hover:text-white transition-colors cursor-pointer"
+                        className="p-1 text-secondary hover:text-ink transition-colors cursor-pointer"
                         title="Edit Team"
                       >
                         <Edit3 className="w-3 h-3" />
                       </button>
                       <button
                         onClick={() => setDeletingTeam(t)}
-                        className="p-1 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
+                        className="p-1 text-tone-rose hover:text-tone-rose transition-colors cursor-pointer"
                         title="Delete Team"
                       >
                         <Trash2 className="w-3 h-3" />
@@ -1169,7 +1169,7 @@ export default function CompanyDashboard() {
                   </div>
 
                   {t.description && (
-                    <p className="text-[10px] text-white/50 font-light truncate">{t.description}</p>
+                    <p className="text-[10px] text-secondary font-light truncate">{t.description}</p>
                   )}
 
                   {/* Team Members */}
@@ -1177,7 +1177,7 @@ export default function CompanyDashboard() {
                     {t.members.map((m) => (
                       <span
                         key={m.id}
-                        className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/80 text-[9px] font-mono"
+                        className="px-2 py-0.5 rounded-full bg-white/5 border border-line text-secondary text-[9px] font-mono"
                       >
                         @{m.username}
                       </span>
@@ -1190,7 +1190,7 @@ export default function CompanyDashboard() {
                       {t.projects_data.map((p) => (
                         <span
                           key={p.id}
-                          className="px-2 py-0.5 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-[9px] font-mono"
+                          className="px-2 py-0.5 rounded-full bg-purple-950/40 border border-purple-500/30 text-tone-purple text-[9px] font-mono"
                         >
                           Prj: {p.title}
                         </span>
@@ -1203,19 +1203,19 @@ export default function CompanyDashboard() {
           </div>
 
           {/* Footer */}
-          <div className="relative z-10 mt-auto pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40 font-mono">
+          <div className="relative z-10 mt-auto pt-3 border-t border-line flex items-center justify-between text-[10px] text-secondary font-mono">
             <span>{teams.length} Squads Active</span>
             <span>{companyProjects.length} Workload Projects</span>
           </div>
         </div>
 
         {/* BOX 3: 03 / Telemetry Setup & Deployment Configuration */}
-        <div className="lg:col-span-4 min-h-[460px] h-[480px] rounded-[2rem] bg-gradient-to-br from-stone-900/80 via-black/90 to-purple-950/30 border border-white/10 shadow-xl flex flex-col justify-between p-6 relative overflow-hidden group hover:border-violet-500/40 transition-all">
+        <div className="lg:col-span-4 min-h-[460px] h-[480px] rounded-[2rem] bg-gradient-to-br from-stone-900/80 via-black/90 to-purple-950/30 border border-line shadow-xl flex flex-col justify-between p-6 relative overflow-hidden group hover:border-violet-500/40 transition-all">
           
           {/* Header */}
-          <div className="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-white/10 pb-3">
-            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] font-mono uppercase tracking-widest text-violet-300 font-bold flex items-center gap-1.5">
-              <Terminal className="w-3 h-3 text-violet-400" />
+          <div className="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-line pb-3">
+            <span className="px-3 py-1 rounded-full bg-white/5 border border-line text-[9px] font-mono uppercase tracking-widest text-tone-violet font-bold flex items-center gap-1.5">
+              <Terminal className="w-3 h-3 text-tone-violet" />
               03 / Telemetry Setup
             </span>
 
@@ -1230,62 +1230,62 @@ export default function CompanyDashboard() {
 
           {/* Body Content */}
           <div className="relative z-10 flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-4">
-            <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
+            <div className="p-3.5 rounded-2xl bg-inset border border-line space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-[10px] font-mono text-violet-300 uppercase font-bold flex items-center gap-1.5">
+                <p className="text-[10px] font-mono text-tone-violet uppercase font-bold flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-violet-500/20 flex items-center justify-center text-[9px]">1</span>
                   Install Go CLI Agent (v2.0)
                 </p>
                 <Link
                   to="/download"
-                  className="text-[10px] font-mono text-emerald-400 hover:text-emerald-300 hover:underline flex items-center gap-1"
+                  className="text-[10px] font-mono text-tone-emerald hover:text-tone-emerald hover:underline flex items-center gap-1"
                 >
                   <Download className="w-3 h-3" />
                   <span>Download Page &rarr;</span>
                 </Link>
               </div>
-              <pre className="p-2.5 rounded-xl bg-black/80 text-[10px] font-mono text-emerald-300 overflow-x-auto">
+              <pre className="p-2.5 rounded-xl bg-inset text-[10px] font-mono text-tone-emerald overflow-x-auto">
                 <code>curl -fsSL {(typeof window !== 'undefined' && window.location.origin) ? window.location.origin : (import.meta.env.VITE_APP_URL || import.meta.env.APP_URL || 'https://noir.amalskumar.dev')}/install.sh | bash</code>
               </pre>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
-              <p className="text-[10px] font-mono text-violet-300 uppercase font-bold flex items-center gap-1.5">
+            <div className="p-3.5 rounded-2xl bg-inset border border-line space-y-2">
+              <p className="text-[10px] font-mono text-tone-violet uppercase font-bold flex items-center gap-1.5">
                 <span className="w-4 h-4 rounded-full bg-violet-500/20 flex items-center justify-center text-[9px]">2</span>
                 Configure Company API Key
               </p>
               <div className="relative">
-                <pre className="p-2.5 rounded-xl bg-black/80 text-[9px] font-mono text-white/70 overflow-x-auto pr-10">
+                <pre className="p-2.5 rounded-xl bg-inset text-[9px] font-mono text-secondary overflow-x-auto pr-10">
                   <code>NOIR_COMPANY_TOKEN={companyProfile?.tax_id || 'nr_live_company_8f93...'}</code>
                 </pre>
                 <button
                   type="button"
                   onClick={copyApiKey}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-white/50 hover:text-white transition-colors cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-secondary hover:text-ink transition-colors cursor-pointer"
                   title="Copy Key"
                 >
-                  {isCopiedKey ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {isCopiedKey ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                 </button>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-2">
-              <p className="text-[10px] font-mono text-violet-300 uppercase font-bold flex items-center gap-1.5">
+            <div className="p-3.5 rounded-2xl bg-inset border border-line space-y-2">
+              <p className="text-[10px] font-mono text-tone-violet uppercase font-bold flex items-center gap-1.5">
                 <span className="w-4 h-4 rounded-full bg-violet-500/20 flex items-center justify-center text-[9px]">3</span>
                 Connect Cluster Daemon
               </p>
-              <pre className="p-2.5 rounded-xl bg-black/80 text-[10px] font-mono text-white/80 overflow-x-auto">
+              <pre className="p-2.5 rounded-xl bg-inset text-[10px] font-mono text-secondary overflow-x-auto">
                 <code>noir-agent start --company</code>
               </pre>
             </div>
           </div>
 
           {/* Footer */}
-          <div className="relative z-10 mt-auto pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40 font-mono">
+          <div className="relative z-10 mt-auto pt-3 border-t border-line flex items-center justify-between text-[10px] text-secondary font-mono">
             <span>Daemon Status: Active</span>
             <button
               onClick={() => navigate('/company/quickstart')}
-              className="text-violet-400 hover:underline cursor-pointer"
+              className="text-tone-violet hover:underline cursor-pointer"
             >
               Full Guide &rarr;
             </button>
@@ -1306,41 +1306,41 @@ export default function CompanyDashboard() {
         title="Register Company Telemetry Project"
       >
         <form onSubmit={handleCreateProject} className="space-y-4">
-          <div className="flex items-center gap-2 text-violet-400">
+          <div className="flex items-center gap-2 text-tone-violet">
             <Sparkles className="w-4 h-4" />
             <span className="text-xs uppercase font-mono tracking-wider font-bold">New Company Node</span>
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono">
+            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-tone-rose text-xs font-mono">
               {error}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-              Project Title <span className="text-rose-400">*</span>
+            <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+              Project Title <span className="text-tone-rose">*</span>
             </label>
             <input
               type="text"
               placeholder="e.g. Noir Enterprise Service"
               value={newProjectTitle}
               onChange={(e) => setNewProjectTitle(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-4 text-xs font-mono text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors"
+              className="w-full bg-white/5 border border-line rounded-xl py-2.5 px-4 text-xs font-mono text-ink placeholder-secondary focus:outline-none focus:border-violet-500/50 transition-colors"
               required
               disabled={isCreating}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-              Description <span className="text-rose-400">*</span>
+            <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+              Description <span className="text-tone-rose">*</span>
             </label>
             <textarea
               placeholder="e.g. Core company telemetry & reliability node"
               value={newProjectDesc}
               onChange={(e) => setNewProjectDesc(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-4 text-xs font-mono text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors h-16 resize-none"
+              className="w-full bg-white/5 border border-line rounded-xl py-2.5 px-4 text-xs font-mono text-ink placeholder-secondary focus:outline-none focus:border-violet-500/50 transition-colors h-16 resize-none"
               required
               disabled={isCreating}
             />
@@ -1348,13 +1348,13 @@ export default function CompanyDashboard() {
 
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-                Architecture <span className="text-rose-400">*</span>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+                Architecture <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectArch}
                 onChange={(e) => setNewProjectArch(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -1364,13 +1364,13 @@ export default function CompanyDashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-                Visibility <span className="text-rose-400">*</span>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+                Visibility <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectVis}
                 onChange={(e) => setNewProjectVis(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -1380,13 +1380,13 @@ export default function CompanyDashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-                Analysis Mode <span className="text-rose-400">*</span>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+                Analysis Mode <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectAnalysisMode}
                 onChange={(e) => setNewProjectAnalysisMode(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -1396,7 +1396,7 @@ export default function CompanyDashboard() {
             </div>
           </div>
 
-          <div className="flex gap-3 pt-3 border-t border-white/5 mt-4">
+          <div className="flex gap-3 pt-3 border-t border-line mt-4">
             <button
               type="submit"
               disabled={isCreating}
@@ -1414,7 +1414,7 @@ export default function CompanyDashboard() {
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white hover:border-white/20 text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink hover:border-line text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -1432,40 +1432,40 @@ export default function CompanyDashboard() {
       >
         {selectedDev && (
           <form onSubmit={handleSendInvite} className="space-y-4">
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 font-bold text-sm">
+            <div className="p-4 rounded-2xl bg-white/5 border border-line flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-tone-violet font-bold text-sm">
                 {selectedDev.username.substring(0, 2).toUpperCase()}
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">
+                <h4 className="text-sm font-bold text-ink">
                   {selectedDev.first_name || selectedDev.last_name
                     ? `${selectedDev.first_name} ${selectedDev.last_name}`.trim()
                     : selectedDev.username}
                 </h4>
-                <p className="text-xs font-mono text-white/50">{selectedDev.email}</p>
+                <p className="text-xs font-mono text-secondary">{selectedDev.email}</p>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-white/70 uppercase tracking-widest mb-1">
+              <label className="block text-xs font-mono text-secondary uppercase tracking-widest mb-1">
                 Invitation Message
               </label>
               <textarea
                 value={inviteMessage}
                 onChange={(e) => setInviteMessage(e.target.value)}
                 rows={3}
-                className="w-full p-3.5 rounded-2xl border border-white/15 bg-black/40 text-white text-xs font-mono placeholder-white/30 focus:outline-none focus:border-violet-500 transition-all"
+                className="w-full p-3.5 rounded-2xl border border-line bg-inset text-ink text-xs font-mono placeholder-secondary focus:outline-none focus:border-violet-500 transition-all"
                 placeholder="Include a welcome note..."
               />
             </div>
 
             {modalError && (
-              <p className="text-xs font-mono text-rose-400 bg-rose-950/40 p-3 rounded-xl border border-rose-500/30">
+              <p className="text-xs font-mono text-tone-rose bg-rose-950/40 p-3 rounded-xl border border-rose-500/30">
                 {modalError}
               </p>
             )}
 
-            <div className="flex gap-3 pt-3 border-t border-white/5">
+            <div className="flex gap-3 pt-3 border-t border-line">
               <button
                 type="submit"
                 disabled={isSending}
@@ -1476,7 +1476,7 @@ export default function CompanyDashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedDev(null)}
-                className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white text-xs font-semibold uppercase tracking-widest cursor-pointer"
+                className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink text-xs font-semibold uppercase tracking-widest cursor-pointer"
               >
                 Cancel
               </button>
@@ -1493,11 +1493,11 @@ export default function CompanyDashboard() {
       >
         {removingDev && (
           <div className="space-y-4">
-            <p className="text-xs text-white/70 leading-relaxed font-light">
-              Are you sure you want to remove <strong className="text-white">{removingDev.username}</strong> ({removingDev.email}) from your company team roster? They will no longer have access to company projects.
+            <p className="text-xs text-secondary leading-relaxed font-light">
+              Are you sure you want to remove <strong className="text-ink">{removingDev.username}</strong> ({removingDev.email}) from your company team roster? They will no longer have access to company projects.
             </p>
 
-            <div className="flex gap-3 pt-3 border-t border-white/5">
+            <div className="flex gap-3 pt-3 border-t border-line">
               <button
                 type="button"
                 onClick={handleRemoveDeveloper}
@@ -1509,7 +1509,7 @@ export default function CompanyDashboard() {
               <button
                 type="button"
                 onClick={() => setRemovingDev(null)}
-                className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white text-xs font-semibold uppercase tracking-widest cursor-pointer"
+                className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink text-xs font-semibold uppercase tracking-widest cursor-pointer"
               >
                 Cancel
               </button>
@@ -1526,7 +1526,7 @@ export default function CompanyDashboard() {
       >
         <form onSubmit={handleSaveTeam} className="space-y-5">
           <div>
-            <label className="block text-xs font-mono text-white/70 uppercase tracking-widest mb-1">
+            <label className="block text-xs font-mono text-secondary uppercase tracking-widest mb-1">
               Team Name *
             </label>
             <input
@@ -1534,31 +1534,31 @@ export default function CompanyDashboard() {
               placeholder="e.g. Frontend Core, AI Lynx Squad, DevOps"
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
-              className="w-full p-3.5 rounded-2xl border border-white/15 bg-black/40 text-white text-xs font-mono placeholder-white/30 focus:outline-none focus:border-violet-500 transition-all"
+              className="w-full p-3.5 rounded-2xl border border-line bg-inset text-ink text-xs font-mono placeholder-secondary focus:outline-none focus:border-violet-500 transition-all"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-white/70 uppercase tracking-widest mb-1">
+            <label className="block text-xs font-mono text-secondary uppercase tracking-widest mb-1">
               Description
             </label>
             <textarea
               value={teamDesc}
               onChange={(e) => setTeamDesc(e.target.value)}
               rows={2}
-              className="w-full p-3.5 rounded-2xl border border-white/15 bg-black/40 text-white text-xs font-mono placeholder-white/30 focus:outline-none focus:border-violet-500 transition-all"
+              className="w-full p-3.5 rounded-2xl border border-line bg-inset text-ink text-xs font-mono placeholder-secondary focus:outline-none focus:border-violet-500 transition-all"
               placeholder="Team domain and engineering responsibilities..."
             />
           </div>
 
           {/* Developer Members Checklist */}
           <div>
-            <label className="block text-xs font-mono text-white/70 uppercase tracking-widest mb-2">
+            <label className="block text-xs font-mono text-secondary uppercase tracking-widest mb-2">
               Select Engineers ({selectedMemberIds.length} selected)
             </label>
             {activeDevs.length === 0 ? (
-              <p className="text-xs font-mono text-amber-400/80 bg-amber-950/30 p-3 rounded-xl border border-amber-500/20">
+              <p className="text-xs font-mono text-tone-amber bg-amber-950/30 p-3 rounded-xl border border-amber-500/20">
                 No active engineers in your company yet. Invite engineers first to add them to teams.
               </p>
             ) : (
@@ -1571,22 +1571,22 @@ export default function CompanyDashboard() {
                       onClick={() => toggleMemberSelection(dev.id)}
                       className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                         isChecked
-                          ? 'bg-violet-950/40 border-violet-500/50 text-white'
-                          : 'bg-white/5 border-white/10 text-white/60 hover:border-white/20'
+                          ? 'bg-violet-950/40 border-violet-500/50 text-ink'
+                          : 'bg-white/5 border-line text-secondary hover:border-line'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <UserCheck className={`w-4 h-4 ${isChecked ? 'text-violet-400' : 'text-white/30'}`} />
+                        <UserCheck className={`w-4 h-4 ${isChecked ? 'text-tone-violet' : 'text-secondary'}`} />
                         <div>
                           <p className="text-xs font-bold">{dev.username}</p>
-                          <p className="text-[10px] font-mono text-white/40">{dev.email}</p>
+                          <p className="text-[10px] font-mono text-secondary">{dev.email}</p>
                         </div>
                       </div>
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => {}}
-                        className="rounded border-white/20 text-violet-600 focus:ring-0"
+                        className="rounded border-line text-violet-600 focus:ring-0"
                       />
                     </div>
                   );
@@ -1597,11 +1597,11 @@ export default function CompanyDashboard() {
 
           {/* Company Projects Checklist */}
           <div>
-            <label className="block text-xs font-mono text-white/70 uppercase tracking-widest mb-2">
+            <label className="block text-xs font-mono text-secondary uppercase tracking-widest mb-2">
               Assign Telemetry Projects ({selectedProjectIds.length} assigned)
             </label>
             {companyProjects.length === 0 ? (
-              <p className="text-xs font-mono text-white/40 bg-white/5 p-3 rounded-xl border border-white/10">
+              <p className="text-xs font-mono text-secondary bg-white/5 p-3 rounded-xl border border-line">
                 No company projects created yet.
               </p>
             ) : (
@@ -1614,22 +1614,22 @@ export default function CompanyDashboard() {
                       onClick={() => toggleProjectSelection(prj.id)}
                       className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                         isChecked
-                          ? 'bg-purple-950/40 border-purple-500/50 text-white'
-                          : 'bg-white/5 border-white/10 text-white/60 hover:border-white/20'
+                          ? 'bg-purple-950/40 border-purple-500/50 text-ink'
+                          : 'bg-white/5 border-line text-secondary hover:border-line'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <Server className={`w-4 h-4 ${isChecked ? 'text-purple-400' : 'text-white/30'}`} />
+                        <Server className={`w-4 h-4 ${isChecked ? 'text-tone-purple' : 'text-secondary'}`} />
                         <div>
                           <p className="text-xs font-bold">{prj.title}</p>
-                          <p className="text-[10px] font-mono text-white/40 uppercase">Arch: {prj.architecture}</p>
+                          <p className="text-[10px] font-mono text-secondary uppercase">Arch: {prj.architecture}</p>
                         </div>
                       </div>
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => {}}
-                        className="rounded border-white/20 text-purple-600 focus:ring-0"
+                        className="rounded border-line text-purple-600 focus:ring-0"
                       />
                     </div>
                   );
@@ -1639,12 +1639,12 @@ export default function CompanyDashboard() {
           </div>
 
           {teamModalError && (
-            <p className="text-xs font-mono text-rose-400 bg-rose-950/40 p-3 rounded-xl border border-rose-500/30">
+            <p className="text-xs font-mono text-tone-rose bg-rose-950/40 p-3 rounded-xl border border-rose-500/30">
               {teamModalError}
             </p>
           )}
 
-          <div className="flex gap-3 pt-3 border-t border-white/5">
+          <div className="flex gap-3 pt-3 border-t border-line">
             <button
               type="submit"
               disabled={isSavingTeam}
@@ -1655,7 +1655,7 @@ export default function CompanyDashboard() {
             <button
               type="button"
               onClick={() => setIsTeamModalOpen(false)}
-              className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white text-xs font-semibold uppercase tracking-widest cursor-pointer"
+              className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink text-xs font-semibold uppercase tracking-widest cursor-pointer"
             >
               Cancel
             </button>
@@ -1671,11 +1671,11 @@ export default function CompanyDashboard() {
       >
         {deletingTeam && (
           <div className="space-y-4">
-            <p className="text-xs text-white/70 leading-relaxed font-light">
-              Are you sure you want to delete team <strong className="text-white">{deletingTeam.name}</strong>? Assigned developers and projects will remain intact in your company.
+            <p className="text-xs text-secondary leading-relaxed font-light">
+              Are you sure you want to delete team <strong className="text-ink">{deletingTeam.name}</strong>? Assigned developers and projects will remain intact in your company.
             </p>
 
-            <div className="flex gap-3 pt-3 border-t border-white/5">
+            <div className="flex gap-3 pt-3 border-t border-line">
               <button
                 type="button"
                 onClick={handleDeleteTeam}
@@ -1686,7 +1686,7 @@ export default function CompanyDashboard() {
               <button
                 type="button"
                 onClick={() => setDeletingTeam(null)}
-                className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white text-xs font-semibold uppercase tracking-widest cursor-pointer"
+                className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink text-xs font-semibold uppercase tracking-widest cursor-pointer"
               >
                 Cancel
               </button>

@@ -252,13 +252,13 @@ export default function CompanyProjects() {
         className="mt-6 md:mt-10 px-2 md:px-6 pb-12"
       >
         {/* Header Panel */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10 pb-6 border-b border-white/5">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10 pb-6 border-b border-line">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white flex items-center gap-3">
-              <Building2 className="w-8 h-8 text-violet-400" />
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink flex items-center gap-3">
+              <Building2 className="w-8 h-8 text-tone-violet" />
               Company Projects
             </h1>
-            <p className="text-xs text-white/50 font-mono mt-1 uppercase tracking-widest">
+            <p className="text-xs text-secondary font-mono mt-1 uppercase tracking-widest">
               Manage & Monitor Organization Projects ({projects.length})
             </p>
           </div>
@@ -266,13 +266,13 @@ export default function CompanyProjects() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
             {/* Search Input */}
             <div className="relative flex-1 sm:w-64">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-secondary" />
               <input 
                 type="text" 
                 placeholder="Search company projects..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-full border border-white/20 bg-white/5 text-white text-xs font-medium placeholder-white/40 focus:outline-none focus:border-violet-500/50 backdrop-blur-sm transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-full border border-line bg-white/5 text-ink text-xs font-medium placeholder-secondary focus:outline-none focus:border-violet-500/50 backdrop-blur-sm transition-all"
               />
             </div>
 
@@ -294,7 +294,7 @@ export default function CompanyProjects() {
             Array(3).fill(0).map((_, i) => (
               <div 
                 key={`skeleton-${i}`} 
-                className="bg-white/5 border border-white/10 rounded-[2rem] p-6 backdrop-blur-md shadow-lg flex flex-col h-[260px]"
+                className="bg-white/5 border border-line rounded-[2rem] p-6 backdrop-blur-md shadow-lg flex flex-col h-[260px]"
               >
                 <div className="flex justify-between items-start mb-4">
                   <Skeleton className="w-12 h-12 rounded-2xl bg-white/5" />
@@ -302,23 +302,23 @@ export default function CompanyProjects() {
                 </div>
                 <Skeleton className="w-3/4 h-6 mb-2 bg-white/5" />
                 <Skeleton className="w-1/2 h-4 mb-6 bg-white/5" />
-                <div className="mt-auto pt-4 border-t border-white/5 flex justify-between items-center">
+                <div className="mt-auto pt-4 border-t border-line flex justify-between items-center">
                   <Skeleton className="w-1/3 h-4 bg-white/5" />
                   <Skeleton className="w-8 h-8 rounded-full bg-white/5" />
                 </div>
               </div>
             ))
           ) : filteredProjects.length === 0 ? (
-            <div className="col-span-full py-16 flex flex-col items-center justify-center text-center bg-white/5 border border-white/10 border-dashed rounded-[2rem] p-6">
-              <Folder className="w-12 h-12 text-white/20 mb-4" />
-              <h3 className="text-lg font-semibold text-white">No company projects found</h3>
-              <p className="text-xs text-white/50 mt-1 max-w-[320px]">
+            <div className="col-span-full py-16 flex flex-col items-center justify-center text-center bg-white/5 border border-line border-dashed rounded-[2rem] p-6">
+              <Folder className="w-12 h-12 text-secondary mb-4" />
+              <h3 className="text-lg font-semibold text-ink">No company projects found</h3>
+              <p className="text-xs text-secondary mt-1 max-w-[320px]">
                 {searchQuery ? "Your search filter didn't match any company projects." : "Add your first company telemetry node project to start managing organization telemetry."}
               </p>
               {!searchQuery && (
                 <button
                   onClick={() => setIsCreateModalOpen(true)}
-                  className="mt-6 px-4 py-2 border border-violet-500/30 bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 text-xs uppercase tracking-widest font-bold rounded-full transition-colors cursor-pointer"
+                  className="mt-6 px-4 py-2 border border-violet-500/30 bg-violet-500/10 text-tone-violet hover:bg-violet-500/20 text-xs uppercase tracking-widest font-bold rounded-full transition-colors cursor-pointer"
                 >
                   Create Company Project
                 </button>
@@ -329,7 +329,7 @@ export default function CompanyProjects() {
               <motion.div 
                 layout
                 key={project.id} 
-                className="bg-white/5 border border-white/10 rounded-[2rem] p-6 backdrop-blur-md shadow-lg flex flex-col justify-between group hover:border-violet-500/30 transition-all duration-300 relative overflow-hidden"
+                className="bg-white/5 border border-line rounded-[2rem] p-6 backdrop-blur-md shadow-lg flex flex-col justify-between group hover:border-violet-500/30 transition-all duration-300 relative overflow-hidden"
               >
                 {/* Glowing hover accent */}
                 <div className="absolute top-0 right-0 w-24 h-24 bg-violet-600/5 blur-2xl rounded-full group-hover:bg-violet-600/10 transition-all duration-500 pointer-events-none" />
@@ -337,17 +337,17 @@ export default function CompanyProjects() {
                 <div>
                   {/* Card Top Row */}
                   <div className="flex justify-between items-start mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/80 group-hover:bg-violet-500/20 group-hover:border-violet-500/30 group-hover:text-violet-400 transition-all">
+                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-line flex items-center justify-center text-secondary group-hover:bg-violet-500/20 group-hover:border-violet-500/30 group-hover:text-tone-violet transition-all">
                       <Folder className="w-5 h-5" />
                     </div>
                     
                     {/* Status indicator badge */}
                     <span className={`px-2.5 py-1 rounded-full text-[9px] font-mono uppercase tracking-widest flex items-center gap-1.5 border ${
                       project.status === 'active' 
-                        ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
+                        ? 'bg-emerald-500/10 border-emerald-500/20 text-tone-emerald'
                         : project.status === 'error'
-                        ? 'bg-rose-500/10 border-rose-500/20 text-rose-400 animate-pulse'
-                        : 'bg-stone-500/10 border-white/10 text-white/40'
+                        ? 'bg-rose-500/10 border-rose-500/20 text-tone-rose animate-pulse'
+                        : 'bg-stone-500/10 border-line text-secondary'
                     }`}>
                       <span className={`w-1.5 h-1.5 rounded-full ${
                         project.status === 'active' 
@@ -362,38 +362,38 @@ export default function CompanyProjects() {
 
                   {/* Workspace Metadata */}
                   <Link to={`/company/projects/${project.id}`} className="block mt-2">
-                    <h3 className="text-xl font-bold text-white group-hover:text-violet-300 transition-colors cursor-pointer flex items-center gap-1.5">
+                    <h3 className="text-xl font-bold text-ink group-hover:text-tone-violet transition-colors cursor-pointer flex items-center gap-1.5">
                       {project.name}
-                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-violet-400" />
+                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-tone-violet" />
                     </h3>
                   </Link>
-                  <p className="text-[10px] text-white/40 font-mono mt-1 uppercase tracking-widest">
+                  <p className="text-[10px] text-secondary font-mono mt-1 uppercase tracking-widest">
                     ID: {project.id}
                   </p>
 
                   {/* Connection Code Pill */}
                   {project.connectionCode && (
-                    <div className="mt-4 p-2.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between gap-2">
-                      <code className="text-[10px] font-mono text-violet-300 truncate">
+                    <div className="mt-4 p-2.5 rounded-xl bg-inset border border-line flex items-center justify-between gap-2">
+                      <code className="text-[10px] font-mono text-tone-violet truncate">
                         {project.connectionCode}
                       </code>
                       <button
                         type="button"
                         onClick={() => copyToken(project.id, project.connectionCode!)}
-                        className="text-white/40 hover:text-white transition-colors cursor-pointer"
+                        className="text-secondary hover:text-ink transition-colors cursor-pointer"
                         title="Copy connection code"
                       >
-                        {copiedId === project.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedId === project.id ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   )}
                 </div>
 
                 {/* Card Bottom Actions row */}
-                <div className="mt-8 pt-4 border-t border-white/5 flex justify-between items-center">
+                <div className="mt-8 pt-4 border-t border-line flex justify-between items-center">
                   <Link
                     to={`/company/projects/${project.id}`}
-                    className="text-xs text-violet-400 font-mono hover:underline flex items-center gap-1"
+                    className="text-xs text-tone-violet font-mono hover:underline flex items-center gap-1"
                   >
                     <span>View Details</span>
                     <ArrowRight className="w-3 h-3" />
@@ -404,7 +404,7 @@ export default function CompanyProjects() {
                     <button
                       type="button"
                       onClick={() => openEditModal(project)}
-                      className="p-1.5 rounded-full bg-white/5 border border-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                      className="p-1.5 rounded-full bg-white/5 border border-line text-secondary hover:text-ink hover:bg-white/10 transition-all cursor-pointer"
                       title="Edit Project"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -414,7 +414,7 @@ export default function CompanyProjects() {
                     <button
                       type="button"
                       onClick={() => setDeletingProjectId(project.id)}
-                      className="p-1.5 rounded-full bg-white/5 border border-white/5 text-white/40 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/20 transition-all cursor-pointer"
+                      className="p-1.5 rounded-full bg-white/5 border border-line text-secondary hover:text-tone-rose hover:bg-rose-500/10 hover:border-rose-500/20 transition-all cursor-pointer"
                       title="Delete Project"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -434,41 +434,41 @@ export default function CompanyProjects() {
         title="Register Company Project"
       >
         <form onSubmit={handleCreateProject} className="space-y-4">
-          <div className="flex items-center gap-2 text-violet-400">
+          <div className="flex items-center gap-2 text-tone-violet">
             <Sparkles className="w-4 h-4" />
             <span className="text-xs uppercase font-mono tracking-wider font-bold">New Company Node</span>
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono">
+            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-tone-rose text-xs font-mono">
               {error}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-              Project Title <span className="text-rose-400">*</span>
+            <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+              Project Title <span className="text-tone-rose">*</span>
             </label>
             <input
               type="text"
               placeholder="e.g. Noir Enterprise Service"
               value={newProjectTitle}
               onChange={(e) => setNewProjectTitle(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-4 text-xs font-mono text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors"
+              className="w-full bg-white/5 border border-line rounded-xl py-2.5 px-4 text-xs font-mono text-ink placeholder-secondary focus:outline-none focus:border-violet-500/50 transition-colors"
               required
               disabled={isCreating}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-              Description <span className="text-rose-400">*</span>
+            <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+              Description <span className="text-tone-rose">*</span>
             </label>
             <textarea
               placeholder="e.g. Core organization microservice node"
               value={newProjectDesc}
               onChange={(e) => setNewProjectDesc(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-4 text-xs font-mono text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors h-16 resize-none"
+              className="w-full bg-white/5 border border-line rounded-xl py-2.5 px-4 text-xs font-mono text-ink placeholder-secondary focus:outline-none focus:border-violet-500/50 transition-colors h-16 resize-none"
               required
               disabled={isCreating}
             />
@@ -476,13 +476,13 @@ export default function CompanyProjects() {
 
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-                Architecture <span className="text-rose-400">*</span>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+                Architecture <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectArch}
                 onChange={(e) => setNewProjectArch(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -492,13 +492,13 @@ export default function CompanyProjects() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-                Visibility <span className="text-rose-400">*</span>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+                Visibility <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectVis}
                 onChange={(e) => setNewProjectVis(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -508,13 +508,13 @@ export default function CompanyProjects() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">
-                Analysis Mode <span className="text-rose-400">*</span>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">
+                Analysis Mode <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectAnalysisMode}
                 onChange={(e) => setNewProjectAnalysisMode(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -524,7 +524,7 @@ export default function CompanyProjects() {
             </div>
           </div>
 
-          <div className="flex gap-3 pt-3 border-t border-white/5 mt-4">
+          <div className="flex gap-3 pt-3 border-t border-line mt-4">
             <button
               type="submit"
               disabled={isCreating}
@@ -542,7 +542,7 @@ export default function CompanyProjects() {
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white hover:border-white/20 text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink hover:border-line text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -558,12 +558,12 @@ export default function CompanyProjects() {
       >
         <form onSubmit={handleEditProject} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">Project Title</label>
+            <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">Project Title</label>
             <input
               type="text"
               value={editTitle}
               onChange={(e) => setEditTitle(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-4 text-xs font-mono text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors"
+              className="w-full bg-white/5 border border-line rounded-xl py-2.5 px-4 text-xs font-mono text-ink placeholder-secondary focus:outline-none focus:border-violet-500/50 transition-colors"
               required
               disabled={isEditing}
             />
@@ -571,11 +571,11 @@ export default function CompanyProjects() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">Architecture</label>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">Architecture</label>
               <select
                 value={editArch}
                 onChange={(e) => setEditArch(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 disabled={isEditing}
               >
                 <option value="monolith">Monolith</option>
@@ -584,11 +584,11 @@ export default function CompanyProjects() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block">Visibility</label>
+              <label className="text-[9px] font-mono uppercase tracking-widest text-muted block">Visibility</label>
               <select
                 value={editVis}
                 onChange={(e) => setEditVis(e.target.value)}
-                className="w-full bg-[#100C1F] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                className="w-full bg-panel border border-line rounded-xl py-2.5 px-3 text-xs font-mono text-ink focus:outline-none focus:border-violet-500/50 transition-colors"
                 disabled={isEditing}
               >
                 <option value="private">Private</option>
@@ -597,7 +597,7 @@ export default function CompanyProjects() {
             </div>
           </div>
 
-          <div className="flex gap-3 pt-3 border-t border-white/5 mt-4">
+          <div className="flex gap-3 pt-3 border-t border-line mt-4">
             <button
               type="submit"
               disabled={isEditing}
@@ -608,7 +608,7 @@ export default function CompanyProjects() {
             <button
               type="button"
               onClick={() => setEditingProject(null)}
-              className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white hover:border-white/20 text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink hover:border-line text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -623,7 +623,7 @@ export default function CompanyProjects() {
         title="Delete Project Workspace"
       >
         <div className="space-y-4">
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300">
+          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-tone-rose">
             <AlertTriangle className="w-5 h-5 flex-shrink-0" />
             <p className="text-xs font-mono">
               Warning: This will permanently delete the project node and clear all associated telemetry logs.
@@ -641,7 +641,7 @@ export default function CompanyProjects() {
             <button
               type="button"
               onClick={() => setDeletingProjectId(null)}
-              className="px-6 py-2.5 rounded-full border border-white/10 text-stone-400 hover:text-white hover:border-white/20 text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-full border border-line text-muted hover:text-ink hover:border-line text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer"
             >
               Cancel
             </button>

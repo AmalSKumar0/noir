@@ -87,7 +87,7 @@ export default function Hero() {
                   hidden: { opacity: 0, scale: 0.9, y: 10 },
                   visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.6 } },
                 }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-violet-500/40 bg-violet-500/5 text-violet-300 text-xs md:text-sm font-mono tracking-widest uppercase backdrop-blur-md shadow-[0_0_20px_rgba(139,92,246,0.15)] hover:border-violet-500/70 transition-all duration-300 shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-violet-500/40 bg-violet-500/5 text-accent text-xs md:text-sm font-mono tracking-widest uppercase backdrop-blur-md shadow-[0_0_20px_rgba(139,92,246,0.15)] hover:border-violet-500/70 transition-all duration-300 shrink-0"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
                 Introducing
@@ -214,7 +214,7 @@ export default function Hero() {
               }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className="px-11 py-5 rounded-full bg-transparent text-blue-900 border-2 border-blue-900 hover:bg-blue-900/5 hover:text-blue-950 hover:border-blue-950 dark:text-blue-400 dark:border-blue-400 dark:hover:bg-blue-400/10 dark:hover:text-blue-300 dark:hover:border-blue-300 font-semibold text-xs md:text-sm uppercase tracking-[0.2em] shadow-[0_10px_30px_rgba(30,58,138,0.15)] select-none cursor-pointer transform-gpu transition-all backdrop-blur-[2px]"
+              className="px-11 py-5 rounded-full bg-transparent text-accent border-2 border-accent hover:bg-accent/10 font-semibold text-xs md:text-sm uppercase tracking-[0.2em] shadow-[0_10px_30px_rgba(30,58,138,0.15)] select-none cursor-pointer transform-gpu transition-all backdrop-blur-[2px]"
             >
              GET STARTED
             </motion.button>

@@ -166,18 +166,18 @@ export default function AdminManageCompanies() {
         {/* Header & Controls */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
-              <Building2 className="w-8 h-8 text-[#c4b5fd]" />
+            <h1 className="text-3xl font-bold tracking-tight text-ink flex items-center gap-3">
+              <Building2 className="w-8 h-8 text-accent" />
               Company Management
             </h1>
-            <p className="text-[#d8b4fe]/60 text-xs font-mono mt-1">
+            <p className="text-muted text-xs font-mono mt-1">
               Review, approve, or reject enterprise workspace applications.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             {/* Status Filter Tabs */}
-            <div className="flex items-center bg-black/60 border border-[#c4b5fd]/20 p-1 rounded-full text-xs font-mono">
+            <div className="flex items-center bg-inset border border-line p-1 rounded-full text-xs font-mono">
               {(['all', 'pending', 'approved', 'rejected'] as const).map((st) => (
                 <button
                   key={st}
@@ -185,7 +185,7 @@ export default function AdminManageCompanies() {
                   className={`px-3 py-1.5 rounded-full capitalize transition-all cursor-pointer ${
                     statusFilter === st 
                       ? 'bg-[#c4b5fd] text-[#0a0812] font-semibold shadow-md' 
-                      : 'text-[#e9d5ff]/60 hover:text-white'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   {st}
@@ -195,29 +195,29 @@ export default function AdminManageCompanies() {
 
             {/* Search Input */}
             <div className="relative flex-1 md:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#d8b4fe]/60" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <input
                 type="text"
                 placeholder="Search companies..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-white text-sm font-medium placeholder-[#e9d5ff]/40 focus:outline-none focus:border-[#c4b5fd] backdrop-blur-sm font-mono"
+                className="w-full pl-10 pr-4 py-2.5 rounded-full border border-line bg-panel/80 text-ink text-sm font-medium placeholder-muted focus:outline-none focus:border-[#c4b5fd] backdrop-blur-sm font-mono"
               />
             </div>
           </div>
         </div>
 
         {/* Table */}
-        <div className="bg-[#0c0a16]/90 border border-[#c4b5fd]/20 rounded-[2rem] p-1 backdrop-blur-md shadow-xl overflow-hidden">
+        <div className="bg-panel/90 border border-line rounded-[2rem] p-1 backdrop-blur-md shadow-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#c4b5fd]/15">
-                  <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Company</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Admin Contact</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Industry & Size</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider text-right">Approval Actions</th>
+                <tr className="border-b border-line">
+                  <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Company</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Admin Contact</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Industry & Size</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider text-right">Approval Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#c4b5fd]/10">
@@ -233,7 +233,7 @@ export default function AdminManageCompanies() {
                   ))
                 ) : filteredCompanies.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-6 py-12 text-center text-[#e9d5ff]/40 font-mono text-sm">
+                    <td colSpan={5} className="px-6 py-12 text-center text-muted font-mono text-sm">
                       No company registrations found.
                     </td>
                   </tr>
@@ -247,21 +247,21 @@ export default function AdminManageCompanies() {
                             <img 
                               src={getMediaUrl(company.logo)} 
                               alt={company.company_name} 
-                              className="w-9 h-9 rounded-xl object-cover border border-white/10 bg-black/40"
+                              className="w-9 h-9 rounded-xl object-cover border border-line bg-inset"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-xl bg-[#c4b5fd]/15 border border-[#c4b5fd]/30 flex items-center justify-center text-[#c4b5fd]">
+                            <div className="w-9 h-9 rounded-xl bg-[#c4b5fd]/15 border border-line flex items-center justify-center text-accent">
                               <Building2 className="w-4 h-4" />
                             </div>
                           )}
                           <div>
-                            <div className="font-semibold text-white text-sm">{company.company_name}</div>
+                            <div className="font-semibold text-ink text-sm">{company.company_name}</div>
                             {company.website && (
                               <a
                                 href={company.website}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-xs text-stone-400 hover:text-[#c4b5fd] font-mono flex items-center gap-1 transition-colors"
+                                className="text-xs text-muted hover:text-accent font-mono flex items-center gap-1 transition-colors"
                               >
                                 <Globe className="w-3 h-3" />
                                 <span>{company.website.replace(/^https?:\/\//, '')}</span>
@@ -273,26 +273,26 @@ export default function AdminManageCompanies() {
 
                       {/* Admin Contact */}
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm font-medium text-stone-200">
+                        <div className="text-sm font-medium text-ink">
                           {company.user_first_name} {company.user_last_name}
                         </div>
-                        <div className="text-xs text-[#e9d5ff]/50 font-mono">{company.user_email}</div>
+                        <div className="text-xs text-muted font-mono">{company.user_email}</div>
                       </td>
 
                       {/* Industry & Size */}
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-xs text-stone-300 font-medium">{company.industry || 'N/A'}</div>
-                        <div className="text-[11px] text-[#e9d5ff]/40 font-mono">{company.company_size || 'N/A'}</div>
+                        <div className="text-xs text-secondary font-medium">{company.industry || 'N/A'}</div>
+                        <div className="text-[11px] text-muted font-mono">{company.company_size || 'N/A'}</div>
                       </td>
 
                       {/* Status */}
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider font-semibold border ${
                           company.status === 'approved' 
-                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                            ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
                             : company.status === 'rejected'
-                            ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
-                            : 'bg-amber-500/10 text-amber-400 border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
+                            ? 'bg-rose-500/10 text-tone-rose border-rose-500/30'
+                            : 'bg-amber-500/10 text-tone-amber border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
                         }`}>
                           {company.status === 'approved' && <ShieldCheck className="w-3.5 h-3.5" />}
                           {company.status === 'rejected' && <ShieldAlert className="w-3.5 h-3.5" />}
@@ -309,8 +309,8 @@ export default function AdminManageCompanies() {
                           disabled={company.status === 'approved'}
                           className={`p-2 rounded-full transition-all cursor-pointer ${
                             company.status === 'approved' 
-                              ? 'opacity-40 cursor-not-allowed text-stone-500' 
-                              : 'bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-400 hover:text-white shadow-md'
+                              ? 'opacity-40 cursor-not-allowed text-muted'
+                              : 'bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-tone-emerald hover:text-white shadow-md'
                           }`}
                           title="Approve Company"
                         >
@@ -323,8 +323,8 @@ export default function AdminManageCompanies() {
                           disabled={company.status === 'rejected'}
                           className={`p-2 rounded-full transition-all cursor-pointer ${
                             company.status === 'rejected' 
-                              ? 'opacity-40 cursor-not-allowed text-stone-500' 
-                              : 'bg-amber-600/20 hover:bg-amber-600 border border-amber-500/40 text-amber-400 hover:text-white shadow-md'
+                              ? 'opacity-40 cursor-not-allowed text-muted'
+                              : 'bg-amber-600/20 hover:bg-amber-600 border border-amber-500/40 text-tone-amber hover:text-ink shadow-md'
                           }`}
                           title="Reject Company"
                         >
@@ -334,7 +334,7 @@ export default function AdminManageCompanies() {
                         {/* View */}
                         <button
                           onClick={() => handleView(company)}
-                          className="p-2 hover:bg-white/10 rounded-full transition-colors text-stone-400 hover:text-[#c4b5fd] cursor-pointer"
+                          className="p-2 hover:bg-white/10 rounded-full transition-colors text-muted hover:text-accent cursor-pointer"
                           title="View Profile Details"
                         >
                           <Eye className="w-4 h-4" />
@@ -343,7 +343,7 @@ export default function AdminManageCompanies() {
                         {/* Delete */}
                         <button
                           onClick={() => handleDelete(company)}
-                          className="p-2 hover:bg-rose-500/20 rounded-full transition-colors text-stone-400 hover:text-rose-400 cursor-pointer"
+                          className="p-2 hover:bg-rose-500/20 rounded-full transition-colors text-muted hover:text-tone-rose cursor-pointer"
                           title="Delete Company"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -356,22 +356,22 @@ export default function AdminManageCompanies() {
             </table>
 
             {/* Pagination footer */}
-            <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-[#c4b5fd]/15 gap-4">
-              <div className="text-xs font-mono text-[#e9d5ff]/50">
+            <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-line gap-4">
+              <div className="text-xs font-mono text-muted">
                 Showing {filteredCompanies.length} registered companies
               </div>
               <div className="flex items-center gap-2">
                 <button
                   disabled={!hasPrev || isLoading}
                   onClick={() => fetchCompanies(currentPage - 1)}
-                  className="px-3 py-1.5 rounded-lg border border-[#c4b5fd]/20 text-xs font-mono text-[#e9d5ff]/75 bg-[#120f1e]/80 hover:bg-[#c4b5fd]/15 transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-lg border border-line text-xs font-mono text-muted bg-panel/80 hover:bg-[#c4b5fd]/15 transition-colors disabled:opacity-50"
                 >
                   Previous
                 </button>
                 <button
                   disabled={!hasNext || isLoading}
                   onClick={() => fetchCompanies(currentPage + 1)}
-                  className="px-3 py-1.5 rounded-lg border border-[#c4b5fd]/20 text-xs font-mono text-[#e9d5ff]/75 bg-[#120f1e]/80 hover:bg-[#c4b5fd]/15 transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-lg border border-line text-xs font-mono text-muted bg-panel/80 hover:bg-[#c4b5fd]/15 transition-colors disabled:opacity-50"
                 >
                   Next
                 </button>
@@ -389,21 +389,21 @@ export default function AdminManageCompanies() {
       >
         {modalMode === 'delete' ? (
           <div className="space-y-6">
-            <p className="text-sm text-stone-300 leading-relaxed font-mono">
-              Are you sure you want to delete <span className="font-semibold text-white">{currentCompany?.company_name}</span> and its administrator account ({currentCompany?.user_email})? This action cannot be undone.
+            <p className="text-sm text-secondary leading-relaxed font-mono">
+              Are you sure you want to delete <span className="font-semibold text-ink">{currentCompany?.company_name}</span> and its administrator account ({currentCompany?.user_email})? This action cannot be undone.
             </p>
             {actionError && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono flex items-center gap-3">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-tone-red text-xs font-mono flex items-center gap-3">
+                <AlertCircle className="w-4 h-4 shrink-0 text-tone-red" />
                 <span>{actionError}</span>
               </div>
             )}
-            <div className="flex justify-end gap-3 pt-6 border-t border-white/10">
+            <div className="flex justify-end gap-3 pt-6 border-t border-line">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 disabled={isActionLoading}
-                className="px-5 py-2.5 rounded-full text-xs font-mono text-stone-400 hover:text-white transition-colors"
+                className="px-5 py-2.5 rounded-full text-xs font-mono text-muted hover:text-ink transition-colors"
               >
                 Cancel
               </button>
@@ -419,77 +419,77 @@ export default function AdminManageCompanies() {
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-line">
               {currentCompany?.logo ? (
                 <img 
                   src={getMediaUrl(currentCompany.logo)} 
                   alt={currentCompany.company_name} 
-                  className="w-14 h-14 rounded-2xl object-cover border border-white/10" 
+                  className="w-14 h-14 rounded-2xl object-cover border border-line"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-2xl bg-[#c4b5fd]/15 border border-[#c4b5fd]/30 flex items-center justify-center text-[#c4b5fd]">
+                <div className="w-14 h-14 rounded-2xl bg-[#c4b5fd]/15 border border-line flex items-center justify-center text-accent">
                   <Building2 className="w-7 h-7" />
                 </div>
               )}
               <div>
-                <h3 className="text-lg font-semibold text-white">{currentCompany?.company_name}</h3>
-                <span className="text-xs font-mono text-stone-400">Registered {currentCompany?.created_at ? new Date(currentCompany.created_at).toLocaleDateString() : ''}</span>
+                <h3 className="text-lg font-semibold text-ink">{currentCompany?.company_name}</h3>
+                <span className="text-xs font-mono text-muted">Registered {currentCompany?.created_at ? new Date(currentCompany.created_at).toLocaleDateString() : ''}</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-stone-900/60 border border-white/5 rounded-2xl p-5 font-mono text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-panel/60 border border-line rounded-2xl p-5 font-mono text-xs">
               <div>
-                <span className="text-stone-500 block mb-1">Admin Email</span>
-                <span className="text-white font-medium">{currentCompany?.user_email}</span>
+                <span className="text-muted block mb-1">Admin Email</span>
+                <span className="text-ink font-medium">{currentCompany?.user_email}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Admin Name</span>
-                <span className="text-white font-medium">{currentCompany?.user_first_name} {currentCompany?.user_last_name}</span>
+                <span className="text-muted block mb-1">Admin Name</span>
+                <span className="text-ink font-medium">{currentCompany?.user_first_name} {currentCompany?.user_last_name}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Industry</span>
-                <span className="text-white font-medium">{currentCompany?.industry || 'N/A'}</span>
+                <span className="text-muted block mb-1">Industry</span>
+                <span className="text-ink font-medium">{currentCompany?.industry || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Company Size</span>
-                <span className="text-white font-medium">{currentCompany?.company_size || 'N/A'}</span>
+                <span className="text-muted block mb-1">Company Size</span>
+                <span className="text-ink font-medium">{currentCompany?.company_size || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Website</span>
-                <span className="text-[#c4b5fd] font-medium">{currentCompany?.website || 'N/A'}</span>
+                <span className="text-muted block mb-1">Website</span>
+                <span className="text-accent font-medium">{currentCompany?.website || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Tax / Reg ID</span>
-                <span className="text-white font-medium">{currentCompany?.tax_id || 'N/A'}</span>
+                <span className="text-muted block mb-1">Tax / Reg ID</span>
+                <span className="text-ink font-medium">{currentCompany?.tax_id || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Phone Number</span>
-                <span className="text-white font-medium">{currentCompany?.phone_number || 'N/A'}</span>
+                <span className="text-muted block mb-1">Phone Number</span>
+                <span className="text-ink font-medium">{currentCompany?.phone_number || 'N/A'}</span>
               </div>
               <div>
-                <span className="text-stone-500 block mb-1">Application Status</span>
-                <span className="text-white font-semibold uppercase">{currentCompany?.status || 'pending'}</span>
+                <span className="text-muted block mb-1">Application Status</span>
+                <span className="text-ink font-semibold uppercase">{currentCompany?.status || 'pending'}</span>
               </div>
-              <div className="sm:col-span-2 pt-2 border-t border-white/5">
-                <span className="text-stone-500 block mb-1.5">Ownership / Incorporation Certificate</span>
+              <div className="sm:col-span-2 pt-2 border-t border-line">
+                <span className="text-muted block mb-1.5">Ownership / Incorporation Certificate</span>
                 {currentCompany?.ownership_certificate ? (
                   <a
                     href={currentCompany.ownership_certificate}
                     target="_blank"
                     rel="noreferrer"
                     download={`${currentCompany.company_name.replace(/\s+/g, '_')}_certificate`}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/30 text-violet-300 hover:text-white transition-colors text-xs font-mono"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/30 text-tone-violet hover:text-ink transition-colors text-xs font-mono"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>View / Download Business Certificate</span>
                   </a>
                 ) : (
-                  <span className="text-stone-500 text-xs italic">No document uploaded</span>
+                  <span className="text-muted text-xs italic">No document uploaded</span>
                 )}
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-white/10">
+            <div className="flex items-center justify-between pt-4 border-t border-line">
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -497,7 +497,7 @@ export default function AdminManageCompanies() {
                     handleUpdateStatus(currentCompany.id, 'approved');
                     setIsModalOpen(false);
                   }}
-                  className="px-4 py-2 bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-400 hover:text-white rounded-full text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-tone-emerald hover:text-white rounded-full text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Approve Application</span>
@@ -508,7 +508,7 @@ export default function AdminManageCompanies() {
                     handleUpdateStatus(currentCompany.id, 'rejected');
                     setIsModalOpen(false);
                   }}
-                  className="px-4 py-2 bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-rose-400 hover:text-white rounded-full text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-tone-rose hover:text-white rounded-full text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>Reject</span>
@@ -518,7 +518,7 @@ export default function AdminManageCompanies() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-5 py-2 bg-white/10 hover:bg-white/15 text-white text-xs font-mono rounded-full transition-colors"
+                className="px-5 py-2 bg-white/10 hover:bg-white/15 text-ink text-xs font-mono rounded-full transition-colors"
               >
                 Close
               </button>

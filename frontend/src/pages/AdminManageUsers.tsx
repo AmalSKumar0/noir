@@ -153,13 +153,13 @@ export default function AdminManageUsers() {
       user.social.forEach((s: any) => {
         if (s.provider === 'github') {
           methods.push(
-            <span key="github" title="GitHub OAuth" className="text-stone-400 hover:text-white transition-colors">
+            <span key="github" title="GitHub OAuth" className="text-muted hover:text-ink transition-colors">
               <Github className="w-3.5 h-3.5 shrink-0" />
             </span>
           );
         } else if (s.provider === 'google') {
           methods.push(
-            <span key="google" title="Google OAuth" className="text-stone-400 hover:text-white transition-colors">
+            <span key="google" title="Google OAuth" className="text-muted hover:text-ink transition-colors">
               <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -171,7 +171,7 @@ export default function AdminManageUsers() {
         } else if (s.provider === 'password') {
           hasPassword = true;
           methods.push(
-            <span key="password" title="Password Auth" className="text-stone-400 hover:text-white transition-colors">
+            <span key="password" title="Password Auth" className="text-muted hover:text-ink transition-colors">
               <Key className="w-3.5 h-3.5 shrink-0" />
             </span>
           );
@@ -181,14 +181,14 @@ export default function AdminManageUsers() {
 
     if (methods.length === 0 || (!hasPassword && (!user.social || user.social.length === 0))) {
       methods.push(
-        <span key="password" title="Password Auth" className="text-stone-400 hover:text-white transition-colors">
+        <span key="password" title="Password Auth" className="text-muted hover:text-ink transition-colors">
           <Key className="w-3.5 h-3.5 shrink-0" />
         </span>
       );
     }
 
     return (
-      <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-2 py-0.5 w-fit">
+      <div className="flex items-center gap-1.5 bg-white/5 border border-line rounded-full px-2 py-0.5 w-fit">
         {methods}
       </div>
     );
@@ -360,14 +360,14 @@ export default function AdminManageUsers() {
           className="pt-2"
         >
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-            <h1 className="text-3xl font-bold tracking-tight text-white">Manage Users</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-ink">Manage Users</h1>
             <div className="flex items-center gap-4 w-full md:w-auto">
               <div className="relative flex-1 md:w-64">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#d8b4fe]/60" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                 <input 
                   type="text" 
                   placeholder="Search users..." 
-                  className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-white text-sm font-medium placeholder-[#e9d5ff]/40 focus:outline-none focus:border-[#c4b5fd] focus:ring-1 focus:ring-[#c4b5fd]/30 backdrop-blur-sm"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-full border border-line bg-panel/80 text-ink text-sm font-medium placeholder-muted focus:outline-none focus:border-[#c4b5fd] focus:ring-1 focus:ring-[#c4b5fd]/30 backdrop-blur-sm"
                 />
               </div>
               <button 
@@ -380,16 +380,16 @@ export default function AdminManageUsers() {
             </div>
           </div>
 
-          <div className="bg-[#0c0a16]/90 border border-[#c4b5fd]/20 rounded-[2rem] p-1 backdrop-blur-md shadow-xl overflow-hidden">
+          <div className="bg-panel/90 border border-line rounded-[2rem] p-1 backdrop-blur-md shadow-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#c4b5fd]/15">
-                    <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Name</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Email</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Role</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider text-right">Actions</th>
+                  <tr className="border-b border-line">
+                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Name</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Email</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Role</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#c4b5fd]/10">
@@ -407,9 +407,9 @@ export default function AdminManageUsers() {
                     users.map((user) => (
                       <tr key={user.id} className="hover:bg-[#c4b5fd]/5 transition-colors">
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="font-medium text-white">{getFullName(user)}</div>
+                          <div className="font-medium text-ink">{getFullName(user)}</div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-white/70">
+                        <td className="px-6 py-4 whitespace-nowrap text-secondary">
                           <div className="flex flex-col gap-1.5">
                             <span>{user.email}</span>
                             {renderAuthMethods(user)}
@@ -417,8 +417,8 @@ export default function AdminManageUsers() {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
-                            (user.role === 'Admin' || user.role === 'admin' || user.role === 'developer') ? 'bg-[#c4b5fd]/15 text-[#e9d5ff] border border-[#c4b5fd]/30' : 
-                            'bg-white/10 text-white/80 border border-white/10'
+                            (user.role === 'Admin' || user.role === 'admin' || user.role === 'developer') ? 'bg-[#c4b5fd]/15 text-accent border border-line' :
+                            'bg-white/10 text-secondary border border-line'
                           }`}>
                             {(user.role === 'Admin' || user.role === 'admin' || user.role === 'developer') ? <Shield className="w-3 h-3" /> : <ShieldOff className="w-3 h-3" />}
                             {user.role}
@@ -426,21 +426,21 @@ export default function AdminManageUsers() {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
-                            user.is_active ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 
-                            'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                            user.is_active ? 'bg-emerald-500/20 text-tone-emerald border border-emerald-500/30' :
+                            'bg-rose-500/20 text-tone-rose border border-rose-500/30'
                           }`}>
                             <div className={`w-1.5 h-1.5 rounded-full ${user.is_active ? 'bg-emerald-400' : 'bg-rose-400'}`}></div>
                             {user.is_active ? 'Active' : 'Inactive'}
                           </span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right flex items-center justify-end gap-2">
-                          <button onClick={() => handleView(user)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-[#c4b5fd]" title="View Details">
+                          <button onClick={() => handleView(user)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-secondary hover:text-accent" title="View Details">
                             <Eye className="w-4 h-4" />
                           </button>
-                          <button onClick={() => handleEdit(user)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-[#c4b5fd]" title="Edit">
+                          <button onClick={() => handleEdit(user)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-secondary hover:text-accent" title="Edit">
                             <Edit2 className="w-4 h-4" />
                           </button>
-                          <button onClick={() => handleDelete(user)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-rose-400" title="Delete">
+                          <button onClick={() => handleDelete(user)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-secondary hover:text-tone-rose" title="Delete">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </td>
@@ -449,15 +449,15 @@ export default function AdminManageUsers() {
                   )}
                 </tbody>
               </table>
-              <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-[#c4b5fd]/15 gap-4">
-                <div className="text-sm text-[#e9d5ff]/50">
+              <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-line gap-4">
+                <div className="text-sm text-muted">
                   Showing {users.length} users
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     disabled={!hasPrev || isLoading}
                     onClick={() => fetchUsers(currentPage - 1)}
-                    className="px-3 py-1.5 rounded-lg border border-[#c4b5fd]/20 text-sm font-medium text-[#e9d5ff]/75 bg-[#120f1e]/80 hover:bg-[#c4b5fd]/15 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-3 py-1.5 rounded-lg border border-line text-sm font-medium text-muted bg-panel/80 hover:bg-[#c4b5fd]/15 hover:text-ink transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Previous
                   </button>
@@ -469,7 +469,7 @@ export default function AdminManageUsers() {
                         className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-medium transition-colors ${
                           p === currentPage
                             ? 'bg-[#c4b5fd] text-[#0a0812] font-semibold border border-[#c4b5fd] shadow-[0_0_12px_rgba(196,181,253,0.35)]'
-                            : 'text-white/50 hover:bg-white/10 hover:text-white border border-transparent'
+                            : 'text-secondary hover:bg-white/10 hover:text-ink border border-transparent'
                         }`}
                       >
                         {p}
@@ -479,7 +479,7 @@ export default function AdminManageUsers() {
                   <button
                     disabled={!hasNext || isLoading}
                     onClick={() => fetchUsers(currentPage + 1)}
-                    className="px-3 py-1.5 rounded-lg border border-[#c4b5fd]/20 text-sm font-medium text-[#e9d5ff]/75 bg-[#120f1e]/80 hover:bg-[#c4b5fd]/15 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-3 py-1.5 rounded-lg border border-line text-sm font-medium text-muted bg-panel/80 hover:bg-[#c4b5fd]/15 hover:text-ink transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Next
                   </button>
@@ -501,21 +501,21 @@ export default function AdminManageUsers() {
       >
         {modalMode === 'delete' ? (
           <div className="space-y-6">
-            <p className="text-sm text-stone-300 leading-relaxed">
-              Are you sure you want to delete user <span className="font-semibold text-white">{getFullName(currentUser)}</span> ({currentUser?.email || 'no email'})? This action cannot be undone.
+            <p className="text-sm text-secondary leading-relaxed">
+              Are you sure you want to delete user <span className="font-semibold text-ink">{getFullName(currentUser)}</span> ({currentUser?.email || 'no email'})? This action cannot be undone.
             </p>
             {actionError && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono flex items-center gap-3">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-tone-red text-xs font-mono flex items-center gap-3">
+                <AlertCircle className="w-4 h-4 shrink-0 text-tone-red" />
                 <span>{actionError}</span>
               </div>
             )}
-            <div className="flex justify-end gap-3 pt-6 border-t border-white/10">
+            <div className="flex justify-end gap-3 pt-6 border-t border-line">
               <button 
                 type="button" 
                 onClick={() => setIsModalOpen(false)} 
                 disabled={isActionLoading}
-                className="px-5 py-2.5 rounded-full text-sm font-medium text-white/50 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 rounded-full text-sm font-medium text-secondary hover:text-ink hover:bg-white/5 transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -536,48 +536,48 @@ export default function AdminManageUsers() {
           </div>
         ) : modalMode === 'view' ? (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white/5 border border-white/5 rounded-2xl p-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white/5 border border-line rounded-2xl p-5">
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Username</span>
-                <span className="text-sm text-white font-medium">{currentUser?.username || '-'}</span>
+                <span className="text-xs text-muted uppercase tracking-wider block mb-1">Username</span>
+                <span className="text-sm text-ink font-medium">{currentUser?.username || '-'}</span>
               </div>
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Full Name</span>
-                <span className="text-sm text-white font-medium">{fullName || '-'}</span>
+                <span className="text-xs text-muted uppercase tracking-wider block mb-1">Full Name</span>
+                <span className="text-sm text-ink font-medium">{fullName || '-'}</span>
               </div>
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Email Address</span>
-                <span className="text-sm text-white font-medium">{email || '-'}</span>
+                <span className="text-xs text-muted uppercase tracking-wider block mb-1">Email Address</span>
+                <span className="text-sm text-ink font-medium">{email || '-'}</span>
               </div>
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Role</span>
-                <span className="text-sm text-white font-medium capitalize">{role || '-'}</span>
+                <span className="text-xs text-muted uppercase tracking-wider block mb-1">Role</span>
+                <span className="text-sm text-ink font-medium capitalize">{role || '-'}</span>
               </div>
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Status</span>
+                <span className="text-xs text-muted uppercase tracking-wider block mb-1">Status</span>
                 <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                  isActive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 
-                  'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                  isActive ? 'bg-emerald-500/20 text-tone-emerald border border-emerald-500/30' :
+                  'bg-rose-500/20 text-tone-rose border border-rose-500/30'
                 }`}>
                   {isActive ? 'Active' : 'Inactive'}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Date Joined</span>
-                <span className="text-sm text-white font-medium">
+                <span className="text-xs text-muted uppercase tracking-wider block mb-1">Date Joined</span>
+                <span className="text-sm text-ink font-medium">
                   {currentUser?.date_joined ? new Date(currentUser.date_joined).toLocaleString() : '-'}
                 </span>
               </div>
             </div>
             <div>
-              <span className="text-xs text-stone-500 uppercase tracking-wider block mb-2">Connected Accounts</span>
+              <span className="text-xs text-muted uppercase tracking-wider block mb-2">Connected Accounts</span>
               {currentUser && renderAuthMethods(currentUser)}
             </div>
-            <div className="flex justify-end pt-6 border-t border-white/10">
+            <div className="flex justify-end pt-6 border-t border-line">
               <button 
                 type="button" 
                 onClick={() => setIsModalOpen(false)} 
-                className="px-6 py-2.5 bg-white/10 hover:bg-white/15 text-white text-sm font-semibold rounded-full transition-colors"
+                className="px-6 py-2.5 bg-white/10 hover:bg-white/15 text-ink text-sm font-semibold rounded-full transition-colors"
               >
                 Close
               </button>
@@ -586,40 +586,40 @@ export default function AdminManageUsers() {
         ) : (
           <form className="space-y-4" onSubmit={handleSubmit}>
             {actionError && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono flex items-center gap-3">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-tone-red text-xs font-mono flex items-center gap-3">
+                <AlertCircle className="w-4 h-4 shrink-0 text-tone-red" />
                 <span>{actionError}</span>
               </div>
             )}
             <div>
-              <label className="block text-sm font-medium text-white/70 mb-1.5">Full Name</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">Full Name</label>
               <input 
                 type="text" 
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#c4b5fd] placeholder-white/30" 
+                className="w-full bg-white/5 border border-line rounded-xl px-4 py-2.5 text-ink focus:outline-none focus:border-[#c4b5fd] placeholder-secondary"
                 placeholder="e.g. John Doe"
                 required 
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-white/70 mb-1.5">Email Address</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">Email Address</label>
               <input 
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#c4b5fd] placeholder-white/30" 
+                className="w-full bg-white/5 border border-line rounded-xl px-4 py-2.5 text-ink focus:outline-none focus:border-[#c4b5fd] placeholder-secondary"
                 placeholder="john@example.com"
                 required 
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-white/70 mb-1.5">Role</label>
+                <label className="block text-sm font-medium text-secondary mb-1.5">Role</label>
                 <select 
                   value={role} 
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full bg-[#100C1F] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#c4b5fd] appearance-none"
+                  className="w-full bg-panel border border-line rounded-xl px-4 py-2.5 text-ink focus:outline-none focus:border-[#c4b5fd] appearance-none"
                 >
                   <option value="admin">Admin</option>
                   <option value="developer">Developer</option>
@@ -627,23 +627,23 @@ export default function AdminManageUsers() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/70 mb-1.5">Status</label>
+                <label className="block text-sm font-medium text-secondary mb-1.5">Status</label>
                 <select 
                   value={isActive ? 'Active' : 'Inactive'} 
                   onChange={(e) => setIsActive(e.target.value === 'Active')}
-                  className="w-full bg-[#100C1F] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#c4b5fd] appearance-none"
+                  className="w-full bg-panel border border-line rounded-xl px-4 py-2.5 text-ink focus:outline-none focus:border-[#c4b5fd] appearance-none"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
                 </select>
               </div>
             </div>
-            <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-white/10">
+            <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-line">
               <button 
                 type="button" 
                 onClick={() => setIsModalOpen(false)} 
                 disabled={isActionLoading}
-                className="px-5 py-2.5 rounded-full text-sm font-medium text-white/50 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 rounded-full text-sm font-medium text-secondary hover:text-ink hover:bg-white/5 transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>

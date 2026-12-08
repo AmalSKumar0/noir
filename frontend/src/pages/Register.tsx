@@ -161,13 +161,13 @@ export default function Register() {
       title={
         <>
           Join the <br />
-          <span className="font-medium text-white drop-shadow-[0_0_30px_rgba(139,92,246,0.15)]">workspace.</span>
+          <span className="font-medium text-ink drop-shadow-[0_0_30px_rgba(139,92,246,0.15)]">workspace.</span>
         </>
       }
       description={
         <>
           The autonomous reliability engineer for modern applications. Register to monitor cascades and access telemetry.{' '}
-          <Link to="/register/company" className="inline-flex items-center gap-1 font-mono text-xs text-violet-400 hover:text-violet-300 underline underline-offset-4 font-normal">
+          <Link to="/register/company" className="inline-flex items-center gap-1 font-mono text-xs text-tone-violet hover:text-tone-violet underline underline-offset-4 font-normal">
             Join as a Company &rarr;
           </Link>
         </>
@@ -180,13 +180,13 @@ export default function Register() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-        className="relative w-full max-w-[440px] p-8 md:p-12 rounded-[2rem] bg-white/5 backdrop-blur-3xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex flex-col"
+        className="relative w-full max-w-[440px] p-8 md:p-12 rounded-[2rem] bg-panel backdrop-blur-3xl border border-line shadow-lg shadow-black/10 flex flex-col"
       >
         <div className="flex flex-col mb-10">
-           <h2 className="text-2xl font-medium tracking-tight text-white mb-2">
+           <h2 className="text-2xl font-medium tracking-tight text-ink mb-2">
              Create an account
            </h2>
-           <p className="text-stone-400 text-sm font-mono tracking-wide">
+           <p className="text-muted text-sm font-mono tracking-wide">
              Enter your details to create an account
            </p>
         </div>
@@ -196,9 +196,9 @@ export default function Register() {
           <motion.div 
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono flex items-center gap-3"
+            className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-tone-red text-xs font-mono flex items-center gap-3"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-tone-red" />
             <span>{error}</span>
           </motion.div>
         )}
@@ -207,7 +207,7 @@ export default function Register() {
           {/* USERNAME */}
           <div className="flex flex-col gap-1">
             <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
+              <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <input
                 type="text"
                 placeholder="Username (min 3 chars)"
@@ -218,33 +218,33 @@ export default function Register() {
                 }}
                 onBlur={() => setTouched((prev) => ({ ...prev, username: true }))}
                 required
-                className={`w-full bg-stone-900/50 border rounded-full py-3.5 pl-12 pr-10 text-sm text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                className={`w-full bg-panel/50 border rounded-full py-3.5 pl-12 pr-10 text-sm text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                   touched.username && username
                     ? usernameVal.isValid
                       ? 'border-emerald-500/50 focus:border-emerald-500/70 bg-emerald-950/10'
                       : 'border-red-500/50 focus:border-red-500/70 bg-red-950/10'
-                    : 'border-white/5 focus:border-violet-500/50 focus:bg-stone-900/80'
+                    : 'border-line focus:border-violet-500/50 focus:bg-panel/80'
                 }`}
               />
               {touched.username && username && (
                 <div className="absolute right-4 top-1/2 -translate-y-1/2">
                   {usernameVal.isValid ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-tone-emerald" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-red-400" />
+                    <XCircle className="w-4 h-4 text-tone-red" />
                   )}
                 </div>
               )}
             </div>
             {touched.username && !usernameVal.isValid && username && (
-              <span className="text-[11px] font-mono text-red-400 pl-4">{usernameVal.error}</span>
+              <span className="text-[11px] font-mono text-tone-red pl-4">{usernameVal.error}</span>
             )}
           </div>
 
           {/* EMAIL */}
           <div className="flex flex-col gap-1">
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <input
                 type="email"
                 placeholder="Email address"
@@ -255,33 +255,33 @@ export default function Register() {
                 }}
                 onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
                 required
-                className={`w-full bg-stone-900/50 border rounded-full py-3.5 pl-12 pr-10 text-sm text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                className={`w-full bg-panel/50 border rounded-full py-3.5 pl-12 pr-10 text-sm text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                   touched.email && email
                     ? emailVal.isValid
                       ? 'border-emerald-500/50 focus:border-emerald-500/70 bg-emerald-950/10'
                       : 'border-red-500/50 focus:border-red-500/70 bg-red-950/10'
-                    : 'border-white/5 focus:border-violet-500/50 focus:bg-stone-900/80'
+                    : 'border-line focus:border-violet-500/50 focus:bg-panel/80'
                 }`}
               />
               {touched.email && email && (
                 <div className="absolute right-4 top-1/2 -translate-y-1/2">
                   {emailVal.isValid ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-tone-emerald" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-red-400" />
+                    <XCircle className="w-4 h-4 text-tone-red" />
                   )}
                 </div>
               )}
             </div>
             {touched.email && !emailVal.isValid && email && (
-              <span className="text-[11px] font-mono text-red-400 pl-4">{emailVal.error}</span>
+              <span className="text-[11px] font-mono text-tone-red pl-4">{emailVal.error}</span>
             )}
           </div>
           
           {/* PASSWORD */}
           <div className="flex flex-col gap-1">
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Password (min 8 chars)"
@@ -292,26 +292,26 @@ export default function Register() {
                 }}
                 onBlur={() => setTouched((prev) => ({ ...prev, password: true }))}
                 required
-                className={`w-full bg-stone-900/50 border rounded-full py-3.5 pl-12 pr-20 text-sm text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                className={`w-full bg-panel/50 border rounded-full py-3.5 pl-12 pr-20 text-sm text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                   touched.password && password
                     ? passwordVal.isValid
                       ? 'border-emerald-500/50 focus:border-emerald-500/70 bg-emerald-950/10'
                       : 'border-red-500/50 focus:border-red-500/70 bg-red-950/10'
-                    : 'border-white/5 focus:border-violet-500/50 focus:bg-stone-900/80'
+                    : 'border-line focus:border-violet-500/50 focus:bg-panel/80'
                 }`}
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
                 {touched.password && password && (
                   passwordVal.isValid ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-tone-emerald" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-red-400" />
+                    <XCircle className="w-4 h-4 text-tone-red" />
                   )
                 )}
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-stone-500 hover:text-white transition-colors"
+                  className="text-muted hover:text-ink transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -320,34 +320,34 @@ export default function Register() {
             {/* Live Password Strength Meter */}
             {touched.password && password && (
               <div className="px-4 py-1 flex items-center justify-between text-[11px] font-mono">
-                <span className="text-stone-400">
+                <span className="text-muted">
                   Strength:{' '}
                   <span
                     className={
                       passwordVal.strength === 'strong'
-                        ? 'text-emerald-400 font-semibold'
+                        ? 'text-tone-emerald font-semibold'
                         : passwordVal.strength === 'medium'
-                        ? 'text-amber-400 font-semibold'
-                        : 'text-red-400 font-semibold'
+                        ? 'text-tone-amber font-semibold'
+                        : 'text-tone-red font-semibold'
                     }
                   >
                     {passwordVal.strength.toUpperCase()}
                   </span>
                 </span>
-                <span className={passwordVal.hasMinLength ? 'text-emerald-400' : 'text-stone-500'}>
+                <span className={passwordVal.hasMinLength ? 'text-tone-emerald' : 'text-muted'}>
                   {password.length}/8+ chars
                 </span>
               </div>
             )}
             {touched.password && !passwordVal.isValid && password && (
-              <span className="text-[11px] font-mono text-red-400 pl-4">{passwordVal.error}</span>
+              <span className="text-[11px] font-mono text-tone-red pl-4">{passwordVal.error}</span>
             )}
           </div>
 
           {/* CONFIRM PASSWORD */}
           <div className="flex flex-col gap-1">
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 placeholder="Confirm Password"
@@ -358,26 +358,26 @@ export default function Register() {
                 }}
                 onBlur={() => setTouched((prev) => ({ ...prev, confirmPassword: true }))}
                 required
-                className={`w-full bg-stone-900/50 border rounded-full py-3.5 pl-12 pr-20 text-sm text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                className={`w-full bg-panel/50 border rounded-full py-3.5 pl-12 pr-20 text-sm text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                   touched.confirmPassword && confirmPassword
                     ? confirmVal.isValid
                       ? 'border-emerald-500/50 focus:border-emerald-500/70 bg-emerald-950/10'
                       : 'border-red-500/50 focus:border-red-500/70 bg-red-950/10'
-                    : 'border-white/5 focus:border-violet-500/50 focus:bg-stone-900/80'
+                    : 'border-line focus:border-violet-500/50 focus:bg-panel/80'
                 }`}
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
                 {touched.confirmPassword && confirmPassword && (
                   confirmVal.isValid ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-tone-emerald" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-red-400" />
+                    <XCircle className="w-4 h-4 text-tone-red" />
                   )
                 )}
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="text-stone-500 hover:text-white transition-colors"
+                  className="text-muted hover:text-ink transition-colors"
                 >
                   {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -386,7 +386,7 @@ export default function Register() {
             {touched.confirmPassword && confirmPassword && (
               <span
                 className={`text-[11px] font-mono pl-4 ${
-                  confirmVal.isValid ? 'text-emerald-400' : 'text-red-400'
+                  confirmVal.isValid ? 'text-tone-emerald' : 'text-tone-red'
                 }`}
               >
                 {confirmVal.isValid ? '✓ Passwords match' : confirmVal.error}
@@ -399,7 +399,7 @@ export default function Register() {
             whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={isLoading || isGithubLoading}
-            className="w-full mt-2 py-3.5 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-widest hover:bg-stone-200 transition-colors shadow-[0_5px_20px_rgba(139,92,246,0.15)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full mt-2 py-3.5 rounded-full bg-ink text-panel font-semibold text-xs uppercase tracking-widest hover:bg-ink/90 transition-colors shadow-[0_5px_20px_rgba(139,92,246,0.15)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
@@ -412,7 +412,7 @@ export default function Register() {
           </motion.button>
           
           <div className="mt-4 text-center">
-            <Link to="/login" className="text-stone-400 hover:text-white text-sm font-mono tracking-wide transition-colors">
+            <Link to="/login" className="text-muted hover:text-ink text-sm font-mono tracking-wide transition-colors">
               Already have an account? Sign in
             </Link>
           </div>

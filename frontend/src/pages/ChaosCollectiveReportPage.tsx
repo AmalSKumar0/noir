@@ -329,18 +329,18 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 print-full-width">
         {/* TOP BAR / NAVIGATION */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border/40 pb-5 no-print">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-line/40 pb-5 no-print">
           <div className="flex items-center gap-3">
             <button
               onClick={() => navigate(projectBaseRoute)}
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-2.5 py-1.5 rounded-lg border border-border/60 hover:bg-muted/40"
+              className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink transition-colors px-2.5 py-1.5 rounded-lg border border-line/60 hover:bg-inset/40"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Project Overview</span>
             </button>
-            <span className="text-muted-foreground/40">/</span>
-            <span className="text-xs font-mono text-foreground font-medium flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-purple-400" />
+            <span className="text-muted/40">/</span>
+            <span className="text-xs font-mono text-ink font-medium flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-tone-purple" />
               Collective Chaos Report
             </span>
           </div>
@@ -348,25 +348,25 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyMarkdown}
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-border/60 bg-background/50 hover:bg-muted text-foreground transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-line/60 bg-canvas/50 hover:bg-inset text-ink transition-all shadow-sm"
               title="Copy collective report in Markdown format"
             >
-              {copiedMd ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
+              {copiedMd ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5 text-muted" />}
               <span>{copiedMd ? 'Copied MD' : 'Copy Markdown'}</span>
             </button>
 
             <button
               onClick={handleCopyJson}
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-border/60 bg-background/50 hover:bg-muted text-foreground transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-line/60 bg-canvas/50 hover:bg-inset text-ink transition-all shadow-sm"
               title="Export structured report JSON"
             >
-              {copiedJson ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Download className="w-3.5 h-3.5 text-muted-foreground" />}
+              {copiedJson ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Download className="w-3.5 h-3.5 text-muted" />}
               <span>{copiedJson ? 'Copied JSON' : 'Export JSON'}</span>
             </button>
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-accent hover:bg-accent/90 text-panel font-medium transition-all shadow-sm"
               title="Print native A4 Audit Report or Save to PDF"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -386,7 +386,7 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
 
         {/* ERROR STATE */}
         {!isLoading && error && (
-          <div className="p-6 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive space-y-3">
+          <div className="p-6 rounded-xl border border-tone-rose/40 bg-tone-rose/10 text-tone-rose space-y-3">
             <div className="flex items-center gap-2 text-base font-semibold">
               <AlertTriangle className="w-5 h-5" />
               <span>Unable to Load Collective Chaos Report</span>
@@ -394,7 +394,7 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
             <p className="text-sm">{error}</p>
             <button
               onClick={() => navigate(projectBaseRoute)}
-              className="text-xs underline font-medium text-destructive hover:opacity-80"
+              className="text-xs underline font-medium text-tone-rose hover:opacity-80"
             >
               Return to Project Overview
             </button>
@@ -405,33 +405,33 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
         {!isLoading && data && (
           <div className="space-y-8">
             {/* 1. SRE COLLECTIVE AUDIT HEADER */}
-            <div className="p-6 rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm print-card space-y-4">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/40 pb-4">
+            <div className="p-6 rounded-xl border border-line/60 bg-panel/60 backdrop-blur-sm print-card space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line/40 pb-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider bg-purple-500/10 text-purple-400 border border-purple-500/30">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider bg-purple-500/10 text-tone-purple border border-purple-500/30">
                       SRE Collective Resilience Audit
                     </span>
-                    <span className="text-xs text-muted-foreground font-mono">
+                    <span className="text-xs text-muted font-mono">
                       Ref: {data.project.connection_code || 'NOIR'}
                     </span>
                   </div>
-                  <h1 className="text-2xl font-bold text-foreground mt-2 tracking-tight">
+                  <h1 className="text-2xl font-bold text-ink mt-2 tracking-tight">
                     Project Chaos Engineering Audit Report
                   </h1>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Target Project: <span className="font-semibold text-foreground">{data.project.title}</span> • Generated: {new Date().toLocaleString()}
+                  <p className="text-xs text-muted mt-1">
+                    Target Project: <span className="font-semibold text-ink">{data.project.title}</span> • Generated: {new Date().toLocaleString()}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <div className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">Secondary Score</div>
-                    <div className="text-lg font-bold font-mono text-foreground">
+                    <div className="text-[10px] text-muted uppercase font-mono tracking-wider">Secondary Score</div>
+                    <div className="text-lg font-bold font-mono text-ink">
                       {data.summary.overall_resilience_score}/100
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center font-bold font-mono text-base text-primary">
+                  <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center font-bold font-mono text-base text-accent">
                     {data.summary.overall_resilience_grade}
                   </div>
                 </div>
@@ -440,32 +440,32 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
               {/* AUDIT SUMMARY STATS STRIP */}
               <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 text-xs pt-1">
                 <div>
-                  <span className="text-muted-foreground block text-[10px] uppercase font-mono">Total Experiments</span>
-                  <span className="font-mono font-medium text-foreground text-sm block">{data.summary.total_experiments}</span>
+                  <span className="text-muted block text-[10px] uppercase font-mono">Total Experiments</span>
+                  <span className="font-mono font-medium text-ink text-sm block">{data.summary.total_experiments}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[10px] uppercase font-mono">Hypotheses Validated</span>
-                  <span className="font-mono font-medium text-emerald-400 text-sm block">
+                  <span className="text-muted block text-[10px] uppercase font-mono">Hypotheses Validated</span>
+                  <span className="font-mono font-medium text-tone-emerald text-sm block">
                     {data.summary.hypotheses_validated} / {data.summary.total_experiments}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[10px] uppercase font-mono">Hypotheses Violated</span>
-                  <span className={`font-mono font-medium text-sm block ${data.summary.hypotheses_violated > 0 ? 'text-rose-400' : 'text-muted-foreground'}`}>
+                  <span className="text-muted block text-[10px] uppercase font-mono">Hypotheses Violated</span>
+                  <span className={`font-mono font-medium text-sm block ${data.summary.hypotheses_violated > 0 ? 'text-tone-rose' : 'text-muted'}`}>
                     {data.summary.hypotheses_violated}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[10px] uppercase font-mono">Avg Recovery Time</span>
-                  <span className="font-mono font-medium text-foreground text-sm block">{data.summary.avg_recovery_seconds}s</span>
+                  <span className="text-muted block text-[10px] uppercase font-mono">Avg Recovery Time</span>
+                  <span className="font-mono font-medium text-ink text-sm block">{data.summary.avg_recovery_seconds}s</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[10px] uppercase font-mono">Max Recovery Time</span>
-                  <span className="font-mono font-medium text-foreground text-sm block">{data.summary.longest_recovery_seconds}s</span>
+                  <span className="text-muted block text-[10px] uppercase font-mono">Max Recovery Time</span>
+                  <span className="font-mono font-medium text-ink text-sm block">{data.summary.longest_recovery_seconds}s</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-[10px] uppercase font-mono">RTO Target Breaches</span>
-                  <span className={`font-mono font-medium text-sm block ${data.summary.rto_violations_count > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                  <span className="text-muted block text-[10px] uppercase font-mono">RTO Target Breaches</span>
+                  <span className={`font-mono font-medium text-sm block ${data.summary.rto_violations_count > 0 ? 'text-tone-amber' : 'text-tone-emerald'}`}>
                     {data.summary.rto_violations_count}
                   </span>
                 </div>
@@ -476,69 +476,69 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-rose-400" />
+                  <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                    <Flame className="w-4 h-4 text-tone-rose" />
                     <span>Outlier-First Analysis (Standout Degradations)</span>
                   </h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">
+                  <p className="text-xs text-muted mt-0.5">
                     Experiments that exposed critical failure modes: availability drops, severe tail spikes, or violated hypotheses.
                   </p>
                 </div>
               </div>
 
               {data.outliers.length === 0 ? (
-                <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-xs text-emerald-300">
+                <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-xs text-tone-emerald">
                   No statistical outliers or critical degradation anomalies detected across executed experiments.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {data.outliers.map((outlier) => (
-                    <div key={outlier.id} className="p-4 rounded-xl border border-border/60 bg-card/40 print-card space-y-3">
+                    <div key={outlier.id} className="p-4 rounded-xl border border-line/60 bg-panel/40 print-card space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-rose-500/10 text-tone-rose border border-rose-500/20">
                             Outlier #{outlier.id}
                           </span>
-                          <span className="text-xs font-mono font-medium text-foreground">
+                          <span className="text-xs font-mono font-medium text-ink">
                             {outlier.fault_type.replace(/_/g, ' ')} on {outlier.target}
                           </span>
                         </div>
                         <Link
                           to={getExperimentReportUrl(outlier.id)}
-                          className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-mono no-print"
+                          className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline font-mono no-print"
                         >
                           <span>View Audit</span>
                           <ArrowUpRight className="w-3 h-3" />
                         </Link>
                       </div>
 
-                      <div className="p-2.5 rounded bg-rose-500/5 border border-rose-500/20 text-xs font-mono text-rose-300">
+                      <div className="p-2.5 rounded bg-rose-500/5 border border-rose-500/20 text-xs font-mono text-tone-rose">
                         {outlier.standout_reason}
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2 text-xs font-mono text-muted-foreground pt-1">
+                      <div className="grid grid-cols-3 gap-2 text-xs font-mono text-muted pt-1">
                         <div>
                           <span className="text-[10px] block uppercase">Availability</span>
-                          <span className="font-semibold text-foreground">{outlier.availability}</span>
+                          <span className="font-semibold text-ink">{outlier.availability}</span>
                         </div>
                         <div>
                           <span className="text-[10px] block uppercase">P95 Latency</span>
-                          <span className="font-semibold text-foreground">{outlier.p95_latency}</span>
+                          <span className="font-semibold text-ink">{outlier.p95_latency}</span>
                         </div>
                         <div>
                           <span className="text-[10px] block uppercase">Recovery</span>
-                          <span className="font-semibold text-foreground">{outlier.recovery_time}</span>
+                          <span className="font-semibold text-ink">{outlier.recovery_time}</span>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-border/40 space-y-1 text-xs">
+                      <div className="pt-2 border-t border-line/40 space-y-1 text-xs">
                         <div>
-                          <span className="text-muted-foreground text-[10px] uppercase font-mono block">Likely Technical Issue:</span>
-                          <span className="text-foreground/90">{outlier.likely_issue}</span>
+                          <span className="text-muted text-[10px] uppercase font-mono block">Likely Technical Issue:</span>
+                          <span className="text-ink/90">{outlier.likely_issue}</span>
                         </div>
                         <div>
-                          <span className="text-muted-foreground text-[10px] uppercase font-mono block">Remediation Action:</span>
-                          <span className="text-foreground/80">{outlier.recommended_action}</span>
+                          <span className="text-muted text-[10px] uppercase font-mono block">Remediation Action:</span>
+                          <span className="text-ink/80">{outlier.recommended_action}</span>
                         </div>
                       </div>
                     </div>
@@ -549,32 +549,32 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
 
             {/* 3. CROSS-EXPERIMENT PATTERN DETECTION */}
             {data.cross_experiment_patterns.length > 0 && (
-              <div className="p-5 rounded-xl border border-border/60 bg-card/40 print-card space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
-                  <Layers className="w-3.5 h-3.5 text-primary" />
+              <div className="p-5 rounded-xl border border-line/60 bg-panel/40 print-card space-y-4">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted font-semibold">
+                  <Layers className="w-3.5 h-3.5 text-accent" />
                   <span>Cross-Experiment Failure Patterns ({data.cross_experiment_patterns.length})</span>
                 </div>
 
                 <div className="space-y-3">
                   {data.cross_experiment_patterns.map((pat, idx) => (
-                    <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border/40 space-y-2">
+                    <div key={idx} className="p-4 rounded-lg bg-canvas/50 border border-line/40 space-y-2">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-semibold text-foreground">{pat.pattern}</h4>
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/10 text-purple-400">
+                        <h4 className="text-sm font-semibold text-ink">{pat.pattern}</h4>
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/10 text-tone-purple">
                           Recurring Pattern
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground">
-                        <span className="font-semibold text-foreground/80">Observed Evidence:</span> {pat.evidence}
+                      <p className="text-xs text-muted">
+                        <span className="font-semibold text-ink/80">Observed Evidence:</span> {pat.evidence}
                       </p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
                         <div>
-                          <span className="text-muted-foreground font-mono text-[10px] uppercase block">Service Impact:</span>
-                          <span className="text-foreground/90">{pat.impact}</span>
+                          <span className="text-muted font-mono text-[10px] uppercase block">Service Impact:</span>
+                          <span className="text-ink/90">{pat.impact}</span>
                         </div>
                         <div>
-                          <span className="text-muted-foreground font-mono text-[10px] uppercase block">Root Cause Direction:</span>
-                          <span className="text-foreground/90">{pat.root_cause_direction}</span>
+                          <span className="text-muted font-mono text-[10px] uppercase block">Root Cause Direction:</span>
+                          <span className="text-ink/90">{pat.root_cause_direction}</span>
                         </div>
                       </div>
                     </div>
@@ -586,58 +586,58 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
             {/* 4. CONSOLIDATED & DEDUPLICATED RECOMMENDATIONS */}
             <div className="space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-tone-purple" />
                   <span>Consolidated Recommendations & Roadmap</span>
                 </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted mt-0.5">
                   Deduplicated action items prioritized by impact and paired with follow-up validation experiments.
                 </p>
               </div>
 
               <div className="space-y-3">
                 {data.consolidated_recommendations.map((rec, idx) => (
-                  <div key={idx} className="p-4 rounded-xl border border-border/60 bg-card/40 print-card space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/40 pb-2">
+                  <div key={idx} className="p-4 rounded-xl border border-line/60 bg-panel/40 print-card space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line/40 pb-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
-                          rec.priority === 'High' ? 'bg-rose-500/20 text-rose-400' :
-                          rec.priority === 'Medium' ? 'bg-amber-500/20 text-amber-400' : 'bg-blue-500/20 text-blue-400'
+                          rec.priority === 'High' ? 'bg-rose-500/20 text-tone-rose' :
+                          rec.priority === 'Medium' ? 'bg-amber-500/20 text-tone-amber' : 'bg-blue-500/20 text-tone-blue'
                         }`}>
                           {rec.priority} Priority
                         </span>
-                        <span className="text-xs font-mono text-muted-foreground">
+                        <span className="text-xs font-mono text-muted">
                           {rec.category} • Detected in {rec.occurrences} experiment{rec.occurrences > 1 ? 's' : ''}
                         </span>
                       </div>
-                      <h4 className="text-sm font-semibold text-foreground">{rec.title}</h4>
+                      <h4 className="text-sm font-semibold text-ink">{rec.title}</h4>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       <div>
-                        <span className="text-muted-foreground font-mono text-[10px] uppercase block mb-1">Reason:</span>
-                        <p className="text-foreground/90">{rec.reason}</p>
+                        <span className="text-muted font-mono text-[10px] uppercase block mb-1">Reason:</span>
+                        <p className="text-ink/90">{rec.reason}</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground font-mono text-[10px] uppercase block mb-1">Action:</span>
-                        <p className="text-foreground/90">{rec.action}</p>
+                        <span className="text-muted font-mono text-[10px] uppercase block mb-1">Action:</span>
+                        <p className="text-ink/90">{rec.action}</p>
                       </div>
                     </div>
 
                     {rec.next_experiment && (
                       <div className="mt-2 p-3 rounded-lg bg-purple-500/5 border border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                         <div className="space-y-0.5">
-                          <span className="text-[10px] font-mono uppercase text-purple-400 font-bold block">Next Validation Experiment</span>
-                          <span className="text-foreground/90">{rec.next_experiment.goal}</span>
+                          <span className="text-[10px] font-mono uppercase text-tone-purple font-bold block">Next Validation Experiment</span>
+                          <span className="text-ink/90">{rec.next_experiment.goal}</span>
                         </div>
-                        <div className="flex items-center gap-2 font-mono bg-background/60 p-1.5 rounded border border-border/40 shrink-0">
+                        <div className="flex items-center gap-2 font-mono bg-canvas/60 p-1.5 rounded border border-line/40 shrink-0">
                           <code className="text-[11px] truncate max-w-xs">{rec.next_experiment.command}</code>
                           <button
                             onClick={() => handleCopyCmd(rec.next_experiment!.command, idx)}
-                            className="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground no-print"
+                            className="p-1 hover:bg-inset rounded text-muted hover:text-ink no-print"
                             title="Copy command"
                           >
-                            {copiedCmdIdx === idx ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                            {copiedCmdIdx === idx ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                           </button>
                         </div>
                       </div>
@@ -648,14 +648,14 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
             </div>
 
             {/* 5. COMPLETE EXPERIMENTS MATRIX TABLE */}
-            <div className="rounded-xl border border-border/60 bg-card/40 overflow-hidden print-card space-y-0">
-              <div className="p-4 border-b border-border/40 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="rounded-xl border border-line/60 bg-panel/40 overflow-hidden print-card space-y-0">
+              <div className="p-4 border-b border-line/40 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-purple-400" />
+                  <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-tone-purple" />
                     <span>Complete Experiment Audit Matrix</span>
                   </h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">
+                  <p className="text-xs text-muted mt-0.5">
                     Historical record of all chaos experiments executed against project containers.
                   </p>
                 </div>
@@ -663,20 +663,20 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
                 {/* FILTERS */}
                 <div className="flex flex-wrap items-center gap-2 no-print">
                   <div className="relative">
-                    <Search className="w-3 h-3 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Search className="w-3 h-3 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted" />
                     <input
                       type="text"
                       placeholder="Search container/target..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-7 pr-2.5 py-1 text-xs rounded-lg border border-border/60 bg-background/50 text-foreground w-40 focus:outline-none focus:ring-1 focus:ring-primary"
+                      className="pl-7 pr-2.5 py-1 text-xs rounded-lg border border-line/60 bg-canvas/50 text-ink w-40 focus:outline-none focus:ring-1 focus:ring-primary"
                     />
                   </div>
 
                   <select
                     value={strategyFilter}
                     onChange={(e) => setStrategyFilter(e.target.value)}
-                    className="py-1 px-2.5 text-xs rounded-lg border border-border/60 bg-background/50 text-foreground focus:outline-none"
+                    className="py-1 px-2.5 text-xs rounded-lg border border-line/60 bg-canvas/50 text-ink focus:outline-none"
                   >
                     <option value="all">All Strategies</option>
                     <option value="container_stop">container_stop</option>
@@ -690,7 +690,7 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
                   <select
                     value={outcomeFilter}
                     onChange={(e) => setOutcomeFilter(e.target.value)}
-                    className="py-1 px-2.5 text-xs rounded-lg border border-border/60 bg-background/50 text-foreground focus:outline-none"
+                    className="py-1 px-2.5 text-xs rounded-lg border border-line/60 bg-canvas/50 text-ink focus:outline-none"
                   >
                     <option value="all">All Outcomes</option>
                     <option value="validated">Validated</option>
@@ -702,7 +702,7 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
 
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left print-table">
-                  <thead className="bg-muted/40 text-muted-foreground font-mono uppercase text-[10px] border-b border-border/40">
+                  <thead className="bg-inset/40 text-muted font-mono uppercase text-[10px] border-b border-line/40">
                     <tr>
                       <th className="py-3 px-4">ID</th>
                       <th className="py-3 px-4">Fault Strategy</th>
@@ -717,34 +717,34 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
                   <tbody className="divide-y divide-border/30 font-mono">
                     {filteredMatrix.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-6 text-center text-muted-foreground font-sans">
+                        <td colSpan={8} className="py-6 text-center text-muted font-sans">
                           No chaos experiments matched your filter criteria.
                         </td>
                       </tr>
                     ) : (
                       filteredMatrix.map((item) => (
-                        <tr key={item.id} className="hover:bg-muted/20">
-                          <td className="py-3 px-4 font-bold text-foreground">#{item.id}</td>
+                        <tr key={item.id} className="hover:bg-inset/20">
+                          <td className="py-3 px-4 font-bold text-ink">#{item.id}</td>
                           <td className="py-3 px-4 capitalize font-sans">{item.fault_type.replace(/_/g, ' ')}</td>
-                          <td className="py-3 px-4 text-foreground/90">{item.target}</td>
+                          <td className="py-3 px-4 text-ink/90">{item.target}</td>
                           <td className="py-3 px-4">
                             <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] uppercase font-bold ${
-                              item.outcome === 'VALIDATED' ? 'bg-emerald-500/10 text-emerald-400' :
-                              item.outcome === 'PARTIALLY VALIDATED' ? 'bg-amber-500/10 text-amber-400' :
-                              item.outcome === 'VIOLATED' ? 'bg-rose-500/10 text-rose-400' : 'bg-muted text-muted-foreground'
+                              item.outcome === 'VALIDATED' ? 'bg-emerald-500/10 text-tone-emerald' :
+                              item.outcome === 'PARTIALLY VALIDATED' ? 'bg-amber-500/10 text-tone-amber' :
+                              item.outcome === 'VIOLATED' ? 'bg-rose-500/10 text-tone-rose' : 'bg-inset text-muted'
                             }`}>
                               {item.outcome}
                             </span>
                           </td>
                           <td className="py-3 px-4">{item.recovery_time}</td>
-                          <td className="py-3 px-4 text-muted-foreground">{item.rto_target}</td>
-                          <td className="py-3 px-4 font-sans text-muted-foreground max-w-xs truncate" title={item.key_finding}>
+                          <td className="py-3 px-4 text-muted">{item.rto_target}</td>
+                          <td className="py-3 px-4 font-sans text-muted max-w-xs truncate" title={item.key_finding}>
                             {item.key_finding}
                           </td>
                           <td className="py-3 px-4 text-right no-print">
                             <Link
                               to={getExperimentReportUrl(item.id)}
-                              className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
+                              className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
                             >
                               <span>View Report</span>
                               <ArrowUpRight className="w-3 h-3" />
@@ -759,11 +759,11 @@ ${data.overview_matrix.map(m => `| #${m.id} | ${m.fault_type} | ${m.target} | ${
             </div>
 
             {/* FOOTER */}
-            <div className="pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground no-print">
+            <div className="pt-6 border-t border-line/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted no-print">
               <span>Noir Chaos Engineering SRE Audit System</span>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="hover:text-foreground transition-colors"
+                className="hover:text-ink transition-colors"
               >
                 Back to Top ↑
               </button>

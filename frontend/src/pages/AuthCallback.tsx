@@ -104,9 +104,9 @@ export default function AuthCallback() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="relative z-[110] max-w-md w-full p-8 mx-6 rounded-[2rem] bg-white/5 backdrop-blur-3xl border border-white/10 text-center flex flex-col items-center gap-4"
+          className="relative z-[110] max-w-md w-full p-8 mx-6 rounded-[2rem] bg-white/5 backdrop-blur-3xl border border-line text-center flex flex-col items-center gap-4"
         >
-          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono w-full">
+          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-tone-red text-xs font-mono w-full">
             {error}
           </div>
           <motion.button

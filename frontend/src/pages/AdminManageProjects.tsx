@@ -366,8 +366,8 @@ export default function AdminManageProjects() {
         ==================================================================== */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Manage Projects</h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#c4b5fd]/15 text-[#e9d5ff] border border-[#c4b5fd]/30">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Manage Projects</h1>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#c4b5fd]/15 text-accent border border-line">
               {projects.length}
             </span>
           </div>
@@ -375,19 +375,19 @@ export default function AdminManageProjects() {
           <div className="flex items-center gap-3 w-full md:w-auto flex-wrap">
             {/* Search Input */}
             <div className="relative flex-1 md:w-64">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#d8b4fe]/60 pointer-events-none" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search projects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-8 py-2 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-white text-xs sm:text-sm font-medium placeholder-[#e9d5ff]/40 focus:outline-none focus:border-[#c4b5fd] focus:ring-1 focus:ring-[#c4b5fd]/30 backdrop-blur-sm transition-all"
+                className="w-full pl-10 pr-8 py-2 rounded-full border border-line bg-panel/80 text-ink text-xs sm:text-sm font-medium placeholder-muted focus:outline-none focus:border-[#c4b5fd] focus:ring-1 focus:ring-[#c4b5fd]/30 backdrop-blur-sm transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#e9d5ff]/50 hover:text-white cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -399,7 +399,7 @@ export default function AdminManageProjects() {
               aria-label="Filter projects by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-[#e9d5ff] text-xs font-medium focus:outline-none focus:border-[#c4b5fd] backdrop-blur-sm cursor-pointer"
+              className="px-3.5 py-2 rounded-full border border-line bg-panel/80 text-accent text-xs font-medium focus:outline-none focus:border-[#c4b5fd] backdrop-blur-sm cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active</option>
@@ -413,7 +413,7 @@ export default function AdminManageProjects() {
                 aria-label="Filter projects by runtime"
                 value={runtimeFilter}
                 onChange={(e) => setRuntimeFilter(e.target.value)}
-                className="px-3.5 py-2 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-[#e9d5ff] text-xs font-medium focus:outline-none focus:border-[#c4b5fd] backdrop-blur-sm cursor-pointer"
+                className="px-3.5 py-2 rounded-full border border-line bg-panel/80 text-accent text-xs font-medium focus:outline-none focus:border-[#c4b5fd] backdrop-blur-sm cursor-pointer"
               >
                 <option value="all">All Runtimes</option>
                 {availableRuntimes.map(lang => (
@@ -427,7 +427,7 @@ export default function AdminManageProjects() {
               type="button"
               onClick={() => setSortAsc(!sortAsc)}
               title={sortAsc ? 'Ascending' : 'Descending'}
-              className="p-2 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-[#e9d5ff]/70 hover:text-white hover:border-[#c4b5fd] transition-all cursor-pointer"
+              className="p-2 rounded-full border border-line bg-panel/80 text-muted hover:text-ink hover:border-[#c4b5fd] transition-all cursor-pointer"
             >
               <ArrowUpDown className="w-4 h-4" />
             </button>
@@ -438,9 +438,9 @@ export default function AdminManageProjects() {
               onClick={fetchProjects}
               disabled={isLoading}
               title="Refresh project list"
-              className="p-2 rounded-full border border-[#c4b5fd]/25 bg-[#120f1e]/80 text-[#e9d5ff]/70 hover:text-white hover:border-[#c4b5fd] transition-all cursor-pointer disabled:opacity-50"
+              className="p-2 rounded-full border border-line bg-panel/80 text-muted hover:text-ink hover:border-[#c4b5fd] transition-all cursor-pointer disabled:opacity-50"
             >
-              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-[#c4b5fd]' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-accent' : ''}`} />
             </button>
 
             {/* New Project Button */}
@@ -462,16 +462,16 @@ export default function AdminManageProjects() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono flex items-center justify-between"
+              className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-tone-emerald text-xs font-mono flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-tone-emerald shrink-0" />
                 <span>{successToast}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSuccessToast(null)}
-                className="text-emerald-400 hover:text-emerald-200"
+                className="text-tone-emerald hover:text-tone-emerald"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -481,15 +481,15 @@ export default function AdminManageProjects() {
 
         {/* ERROR STATE BANNER */}
         {fetchError && (
-          <div className="p-3 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono flex items-center justify-between">
+          <div className="p-3 rounded-md bg-rose-500/10 border border-rose-500/30 text-tone-rose text-xs font-mono flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-tone-rose shrink-0" />
               <span>{fetchError}</span>
             </div>
             <button
               type="button"
               onClick={fetchProjects}
-              className="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 underline"
+              className="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/30 text-tone-rose underline"
             >
               Retry
             </button>
@@ -501,17 +501,17 @@ export default function AdminManageProjects() {
         {/* ===================================================================
             PROJECTS TABLE (MATCHING OTHER ADMIN PAGES)
         ==================================================================== */}
-        <div className="bg-[#0c0a16]/90 border border-[#c4b5fd]/20 rounded-2xl p-1 backdrop-blur-md shadow-xl overflow-hidden">
+        <div className="bg-panel/90 border border-line rounded-2xl p-1 backdrop-blur-md shadow-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#c4b5fd]/15">
-                  <th className="px-5 py-3.5 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Project</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Runtime & Stack</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Status</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Tests & Chaos</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider">Last Activity</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-[#d8b4fe]/60 uppercase tracking-wider text-right">Actions</th>
+                <tr className="border-b border-line">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-muted uppercase tracking-wider">Project</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold text-muted uppercase tracking-wider">Runtime & Stack</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold text-muted uppercase tracking-wider">Status</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold text-muted uppercase tracking-wider">Tests & Chaos</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold text-muted uppercase tracking-wider">Last Activity</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold text-muted uppercase tracking-wider text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#c4b5fd]/10">
@@ -528,10 +528,10 @@ export default function AdminManageProjects() {
                   ))
                 ) : paginatedProjects.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-12 text-center text-[#e9d5ff]/40 font-mono text-sm">
-                      <Layers className="w-8 h-8 text-[#c4b5fd]/30 mx-auto mb-2" />
-                      <p className="font-semibold text-stone-200">No project workspaces found</p>
-                      <p className="text-xs text-[#e9d5ff]/50 mt-1">
+                    <td colSpan={6} className="px-6 py-12 text-center text-muted font-mono text-sm">
+                      <Layers className="w-8 h-8 text-muted mx-auto mb-2" />
+                      <p className="font-semibold text-ink">No project workspaces found</p>
+                      <p className="text-xs text-muted mt-1">
                         {searchQuery || statusFilter !== 'all' || runtimeFilter !== 'all'
                           ? 'Try clearing or adjusting your search filters.'
                           : 'No projects registered on the platform yet.'}
@@ -553,29 +553,29 @@ export default function AdminManageProjects() {
                       {/* Project Identity */}
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-[#c4b5fd]/15 border border-[#c4b5fd]/30 flex items-center justify-center text-[#c4b5fd] shrink-0 group-hover:bg-[#c4b5fd]/25 transition-colors">
+                          <div className="w-9 h-9 rounded-xl bg-[#c4b5fd]/15 border border-line flex items-center justify-center text-accent shrink-0 group-hover:bg-[#c4b5fd]/25 transition-colors">
                             <Boxes className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
-                            <div className="font-semibold text-white text-sm group-hover:text-[#c4b5fd] transition-colors truncate flex items-center gap-1.5">
+                            <div className="font-semibold text-ink text-sm group-hover:text-accent transition-colors truncate flex items-center gap-1.5">
                               <span>{p.title}</span>
-                              <span className="text-[11px] text-[#e9d5ff]/40 font-mono font-normal">#{p.id}</span>
+                              <span className="text-[11px] text-muted font-mono font-normal">#{p.id}</span>
                             </div>
                             <div className="flex items-center gap-2 mt-0.5">
                               <button
                                 type="button"
                                 onClick={(e) => handleCopyCode(e, p.connection_code, p.id)}
                                 title="Copy connection code"
-                                className="inline-flex items-center gap-1 text-[11px] font-mono text-[#c4b5fd]/80 hover:text-white bg-[#c4b5fd]/10 hover:bg-[#c4b5fd]/20 px-1.5 py-0.5 rounded border border-[#c4b5fd]/20 transition-colors"
+                                className="inline-flex items-center gap-1 text-[11px] font-mono text-muted hover:text-ink bg-[#c4b5fd]/10 hover:bg-[#c4b5fd]/20 px-1.5 py-0.5 rounded border border-line transition-colors"
                               >
                                 <span>{p.connection_code}</span>
                                 {copiedCodeId === p.id ? (
-                                  <Check className="w-3 h-3 text-emerald-400" />
+                                  <Check className="w-3 h-3 text-tone-emerald" />
                                 ) : (
                                   <Copy className="w-3 h-3 opacity-60" />
                                 )}
                               </button>
-                              <span className="text-[11px] text-[#e9d5ff]/40 font-mono">
+                              <span className="text-[11px] text-muted font-mono">
                                 by {p.owner?.username || 'admin'}
                               </span>
                             </div>
@@ -585,14 +585,14 @@ export default function AdminManageProjects() {
 
                       {/* Runtime & Stack */}
                       <td className="px-5 py-3.5 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5 text-xs text-stone-200 font-medium">
-                          <Cpu className="w-3.5 h-3.5 text-[#c4b5fd]" />
+                        <div className="flex items-center gap-1.5 text-xs text-ink font-medium">
+                          <Cpu className="w-3.5 h-3.5 text-accent" />
                           <span>{frameworkLang}</span>
                           {frameworkName !== 'Generic' && (
-                            <span className="text-stone-400 font-mono text-[11px]">({frameworkName})</span>
+                            <span className="text-muted font-mono text-[11px]">({frameworkName})</span>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#e9d5ff]/40 font-mono capitalize mt-0.5">
+                        <div className="text-[11px] text-muted font-mono capitalize mt-0.5">
                           {p.architecture} • {containersCount > 0 ? `${containersCount} container(s)` : (p.profile?.operating_system || 'Host')}
                         </div>
                       </td>
@@ -601,10 +601,10 @@ export default function AdminManageProjects() {
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
                           p.status === 'active'
-                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                            ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/30'
                             : p.status === 'completed'
-                            ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'
-                            : 'bg-zinc-500/10 text-zinc-300 border-zinc-500/30'
+                            ? 'bg-cyan-500/10 text-tone-cyan border-cyan-500/30'
+                            : 'bg-zinc-500/10 text-secondary border-zinc-500/30'
                         }`}>
                           <div className={`w-1.5 h-1.5 rounded-full ${
                             p.status === 'active' ? 'bg-emerald-400' : p.status === 'completed' ? 'bg-cyan-400' : 'bg-zinc-400'
@@ -616,12 +616,12 @@ export default function AdminManageProjects() {
                       {/* Tests & Chaos Telemetry */}
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#c4b5fd]/10 text-[#d8b4fe] border border-[#c4b5fd]/20 text-xs font-mono" title="Test Runs">
-                            <Activity className="w-3 h-3 text-[#c4b5fd]" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#c4b5fd]/10 text-accent border border-line text-xs font-mono" title="Test Runs">
+                            <Activity className="w-3 h-3 text-accent" />
                             <span>{p.tests_count || 0} tests</span>
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20 text-xs font-mono" title="Chaos Experiments">
-                            <Zap className="w-3 h-3 text-purple-400" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-purple-500/10 text-tone-purple border border-purple-500/20 text-xs font-mono" title="Chaos Experiments">
+                            <Zap className="w-3 h-3 text-tone-purple" />
                             <span>{p.experiments_count || 0} chaos</span>
                           </span>
                         </div>
@@ -629,10 +629,10 @@ export default function AdminManageProjects() {
 
                       {/* Last Activity */}
                       <td className="px-5 py-3.5 whitespace-nowrap">
-                        <div className="text-xs text-stone-300 font-mono">
+                        <div className="text-xs text-secondary font-mono">
                           {formatLastUpdated(p.updated_at || p.created_at)}
                         </div>
-                        <div className="text-[11px] text-[#e9d5ff]/40 font-mono mt-0.5">
+                        <div className="text-[11px] text-muted font-mono mt-0.5">
                           Created {new Date(p.created_at).toLocaleDateString()}
                         </div>
                       </td>
@@ -643,7 +643,7 @@ export default function AdminManageProjects() {
                           <button
                             type="button"
                             onClick={() => navigate(`/admin/projects/${p.id}`)}
-                            className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-[#c4b5fd] cursor-pointer"
+                            className="p-2 hover:bg-white/10 rounded-full transition-colors text-secondary hover:text-accent cursor-pointer"
                             title="View Project Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -651,7 +651,7 @@ export default function AdminManageProjects() {
                           <button
                             type="button"
                             onClick={(e) => handleOpenEdit(e, p)}
-                            className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-[#c4b5fd] cursor-pointer"
+                            className="p-2 hover:bg-white/10 rounded-full transition-colors text-secondary hover:text-accent cursor-pointer"
                             title="Edit Project"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -659,7 +659,7 @@ export default function AdminManageProjects() {
                           <button
                             type="button"
                             onClick={(e) => handleOpenDelete(e, p)}
-                            className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-rose-400 cursor-pointer"
+                            className="p-2 hover:bg-white/10 rounded-full transition-colors text-secondary hover:text-tone-rose cursor-pointer"
                             title="Delete Project"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -674,8 +674,8 @@ export default function AdminManageProjects() {
           </table>
 
             {/* PAGINATION (MATCHING OTHER ADMIN PAGES) */}
-            <div className="flex flex-col sm:flex-row items-center justify-between px-5 py-3.5 border-t border-[#c4b5fd]/15 gap-4">
-              <div className="text-xs text-[#e9d5ff]/50 font-mono">
+            <div className="flex flex-col sm:flex-row items-center justify-between px-5 py-3.5 border-t border-line gap-4">
+              <div className="text-xs text-muted font-mono">
                 Showing {filteredProjects.length === 0 ? 0 : (currentPage - 1) * pageSize + 1} to {Math.min(currentPage * pageSize, filteredProjects.length)} of {filteredProjects.length} projects
               </div>
               {totalPages > 1 && (
@@ -683,7 +683,7 @@ export default function AdminManageProjects() {
                   <button
                     disabled={currentPage === 1}
                     onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                    className="px-3 py-1 rounded-lg border border-[#c4b5fd]/20 text-xs font-medium text-[#e9d5ff]/75 bg-[#120f1e]/80 hover:bg-[#c4b5fd]/15 hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="px-3 py-1 rounded-lg border border-line text-xs font-medium text-muted bg-panel/80 hover:bg-[#c4b5fd]/15 hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Previous
                   </button>
@@ -694,7 +694,7 @@ export default function AdminManageProjects() {
                       className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-medium transition-colors cursor-pointer ${
                         p === currentPage
                           ? 'bg-[#c4b5fd] text-[#0a0812] font-semibold shadow-[0_0_12px_rgba(196,181,253,0.3)]'
-                          : 'text-[#e9d5ff]/70 hover:bg-[#c4b5fd]/15 hover:text-white'
+                          : 'text-muted hover:bg-[#c4b5fd]/15 hover:text-ink'
                       }`}
                     >
                       {p}
@@ -703,7 +703,7 @@ export default function AdminManageProjects() {
                   <button
                     disabled={currentPage === totalPages}
                     onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                    className="px-3 py-1 rounded-lg border border-[#c4b5fd]/20 text-xs font-medium text-[#e9d5ff]/75 bg-[#120f1e]/80 hover:bg-[#c4b5fd]/15 hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="px-3 py-1 rounded-lg border border-line text-xs font-medium text-muted bg-panel/80 hover:bg-[#c4b5fd]/15 hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Next
                   </button>
@@ -730,48 +730,48 @@ export default function AdminManageProjects() {
       >
         {modalMode === 'delete' ? (
           <div className="space-y-4 font-mono text-xs">
-            <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 space-y-2">
-              <div className="flex items-center gap-2 font-bold text-rose-400">
+            <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-tone-rose space-y-2">
+              <div className="flex items-center gap-2 font-bold text-tone-rose">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>Destructive Operation</span>
               </div>
               <p className="leading-relaxed">
-                Are you sure you want to permanently delete project <strong className="text-white">"{currentProject?.title}"</strong>?
+                Are you sure you want to permanently delete project <strong className="text-ink">"{currentProject?.title}"</strong>?
               </p>
-              <p className="text-[11px] text-rose-400/80 leading-relaxed font-sans">
+              <p className="text-[11px] text-tone-rose leading-relaxed font-sans">
                 This will delete the project record and cascade-delete all associated test execution runs, chaos injection histories, telemetry events, and report benchmarks from the database. This action cannot be undone.
               </p>
             </div>
 
-            <div className="p-2.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] space-y-1 text-zinc-400">
+            <div className="p-2.5 rounded bg-panel border border-line text-[11px] space-y-1 text-muted">
               <div className="flex justify-between">
                 <span>Project ID:</span>
-                <span className="text-zinc-200 font-semibold">#{currentProject?.id}</span>
+                <span className="text-ink font-semibold">#{currentProject?.id}</span>
               </div>
               <div className="flex justify-between">
                 <span>Connection Code:</span>
-                <span className="text-purple-300 font-semibold">{currentProject?.connection_code}</span>
+                <span className="text-tone-purple font-semibold">{currentProject?.connection_code}</span>
               </div>
               <div className="flex justify-between">
                 <span>Recorded Tests / Experiments:</span>
-                <span className="text-zinc-200">
+                <span className="text-ink">
                   {currentProject?.tests_count || 0} tests • {currentProject?.experiments_count || 0} experiments
                 </span>
               </div>
             </div>
 
             {actionError && (
-              <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+              <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-tone-rose text-xs">
                 {actionError}
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+            <div className="flex justify-end gap-2 pt-3 border-t border-line">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 disabled={isActionLoading}
-                className="h-8 px-3 rounded bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs transition-colors cursor-pointer"
+                className="h-8 px-3 rounded bg-panel border border-line hover:bg-inset text-secondary text-xs transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -799,8 +799,8 @@ export default function AdminManageProjects() {
           <form onSubmit={handleFormSubmit} className="space-y-3 font-mono text-xs">
             {/* Title Field */}
             <div className="space-y-1">
-              <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
-                Project Title <span className="text-rose-400">*</span>
+              <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
+                Project Title <span className="text-tone-rose">*</span>
               </label>
               <input
                 type="text"
@@ -809,14 +809,14 @@ export default function AdminManageProjects() {
                 placeholder="e.g. DormCare App"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-purple-500 text-xs"
+                className="w-full px-3 py-1.5 rounded-md bg-panel border border-line text-ink placeholder-muted focus:outline-none focus:border-purple-500 text-xs"
               />
             </div>
 
             {/* Description Field */}
             <div className="space-y-1">
-              <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
-                Description <span className="text-rose-400">*</span>
+              <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
+                Description <span className="text-tone-rose">*</span>
               </label>
               <textarea
                 required
@@ -824,20 +824,20 @@ export default function AdminManageProjects() {
                 placeholder="Brief engineering summary of the service or system..."
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-purple-500 text-xs resize-none"
+                className="w-full px-3 py-1.5 rounded-md bg-panel border border-line text-ink placeholder-muted focus:outline-none focus:border-purple-500 text-xs resize-none"
               />
             </div>
 
             {/* Architecture & Visibility Grid */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
-                  Architecture <span className="text-rose-400">*</span>
+                <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
+                  Architecture <span className="text-tone-rose">*</span>
                 </label>
                 <select
                   value={formData.architecture}
                   onChange={(e) => setFormData({ ...formData, architecture: e.target.value })}
-                  className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                  className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
                 >
                   <option value="monolith">Monolith</option>
                   <option value="microservice">Microservice</option>
@@ -845,13 +845,13 @@ export default function AdminManageProjects() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+                <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                   Visibility
                 </label>
                 <select
                   value={formData.visibility}
                   onChange={(e) => setFormData({ ...formData, visibility: e.target.value })}
-                  className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                  className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
                 >
                   <option value="private">Private</option>
                   <option value="public">Public</option>
@@ -862,13 +862,13 @@ export default function AdminManageProjects() {
             {/* Analysis Mode & Status Grid */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+                <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                   Analysis Mode
                 </label>
                 <select
                   value={formData.analysis_mode}
                   onChange={(e) => setFormData({ ...formData, analysis_mode: e.target.value })}
-                  className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                  className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
                 >
                   <option value="manual">Manual</option>
                   <option value="scheduled">Scheduled</option>
@@ -876,13 +876,13 @@ export default function AdminManageProjects() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] text-zinc-400 font-semibold uppercase tracking-wider block">
+                <label className="text-[11px] text-muted font-semibold uppercase tracking-wider block">
                   Status
                 </label>
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                  className="w-full h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
+                  className="w-full h-8 px-2.5 rounded-md bg-panel border border-line text-ink focus:outline-none focus:border-purple-500 text-xs cursor-pointer"
                 >
                   <option value="active">Active</option>
                   <option value="completed">Completed</option>
@@ -892,18 +892,18 @@ export default function AdminManageProjects() {
             </div>
 
             {actionError && (
-              <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-400" />
+              <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-tone-rose text-xs flex items-center gap-2">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 text-tone-rose" />
                 <span>{actionError}</span>
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+            <div className="flex justify-end gap-2 pt-3 border-t border-line">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 disabled={isActionLoading}
-                className="h-8 px-3 rounded bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs transition-colors cursor-pointer"
+                className="h-8 px-3 rounded bg-panel border border-line hover:bg-inset text-secondary text-xs transition-colors cursor-pointer"
               >
                 Cancel
               </button>

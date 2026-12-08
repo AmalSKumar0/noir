@@ -184,20 +184,20 @@ export default function UserProjects() {
       <div className="space-y-3.5">
         
         {/* Compact Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-              <Link to="/dashboard" className="hover:text-zinc-300">Noir</Link>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-300">Developer Console</span>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-400">Workspaces</span>
+            <div className="flex items-center gap-2 text-[11px] font-mono text-muted">
+              <Link to="/dashboard" className="hover:text-secondary">Noir</Link>
+              <span className="text-muted">/</span>
+              <span className="text-secondary">Developer Console</span>
+              <span className="text-muted">/</span>
+              <span className="text-muted">Workspaces</span>
             </div>
             <div className="flex items-center gap-2.5 mt-0.5">
-              <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
+              <h1 className="text-xl font-semibold tracking-tight text-ink">
                 Registered Workspaces
               </h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-800 text-zinc-400">
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-inset text-muted">
                 {projects.length} nodes
               </span>
             </div>
@@ -206,13 +206,13 @@ export default function UserProjects() {
           <div className="flex items-center gap-2">
             {/* Search Input */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
               <input 
                 type="text" 
                 placeholder="Filter workspaces..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 pl-8 pr-3 text-xs bg-zinc-900/90 border border-zinc-800 rounded-md text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 w-48 sm:w-60 transition-all"
+                className="h-8 pl-8 pr-3 text-xs bg-panel/90 border border-line rounded-md text-ink placeholder-muted focus:outline-none focus:border-zinc-600 w-48 sm:w-60 transition-all"
               />
             </div>
 
@@ -234,21 +234,21 @@ export default function UserProjects() {
             Array(3).fill(0).map((_, i) => (
               <div 
                 key={`skeleton-${i}`} 
-                className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 flex flex-col h-[160px]"
+                className="bg-panel border border-line rounded-lg p-3.5 flex flex-col h-[160px]"
               >
-                <Skeleton className="w-1/2 h-5 mb-2 bg-zinc-800/40" />
-                <Skeleton className="w-3/4 h-3.5 mb-4 bg-zinc-800/30" />
-                <div className="mt-auto flex justify-between items-center pt-2 border-t border-zinc-800/60">
-                  <Skeleton className="w-1/3 h-4 bg-zinc-800/40" />
-                  <Skeleton className="w-12 h-6 rounded bg-zinc-800/40" />
+                <Skeleton className="w-1/2 h-5 mb-2 bg-inset/40" />
+                <Skeleton className="w-3/4 h-3.5 mb-4 bg-inset/30" />
+                <div className="mt-auto flex justify-between items-center pt-2 border-t border-line">
+                  <Skeleton className="w-1/3 h-4 bg-inset/40" />
+                  <Skeleton className="w-12 h-6 rounded bg-inset/40" />
                 </div>
               </div>
             ))
           ) : filteredProjects.length === 0 ? (
-            <div className="col-span-full py-12 flex flex-col items-center justify-center text-center bg-[#0D0F17] border border-zinc-800/80 border-dashed rounded-lg p-6">
-              <Folder className="w-8 h-8 text-zinc-600 mb-2" />
-              <h3 className="text-sm font-semibold text-zinc-300">No workspaces found</h3>
-              <p className="text-xs text-zinc-500 mt-1 max-w-[280px]">
+            <div className="col-span-full py-12 flex flex-col items-center justify-center text-center bg-panel border border-line border-dashed rounded-lg p-6">
+              <Folder className="w-8 h-8 text-muted mb-2" />
+              <h3 className="text-sm font-semibold text-secondary">No workspaces found</h3>
+              <p className="text-xs text-muted mt-1 max-w-[280px]">
                 {searchQuery ? "No workspaces match your query filter." : "Register your first workspace node to route live telemetry."}
               </p>
               {!searchQuery && (
@@ -265,47 +265,47 @@ export default function UserProjects() {
               return (
                 <div 
                   key={project.id} 
-                  className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 flex flex-col justify-between hover:border-zinc-700 transition-colors group"
+                  className="bg-panel border border-line rounded-lg p-3.5 flex flex-col justify-between hover:border-line transition-colors group"
                 >
                   <div>
                     {/* Top Row: Title + Status */}
                     <div className="flex items-start justify-between gap-2 mb-1.5">
                       <Link 
                         to={`/dashboard/projects/${project.id}`}
-                        className="font-semibold text-sm text-zinc-200 group-hover:text-violet-300 transition-colors flex items-center gap-1 truncate"
+                        className="font-semibold text-sm text-ink group-hover:text-tone-violet transition-colors flex items-center gap-1 truncate"
                       >
                         <span className="truncate">{project.name}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-violet-400 shrink-0" />
+                        <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-tone-violet shrink-0" />
                       </Link>
 
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 rounded shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-tone-emerald bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.2 rounded shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         <span>Active</span>
                       </span>
                     </div>
 
                     {/* Metadata strip */}
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-500 mb-3">
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-muted mb-3">
                       <span>ID: {project.id}</span>
                       <span>•</span>
                       <span>{project.environments || 1} Env</span>
                       <span>•</span>
-                      <span className="text-zinc-400">Docker Synced</span>
+                      <span className="text-muted">Docker Synced</span>
                     </div>
 
                     {/* Connection Code box */}
                     {project.connectionCode && (
-                      <div className="bg-zinc-900/90 border border-zinc-800/80 rounded px-2 py-1 flex items-center justify-between text-[11px] font-mono text-zinc-300">
-                        <span className="text-zinc-500 select-none">CODE:</span>
-                        <span className="text-zinc-200 font-semibold">{project.connectionCode}</span>
+                      <div className="bg-panel/90 border border-line rounded px-2 py-1 flex items-center justify-between text-[11px] font-mono text-secondary">
+                        <span className="text-muted select-none">CODE:</span>
+                        <span className="text-ink font-semibold">{project.connectionCode}</span>
                         <button
                           type="button"
                           onClick={() => copyConnectionCode(project.connectionCode!, project.id)}
-                          className="text-zinc-400 hover:text-white p-0.5 transition-colors cursor-pointer"
+                          className="text-muted hover:text-ink p-0.5 transition-colors cursor-pointer"
                           title="Copy connection code"
                         >
                           {copiedCodeId === project.id ? (
-                            <Check className="w-3 h-3 text-emerald-400" />
+                            <Check className="w-3 h-3 text-tone-emerald" />
                           ) : (
                             <Copy className="w-3 h-3" />
                           )}
@@ -315,22 +315,22 @@ export default function UserProjects() {
                   </div>
 
                   {/* Card Bottom: Last Sync & Actions */}
-                  <div className="mt-3 pt-2.5 border-t border-zinc-800/60 flex items-center justify-between text-xs">
-                    <span className="text-[11px] font-mono text-zinc-500">
+                  <div className="mt-3 pt-2.5 border-t border-line flex items-center justify-between text-xs">
+                    <span className="text-[11px] font-mono text-muted">
                       Sync: {project.lastUpdated || 'Just now'}
                     </span>
 
                     <div className="flex items-center gap-1.5">
                       <Link
                         to={`/dashboard/projects/${project.id}`}
-                        className="h-6 px-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-medium inline-flex items-center gap-1 transition-colors"
+                        className="h-6 px-2 rounded bg-inset hover:bg-zinc-700 text-ink text-[11px] font-medium inline-flex items-center gap-1 transition-colors"
                       >
                         Inspect
                       </Link>
                       <button
                         type="button"
                         onClick={() => handleDeleteProject(project.id)}
-                        className="h-6 w-6 rounded bg-zinc-800/40 hover:bg-rose-500/20 hover:text-rose-400 text-zinc-400 flex items-center justify-center transition-colors cursor-pointer"
+                        className="h-6 w-6 rounded bg-inset/40 hover:bg-rose-500/20 hover:text-tone-rose text-muted flex items-center justify-center transition-colors cursor-pointer"
                         title="Delete Workspace"
                       >
                         <Trash2 className="w-3 h-3" />
@@ -352,41 +352,41 @@ export default function UserProjects() {
         title="Register Telemetry Node"
       >
         <form onSubmit={handleCreateProject} className="space-y-3.5">
-          <div className="flex items-center gap-2 text-zinc-300">
-            <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+          <div className="flex items-center gap-2 text-secondary">
+            <Sparkles className="w-3.5 h-3.5 text-tone-violet" />
             <span className="text-xs uppercase font-mono tracking-wider font-semibold">New Monitored Node</span>
           </div>
 
           {error && (
-            <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono">
+            <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/20 text-tone-rose text-xs font-mono">
               {error}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-              Workspace Title <span className="text-rose-400">*</span>
+            <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+              Workspace Title <span className="text-tone-rose">*</span>
             </label>
             <input
               type="text"
               placeholder="e.g. DormCare Microservices"
               value={newProjectTitle}
               onChange={(e) => setNewProjectTitle(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-2 px-3 text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors"
+              className="w-full bg-panel border border-line rounded-md py-2 px-3 text-xs font-mono text-ink placeholder-muted focus:outline-none focus:border-zinc-600 transition-colors"
               required
               disabled={isCreating}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-              Description <span className="text-rose-400">*</span>
+            <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+              Description <span className="text-tone-rose">*</span>
             </label>
             <textarea
               placeholder="e.g. Core microservices cluster fault injection monitoring"
               value={newProjectDesc}
               onChange={(e) => setNewProjectDesc(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-2 px-3 text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors h-14 resize-none"
+              className="w-full bg-panel border border-line rounded-md py-2 px-3 text-xs font-mono text-ink placeholder-muted focus:outline-none focus:border-zinc-600 transition-colors h-14 resize-none"
               required
               disabled={isCreating}
             />
@@ -394,13 +394,13 @@ export default function UserProjects() {
 
           <div className="grid grid-cols-3 gap-2.5">
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-                Architecture <span className="text-rose-400">*</span>
+              <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+                Architecture <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectArch}
                 onChange={(e) => setNewProjectArch(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-panel border border-line rounded-md py-1.5 px-2 text-xs font-mono text-ink focus:outline-none focus:border-zinc-600 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -410,13 +410,13 @@ export default function UserProjects() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-                Visibility <span className="text-rose-400">*</span>
+              <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+                Visibility <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectVis}
                 onChange={(e) => setNewProjectVis(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-panel border border-line rounded-md py-1.5 px-2 text-xs font-mono text-ink focus:outline-none focus:border-zinc-600 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -426,13 +426,13 @@ export default function UserProjects() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-                Analysis <span className="text-rose-400">*</span>
+              <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+                Analysis <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectAnalysisMode}
                 onChange={(e) => setNewProjectAnalysisMode(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-panel border border-line rounded-md py-1.5 px-2 text-xs font-mono text-ink focus:outline-none focus:border-zinc-600 transition-colors"
                 required
                 disabled={isCreating}
               >
@@ -442,7 +442,7 @@ export default function UserProjects() {
             </div>
           </div>
 
-          <div className="flex gap-2.5 pt-2 border-t border-zinc-800/80 mt-3">
+          <div className="flex gap-2.5 pt-2 border-t border-line mt-3">
             <button
               type="submit"
               disabled={isCreating}
@@ -460,7 +460,7 @@ export default function UserProjects() {
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="h-8 px-4 rounded-md border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 text-xs font-medium transition-colors cursor-pointer"
+              className="h-8 px-4 rounded-md border border-line text-muted hover:text-ink hover:border-line text-xs font-medium transition-colors cursor-pointer"
             >
               Cancel
             </button>

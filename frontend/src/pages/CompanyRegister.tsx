@@ -277,7 +277,7 @@ export default function CompanyRegister() {
       title={
         <>
           Empower your enterprise with <br />
-          <span className="font-medium text-white drop-shadow-[0_0_30px_rgba(139,92,246,0.15)]">autonomous resilience.</span>
+          <span className="font-medium text-ink drop-shadow-[0_0_30px_rgba(139,92,246,0.15)]">autonomous resilience.</span>
         </>
       }
       description="Connect your developers, monitor system cascades, and automate fault detection with the industry standard chaos engineering platform."
@@ -286,27 +286,27 @@ export default function CompanyRegister() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-        className="relative w-full max-w-[500px] p-6 md:p-10 rounded-[2rem] bg-white/5 backdrop-blur-3xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex flex-col"
+        className="relative w-full max-w-[500px] p-6 md:p-10 rounded-[2rem] bg-panel backdrop-blur-3xl border border-line shadow-lg shadow-black/10 flex flex-col"
       >
         <div className="flex flex-col mb-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-violet-400 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full flex items-center gap-1.5">
-              <ShieldCheck className="w-3 h-3 text-violet-400" />
+            <span className="text-[10px] font-mono uppercase tracking-widest text-tone-violet bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+              <ShieldCheck className="w-3 h-3 text-tone-violet" />
               Company Verification
             </span>
-            <span className="text-xs font-mono text-stone-500">Step {currentStep} of 2</span>
+            <span className="text-xs font-mono text-muted">Step {currentStep} of 2</span>
           </div>
 
-          <h2 className="text-xl font-medium tracking-tight text-white mb-1">
+          <h2 className="text-xl font-medium tracking-tight text-ink mb-1">
             {currentStep === 1 ? 'Admin Account' : 'Company Identification'}
           </h2>
-          <p className="text-stone-400 text-xs font-mono tracking-wide">
+          <p className="text-muted text-xs font-mono tracking-wide">
             {currentStep === 1 ? 'Set up the primary administrative credentials' : 'Legal identity and business verification documents'}
           </p>
         </div>
 
         {/* Progress bar */}
-        <div className="w-full bg-stone-800/80 h-1 rounded-full mb-6 overflow-hidden">
+        <div className="w-full bg-inset/80 h-1 rounded-full mb-6 overflow-hidden">
           <motion.div 
             className="h-full bg-gradient-to-r from-violet-500 to-indigo-500"
             initial={{ width: '50%' }}
@@ -320,9 +320,9 @@ export default function CompanyRegister() {
           <motion.div 
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono flex items-center gap-2.5"
+            className="mb-6 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-tone-red text-xs font-mono flex items-center gap-2.5"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-tone-red" />
             <span>{error}</span>
           </motion.div>
         )}
@@ -353,12 +353,12 @@ export default function CompanyRegister() {
                       }}
                       onBlur={() => setTouchedStep1((prev) => ({ ...prev, firstName: true }))}
                       required
-                      className={`w-full bg-stone-900/80 border rounded-full py-2.5 px-4 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                      className={`w-full bg-panel/80 border rounded-full py-2.5 px-4 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                         touchedStep1.firstName && firstName
                           ? firstNameVal.isValid
                             ? 'border-emerald-500/50 bg-emerald-950/10'
                             : 'border-red-500/50 bg-red-950/10'
-                          : 'border-white/10 focus:border-violet-500/50'
+                          : 'border-line focus:border-violet-500/50'
                       }`}
                     />
                   </div>
@@ -376,12 +376,12 @@ export default function CompanyRegister() {
                       }}
                       onBlur={() => setTouchedStep1((prev) => ({ ...prev, lastName: true }))}
                       required
-                      className={`w-full bg-stone-900/80 border rounded-full py-2.5 px-4 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                      className={`w-full bg-panel/80 border rounded-full py-2.5 px-4 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                         touchedStep1.lastName && lastName
                           ? lastNameVal.isValid
                             ? 'border-emerald-500/50 bg-emerald-950/10'
                             : 'border-red-500/50 bg-red-950/10'
-                          : 'border-white/10 focus:border-violet-500/50'
+                          : 'border-line focus:border-violet-500/50'
                       }`}
                     />
                   </div>
@@ -391,7 +391,7 @@ export default function CompanyRegister() {
               {/* WORK EMAIL */}
               <div className="flex flex-col gap-1">
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                   <input
                     type="email"
                     placeholder="Work Email (e.g. alex@company.com)"
@@ -402,33 +402,33 @@ export default function CompanyRegister() {
                     }}
                     onBlur={() => setTouchedStep1((prev) => ({ ...prev, email: true }))}
                     required
-                    className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-9 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                    className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-9 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                       touchedStep1.email && email
                         ? emailVal.isValid
                           ? 'border-emerald-500/50 bg-emerald-950/10'
                           : 'border-red-500/50 bg-red-950/10'
-                        : 'border-white/10 focus:border-violet-500/50'
+                        : 'border-line focus:border-violet-500/50'
                     }`}
                   />
                   {touchedStep1.email && email && (
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
                       {emailVal.isValid ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-red-400" />
+                        <XCircle className="w-3.5 h-3.5 text-tone-red" />
                       )}
                     </div>
                   )}
                 </div>
                 {touchedStep1.email && !emailVal.isValid && email && (
-                  <span className="text-[10px] font-mono text-red-400 pl-3">{emailVal.error}</span>
+                  <span className="text-[10px] font-mono text-tone-red pl-3">{emailVal.error}</span>
                 )}
               </div>
 
               {/* PASSWORD */}
               <div className="flex flex-col gap-1">
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                   <input
                     type={showPassword ? "text" : "password"}
                     placeholder="Password (min 8 chars)"
@@ -439,26 +439,26 @@ export default function CompanyRegister() {
                     }}
                     onBlur={() => setTouchedStep1((prev) => ({ ...prev, password: true }))}
                     required
-                    className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-16 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                    className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-16 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                       touchedStep1.password && password
                         ? passwordVal.isValid
                           ? 'border-emerald-500/50 bg-emerald-950/10'
                           : 'border-red-500/50 bg-red-950/10'
-                        : 'border-white/10 focus:border-violet-500/50'
+                        : 'border-line focus:border-violet-500/50'
                     }`}
                   />
                   <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                     {touchedStep1.password && password && (
                       passwordVal.isValid ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-red-400" />
+                        <XCircle className="w-3.5 h-3.5 text-tone-red" />
                       )
                     )}
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="text-stone-500 hover:text-white transition-colors"
+                      className="text-muted hover:text-ink transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -466,26 +466,26 @@ export default function CompanyRegister() {
                 </div>
                 {touchedStep1.password && password && (
                   <div className="px-3 flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-stone-400">
+                    <span className="text-muted">
                       Strength:{' '}
-                      <span className={passwordVal.strength === 'strong' ? 'text-emerald-400' : passwordVal.strength === 'medium' ? 'text-amber-400' : 'text-red-400'}>
+                      <span className={passwordVal.strength === 'strong' ? 'text-tone-emerald' : passwordVal.strength === 'medium' ? 'text-tone-amber' : 'text-tone-red'}>
                         {passwordVal.strength.toUpperCase()}
                       </span>
                     </span>
-                    <span className={passwordVal.hasMinLength ? 'text-emerald-400' : 'text-stone-500'}>
+                    <span className={passwordVal.hasMinLength ? 'text-tone-emerald' : 'text-muted'}>
                       {password.length}/8+ chars
                     </span>
                   </div>
                 )}
                 {touchedStep1.password && !passwordVal.isValid && password && (
-                  <span className="text-[10px] font-mono text-red-400 pl-3">{passwordVal.error}</span>
+                  <span className="text-[10px] font-mono text-tone-red pl-3">{passwordVal.error}</span>
                 )}
               </div>
 
               {/* CONFIRM PASSWORD */}
               <div className="flex flex-col gap-1">
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                   <input
                     type={showConfirmPassword ? "text" : "password"}
                     placeholder="Confirm Password"
@@ -496,42 +496,42 @@ export default function CompanyRegister() {
                     }}
                     onBlur={() => setTouchedStep1((prev) => ({ ...prev, confirmPassword: true }))}
                     required
-                    className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-16 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                    className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-16 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                       touchedStep1.confirmPassword && confirmPassword
                         ? confirmVal.isValid
                           ? 'border-emerald-500/50 bg-emerald-950/10'
                           : 'border-red-500/50 bg-red-950/10'
-                        : 'border-white/10 focus:border-violet-500/50'
+                        : 'border-line focus:border-violet-500/50'
                     }`}
                   />
                   <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                     {touchedStep1.confirmPassword && confirmPassword && (
                       confirmVal.isValid ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-red-400" />
+                        <XCircle className="w-3.5 h-3.5 text-tone-red" />
                       )
                     )}
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="text-stone-500 hover:text-white transition-colors"
+                      className="text-muted hover:text-ink transition-colors"
                     >
                       {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
                 {touchedStep1.confirmPassword && confirmPassword && (
-                  <span className={`text-[10px] font-mono pl-3 ${confirmVal.isValid ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <span className={`text-[10px] font-mono pl-3 ${confirmVal.isValid ? 'text-tone-emerald' : 'text-tone-red'}`}>
                     {confirmVal.isValid ? '✓ Passwords match' : confirmVal.error}
                   </span>
                 )}
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-stone-400 text-xs font-mono">
+                <span className="text-muted text-xs font-mono">
                   Already registered?{' '}
-                  <Link to="/login" className="text-violet-400 hover:text-violet-300 font-semibold underline transition-colors">
+                  <Link to="/login" className="text-tone-violet hover:text-tone-violet font-semibold underline transition-colors">
                     Sign in
                   </Link>
                 </span>
@@ -561,21 +561,21 @@ export default function CompanyRegister() {
               className="flex flex-col gap-3.5"
             >
               {/* LOGO UPLOAD */}
-              <div className="flex items-center gap-3 bg-stone-900/60 p-2.5 rounded-2xl border border-white/10">
+              <div className="flex items-center gap-3 bg-panel/60 p-2.5 rounded-2xl border border-line">
                 {logo ? (
-                  <img src={logo} alt="Company Logo Preview" className="w-10 h-10 rounded-xl object-cover border border-white/20" />
+                  <img src={logo} alt="Company Logo Preview" className="w-10 h-10 rounded-xl object-cover border border-line" />
                 ) : (
-                  <div className="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 text-xs font-mono">
+                  <div className="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-tone-violet text-xs font-mono">
                     Logo
                   </div>
                 )}
                 <div className="flex-1 flex flex-col gap-1">
-                  <label className="text-[11px] font-mono text-stone-400">Company Logo (Optional)</label>
+                  <label className="text-[11px] font-mono text-muted">Company Logo (Optional)</label>
                   <input
                     type="file"
                     accept="image/*"
                     onChange={handleLogoUpload}
-                    className="text-[11px] text-stone-400 file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-mono file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer"
+                    className="text-[11px] text-muted file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-mono file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer"
                   />
                 </div>
               </div>
@@ -583,7 +583,7 @@ export default function CompanyRegister() {
               {/* COMPANY NAME */}
               <div className="flex flex-col gap-1">
                 <div className="relative">
-                  <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                  <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                   <input
                     type="text"
                     placeholder="Company Legal Name *"
@@ -594,33 +594,33 @@ export default function CompanyRegister() {
                     }}
                     onBlur={() => setTouchedStep2((prev) => ({ ...prev, companyName: true }))}
                     required
-                    className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-9 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                    className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-9 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                       touchedStep2.companyName && companyName
                         ? companyNameVal.isValid
                           ? 'border-emerald-500/50 bg-emerald-950/10'
                           : 'border-red-500/50 bg-red-950/10'
-                        : 'border-white/10 focus:border-violet-500/50'
+                        : 'border-line focus:border-violet-500/50'
                     }`}
                   />
                   {touchedStep2.companyName && companyName && (
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
                       {companyNameVal.isValid ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-red-400" />
+                        <XCircle className="w-3.5 h-3.5 text-tone-red" />
                       )}
                     </div>
                   )}
                 </div>
                 {touchedStep2.companyName && !companyNameVal.isValid && companyName && (
-                  <span className="text-[10px] font-mono text-red-400 pl-3">{companyNameVal.error}</span>
+                  <span className="text-[10px] font-mono text-tone-red pl-3">{companyNameVal.error}</span>
                 )}
               </div>
 
               {/* TAX ID / BUSINESS IDENTIFICATION (REQUIRED) */}
               <div className="flex flex-col gap-1">
                 <div className="relative">
-                  <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                  <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                   <input
                     type="text"
                     placeholder="Tax ID / Registration No. (e.g. EIN, GST, VAT, CIN) *"
@@ -631,52 +631,52 @@ export default function CompanyRegister() {
                     }}
                     onBlur={() => setTouchedStep2((prev) => ({ ...prev, taxId: true }))}
                     required
-                    className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-9 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                    className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-9 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                       touchedStep2.taxId && taxId
                         ? taxIdVal.isValid
                           ? 'border-emerald-500/50 bg-emerald-950/10'
                           : 'border-red-500/50 bg-red-950/10'
-                        : 'border-white/10 focus:border-violet-500/50'
+                        : 'border-line focus:border-violet-500/50'
                     }`}
                   />
                   {touchedStep2.taxId && taxId && (
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
                       {taxIdVal.isValid ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-red-400" />
+                        <XCircle className="w-3.5 h-3.5 text-tone-red" />
                       )}
                     </div>
                   )}
                 </div>
                 {touchedStep2.taxId && !taxIdVal.isValid && taxId ? (
-                  <span className="text-[10px] font-mono text-red-400 pl-3">{taxIdVal.error}</span>
+                  <span className="text-[10px] font-mono text-tone-red pl-3">{taxIdVal.error}</span>
                 ) : (
-                  <span className="text-[10px] font-mono text-stone-500 pl-3">Official corporate identification used for verification</span>
+                  <span className="text-[10px] font-mono text-muted pl-3">Official corporate identification used for verification</span>
                 )}
               </div>
 
               {/* OWNERSHIP / INCORPORATION CERTIFICATE UPLOAD */}
-              <div className="bg-stone-900/60 p-3 rounded-2xl border border-white/10 flex flex-col gap-2">
+              <div className="bg-panel/60 p-3 rounded-2xl border border-line flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-mono text-stone-300 flex items-center gap-1.5">
-                    <UploadCloud className="w-3.5 h-3.5 text-violet-400" />
+                  <label className="text-[11px] font-mono text-secondary flex items-center gap-1.5">
+                    <UploadCloud className="w-3.5 h-3.5 text-tone-violet" />
                     <span>Business Ownership / Incorporation Certificate</span>
                   </label>
-                  <span className="text-[10px] font-mono text-stone-500">PDF, PNG, JPG (max 5MB)</span>
+                  <span className="text-[10px] font-mono text-muted">PDF, PNG, JPG (max 5MB)</span>
                 </div>
 
                 {ownershipCertificate ? (
                   <div className="flex items-center justify-between p-2 rounded-xl bg-violet-950/30 border border-violet-500/30 text-xs font-mono">
                     <div className="flex items-center gap-2 overflow-hidden">
-                      <FileCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-white truncate max-w-[200px]">{certificateFileName || 'certificate.pdf'}</span>
-                      <span className="text-stone-400 text-[10px]">{certificateFileSize}</span>
+                      <FileCheck className="w-4 h-4 text-tone-emerald shrink-0" />
+                      <span className="text-ink truncate max-w-[200px]">{certificateFileName || 'certificate.pdf'}</span>
+                      <span className="text-muted text-[10px]">{certificateFileSize}</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleRemoveCertificate}
-                      className="p-1 rounded-lg hover:bg-white/10 text-stone-400 hover:text-white transition-colors"
+                      className="p-1 rounded-lg hover:bg-white/10 text-muted hover:text-ink transition-colors"
                       title="Remove Certificate"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -688,23 +688,23 @@ export default function CompanyRegister() {
                       type="file"
                       accept=".pdf,image/png,image/jpeg,image/webp"
                       onChange={handleCertificateUpload}
-                      className="text-[11px] text-stone-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-mono file:bg-violet-600/30 file:border file:border-violet-500/40 file:text-violet-300 hover:file:bg-violet-600/50 cursor-pointer w-full"
+                      className="text-[11px] text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-mono file:bg-violet-600/30 file:border file:border-violet-500/40 file:text-tone-violet hover:file:bg-violet-600/50 cursor-pointer w-full"
                     />
                   </div>
                 )}
                 {certificateError && (
-                  <span className="text-[10px] font-mono text-red-400">{certificateError}</span>
+                  <span className="text-[10px] font-mono text-tone-red">{certificateError}</span>
                 )}
               </div>
 
               {/* INDUSTRY & COMPANY SIZE */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="relative">
-                  <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500 pointer-events-none" />
+                  <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted pointer-events-none" />
                   <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="w-full bg-stone-900/80 border border-white/10 rounded-full py-2.5 pl-8 pr-2 text-xs text-white focus:outline-none focus:border-violet-500/50 transition-all font-mono appearance-none"
+                    className="w-full bg-panel/80 border border-line rounded-full py-2.5 pl-8 pr-2 text-xs text-ink focus:outline-none focus:border-violet-500/50 transition-all font-mono appearance-none"
                   >
                     <option value="Technology & SaaS">Technology & SaaS</option>
                     <option value="FinTech & Banking">FinTech & Banking</option>
@@ -716,11 +716,11 @@ export default function CompanyRegister() {
                 </div>
 
                 <div className="relative">
-                  <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500 pointer-events-none" />
+                  <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted pointer-events-none" />
                   <select
                     value={companySize}
                     onChange={(e) => setCompanySize(e.target.value)}
-                    className="w-full bg-stone-900/80 border border-white/10 rounded-full py-2.5 pl-8 pr-2 text-xs text-white focus:outline-none focus:border-violet-500/50 transition-all font-mono appearance-none"
+                    className="w-full bg-panel/80 border border-line rounded-full py-2.5 pl-8 pr-2 text-xs text-ink focus:outline-none focus:border-violet-500/50 transition-all font-mono appearance-none"
                   >
                     <option value="1-10 employees">1-10 employees</option>
                     <option value="11-50 employees">11-50 employees</option>
@@ -735,7 +735,7 @@ export default function CompanyRegister() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1">
                   <div className="relative">
-                    <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                    <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                     <input
                       type="url"
                       placeholder="Website (https://...)"
@@ -744,10 +744,10 @@ export default function CompanyRegister() {
                         setWebsite(e.target.value);
                         setTouchedStep2((prev) => ({ ...prev, website: true }));
                       }}
-                      className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-3 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                      className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-3 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                         touchedStep2.website && website && !websiteVal.isValid
                           ? 'border-red-500/50 bg-red-950/10'
-                          : 'border-white/10 focus:border-violet-500/50'
+                          : 'border-line focus:border-violet-500/50'
                       }`}
                     />
                   </div>
@@ -755,7 +755,7 @@ export default function CompanyRegister() {
 
                 <div className="flex flex-col gap-1">
                   <div className="relative">
-                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500" />
+                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
                     <input
                       type="tel"
                       placeholder="Phone (+1...)"
@@ -764,10 +764,10 @@ export default function CompanyRegister() {
                         setPhoneNumber(e.target.value);
                         setTouchedStep2((prev) => ({ ...prev, phoneNumber: true }));
                       }}
-                      className={`w-full bg-stone-900/80 border rounded-full py-2.5 pl-10 pr-3 text-xs text-white placeholder-stone-500 focus:outline-none transition-all font-mono ${
+                      className={`w-full bg-panel/80 border rounded-full py-2.5 pl-10 pr-3 text-xs text-ink placeholder-muted focus:outline-none transition-all font-mono ${
                         touchedStep2.phoneNumber && phoneNumber && !phoneVal.isValid
                           ? 'border-red-500/50 bg-red-950/10'
-                          : 'border-white/10 focus:border-violet-500/50'
+                          : 'border-line focus:border-violet-500/50'
                       }`}
                     />
                   </div>
@@ -778,7 +778,7 @@ export default function CompanyRegister() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="text-stone-400 hover:text-white text-xs font-mono transition-colors flex items-center gap-1 cursor-pointer"
+                  className="text-muted hover:text-ink text-xs font-mono transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>

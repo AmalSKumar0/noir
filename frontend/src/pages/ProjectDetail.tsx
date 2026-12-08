@@ -191,24 +191,24 @@ export default function ProjectDetail() {
     <UserLayout>
       <div className="space-y-3.5 pb-12">
         {/* Navigation Breadcrumb Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-              <Link to="/dashboard" className="hover:text-zinc-300">Noir</Link>
-              <span className="text-zinc-600">/</span>
-              <Link to="/dashboard/projects" className="hover:text-zinc-300">Workspaces</Link>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-200 truncate max-w-[200px]">{project?.title || 'Node Details'}</span>
+            <div className="flex items-center gap-2 text-[11px] font-mono text-muted">
+              <Link to="/dashboard" className="hover:text-secondary">Noir</Link>
+              <span className="text-muted">/</span>
+              <Link to="/dashboard/projects" className="hover:text-secondary">Workspaces</Link>
+              <span className="text-muted">/</span>
+              <span className="text-ink truncate max-w-[200px]">{project?.title || 'Node Details'}</span>
             </div>
             <div className="flex items-center gap-2.5 mt-0.5">
-              <h1 className="text-xl font-semibold tracking-tight text-zinc-100 flex items-center gap-2">
+              <h1 className="text-xl font-semibold tracking-tight text-ink flex items-center gap-2">
                 <span>{project?.title || 'Workspace Overview'}</span>
               </h1>
               {project && (
                 <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono border ${
                   project.status === 'active'
-                    ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
-                    : 'bg-zinc-800/60 border-zinc-700 text-zinc-400'
+                    ? 'bg-emerald-500/10 border-emerald-500/20 text-tone-emerald'
+                    : 'bg-inset/60 border-line text-muted'
                 }`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${project.status === 'active' ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
                   <span>{project.status === 'active' ? 'Active' : project.status}</span>
@@ -221,34 +221,34 @@ export default function ProjectDetail() {
           {project && (
             <div className="flex items-center flex-wrap gap-2">
               {/* Connection Code Pill */}
-              <div className="h-8 px-2.5 rounded-md bg-zinc-900 border border-zinc-800 flex items-center gap-2 text-xs font-mono">
-                <span className="text-zinc-500 text-[10px] uppercase">Connection:</span>
-                <span className="text-zinc-200 font-semibold">{project.connection_code}</span>
+              <div className="h-8 px-2.5 rounded-md bg-panel border border-line flex items-center gap-2 text-xs font-mono">
+                <span className="text-muted text-[10px] uppercase">Connection:</span>
+                <span className="text-ink font-semibold">{project.connection_code}</span>
                 <button
                   type="button"
                   onClick={handleCopy}
                   title="Copy connection code"
-                  className="text-zinc-400 hover:text-white p-0.5 transition-colors cursor-pointer"
+                  className="text-muted hover:text-ink p-0.5 transition-colors cursor-pointer"
                 >
-                  {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {isCopied ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
 
               {/* Analytics Page Link */}
               <Link
                 to={`/dashboard/projects/${projectId}/analytics`}
-                className="h-8 px-3 rounded-md bg-zinc-900 border border-zinc-800 hover:bg-zinc-800/80 text-zinc-300 text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                className="h-8 px-3 rounded-md bg-panel border border-line hover:bg-inset/80 text-secondary text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
               >
-                <BarChart3 className="w-3.5 h-3.5 text-violet-400" />
+                <BarChart3 className="w-3.5 h-3.5 text-tone-violet" />
                 <span>Analytics ({testRuns.length})</span>
               </Link>
 
               {/* Resilience Reports Page Link */}
               <Link
                 to={`/dashboard/projects/${projectId}/reports`}
-                className="h-8 px-3 rounded-md bg-zinc-900 border border-zinc-800 hover:bg-zinc-800/80 text-zinc-300 text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                className="h-8 px-3 rounded-md bg-panel border border-line hover:bg-inset/80 text-secondary text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
               >
-                <Shield className="w-3.5 h-3.5 text-emerald-400" />
+                <Shield className="w-3.5 h-3.5 text-tone-emerald" />
                 <span>Resilience Reports</span>
               </Link>
 
@@ -267,14 +267,14 @@ export default function ProjectDetail() {
         {/* Loading State */}
         {isLoading ? (
           <div className="space-y-4">
-            <div className="h-10 w-full bg-zinc-900/60 rounded-md animate-pulse" />
-            <div className="h-64 w-full bg-zinc-900/60 rounded-lg animate-pulse" />
+            <div className="h-10 w-full bg-panel/60 rounded-md animate-pulse" />
+            <div className="h-64 w-full bg-panel/60 rounded-lg animate-pulse" />
           </div>
         ) : error || !project ? (
-          <div className="py-12 text-center bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-6">
+          <div className="py-12 text-center bg-panel border border-line rounded-lg p-6">
             <Activity className="w-8 h-8 text-rose-500/60 mx-auto mb-2" />
-            <h3 className="text-sm font-semibold text-zinc-200">Failed to load workspace</h3>
-            <p className="text-xs text-zinc-500 mt-1 max-w-[320px] mx-auto font-mono">
+            <h3 className="text-sm font-semibold text-ink">Failed to load workspace</h3>
+            <p className="text-xs text-muted mt-1 max-w-[320px] mx-auto font-mono">
               {error || 'The requested project could not be found or retrieved.'}
             </p>
           </div>
@@ -282,17 +282,17 @@ export default function ProjectDetail() {
           <div className="space-y-3.5">
             
             {/* Sub-Navigation Tab Strip */}
-            <div className="flex items-center gap-1 border-b border-zinc-800/80 pb-2 text-xs font-medium">
+            <div className="flex items-center gap-1 border-b border-line pb-2 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setActiveTab('monitoring')}
                 className={`h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'monitoring'
-                    ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                    ? 'bg-inset text-ink font-semibold shadow-sm'
+                    : 'text-muted hover:text-ink hover:bg-inset/50'
                 }`}
               >
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                <Activity className="w-3.5 h-3.5 text-tone-emerald" />
                 <span>Live Telemetry</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-0.5" />
               </button>
@@ -302,14 +302,14 @@ export default function ProjectDetail() {
                 onClick={() => setActiveTab('specs')}
                 className={`h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'specs'
-                    ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                    ? 'bg-inset text-ink font-semibold shadow-sm'
+                    : 'text-muted hover:text-ink hover:bg-inset/50'
                 }`}
               >
-                <Cpu className="w-3.5 h-3.5 text-violet-400" />
+                <Cpu className="w-3.5 h-3.5 text-tone-violet" />
                 <span>Stack & Containers</span>
                 {project.profile?.docker_containers && project.profile.docker_containers.length > 0 && (
-                  <span className="px-1 py-0.2 rounded text-[10px] font-mono bg-zinc-900 text-zinc-400">
+                  <span className="px-1 py-0.2 rounded text-[10px] font-mono bg-panel text-muted">
                     {project.profile.docker_containers.length}
                   </span>
                 )}
@@ -320,19 +320,19 @@ export default function ProjectDetail() {
                 onClick={() => setActiveTab('faults')}
                 className={`h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'faults'
-                    ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                    ? 'bg-inset text-ink font-semibold shadow-sm'
+                    : 'text-muted hover:text-ink hover:bg-inset/50'
                 }`}
               >
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <Zap className="w-3.5 h-3.5 text-tone-amber" />
                 <span>Chaos Injection</span>
               </button>
 
               <Link
                 to={`/dashboard/projects/${projectId}/reports`}
-                className="h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50"
+                className="h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer text-muted hover:text-ink hover:bg-inset/50"
               >
-                <FileText className="w-3.5 h-3.5 text-cyan-400" />
+                <FileText className="w-3.5 h-3.5 text-tone-cyan" />
                 <span>Reports</span>
               </Link>
             </div>
@@ -347,67 +347,67 @@ export default function ProjectDetail() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   
                   {/* Card 1: Agent CLI Run */}
-                  <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 space-y-2">
-                    <h3 className="text-[11px] font-semibold font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                      <Terminal className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-3 space-y-2">
+                    <h3 className="text-[11px] font-semibold font-mono uppercase tracking-wider text-muted flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5 text-tone-violet" />
                       CLI Quick Run
                     </h3>
-                    <div className="bg-[#090A0F] border border-zinc-800/80 rounded p-2.5 font-mono text-[11px] text-zinc-300 space-y-1">
-                      <div className="text-zinc-500"># Connect workspace</div>
-                      <div className="text-zinc-200">noir connect {project.connection_code}</div>
-                      <div className="text-zinc-500 pt-1"># Stream telemetry</div>
-                      <div className="text-emerald-400">noir run</div>
+                    <div className="bg-panel border border-line rounded p-2.5 font-mono text-[11px] text-secondary space-y-1">
+                      <div className="text-muted"># Connect workspace</div>
+                      <div className="text-ink">noir connect {project.connection_code}</div>
+                      <div className="text-muted pt-1"># Stream telemetry</div>
+                      <div className="text-tone-emerald">noir run</div>
                     </div>
                   </div>
 
                   {/* Card 2: Scanned Runtime Stack */}
-                  <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 space-y-2">
-                    <h3 className="text-[11px] font-semibold font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                      <Cpu className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-3 space-y-2">
+                    <h3 className="text-[11px] font-semibold font-mono uppercase tracking-wider text-muted flex items-center gap-1.5">
+                      <Cpu className="w-3.5 h-3.5 text-tone-violet" />
                       Runtime Topology
                     </h3>
                     {project.profile ? (
                       <div className="space-y-1.5 font-mono text-[11px]">
-                        <div className="flex justify-between items-center text-zinc-400 border-b border-zinc-800/60 pb-1">
+                        <div className="flex justify-between items-center text-muted border-b border-line pb-1">
                           <span>Language</span>
-                          <span className="text-zinc-200">{project.profile.framework?.language || 'Python / Node'}</span>
+                          <span className="text-ink">{project.profile.framework?.language || 'Python / Node'}</span>
                         </div>
-                        <div className="flex justify-between items-center text-zinc-400 border-b border-zinc-800/60 pb-1">
+                        <div className="flex justify-between items-center text-muted border-b border-line pb-1">
                           <span>Framework</span>
-                          <span className="text-zinc-200">{project.profile.framework?.name || 'Django'}</span>
+                          <span className="text-ink">{project.profile.framework?.name || 'Django'}</span>
                         </div>
-                        <div className="flex justify-between items-center text-zinc-400">
+                        <div className="flex justify-between items-center text-muted">
                           <span>Containers</span>
-                          <span className="text-cyan-400 font-semibold">
+                          <span className="text-tone-cyan font-semibold">
                             {project.profile.docker_containers?.length || 0} active
                           </span>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-[11px] font-mono text-zinc-500 py-1">
-                        Run <code className="text-zinc-300">noir connect</code> to scan topology.
+                      <p className="text-[11px] font-mono text-muted py-1">
+                        Run <code className="text-secondary">noir connect</code> to scan topology.
                       </p>
                     )}
                   </div>
 
                   {/* Card 3: Specifications */}
-                  <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 space-y-2">
-                    <h3 className="text-[11px] font-semibold font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                      <Info className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-3 space-y-2">
+                    <h3 className="text-[11px] font-semibold font-mono uppercase tracking-wider text-muted flex items-center gap-1.5">
+                      <Info className="w-3.5 h-3.5 text-tone-violet" />
                       Node Parameters
                     </h3>
                     <div className="space-y-1.5 font-mono text-[11px]">
-                      <div className="flex justify-between items-center text-zinc-400 border-b border-zinc-800/60 pb-1">
+                      <div className="flex justify-between items-center text-muted border-b border-line pb-1">
                         <span>Architecture</span>
-                        <span className="text-zinc-200 uppercase">{project.architecture}</span>
+                        <span className="text-ink uppercase">{project.architecture}</span>
                       </div>
-                      <div className="flex justify-between items-center text-zinc-400 border-b border-zinc-800/60 pb-1">
+                      <div className="flex justify-between items-center text-muted border-b border-line pb-1">
                         <span>Visibility</span>
-                        <span className="text-zinc-200 uppercase">{project.visibility}</span>
+                        <span className="text-ink uppercase">{project.visibility}</span>
                       </div>
-                      <div className="flex justify-between items-center text-zinc-400">
+                      <div className="flex justify-between items-center text-muted">
                         <span>Analysis Mode</span>
-                        <span className="text-zinc-200 uppercase">{project.analysis_mode}</span>
+                        <span className="text-ink uppercase">{project.analysis_mode}</span>
                       </div>
                     </div>
                   </div>
@@ -424,14 +424,14 @@ export default function ProjectDetail() {
                 <div className="lg:col-span-8 space-y-3.5">
                   
                   {/* Runtime Stack Grid */}
-                  <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-zinc-800/80">
-                      <h2 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200 flex items-center gap-2">
-                        <Cpu className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-3.5 space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-line">
+                      <h2 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink flex items-center gap-2">
+                        <Cpu className="w-3.5 h-3.5 text-tone-violet" />
                         Scanned Runtime Environment
                       </h2>
                       {project.profile && (
-                        <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                        <span className="text-[10px] font-mono text-tone-emerald flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           PROFILE ACTIVE
                         </span>
@@ -440,49 +440,49 @@ export default function ProjectDetail() {
 
                     {project.profile ? (
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-[11px]">
-                        <div className="p-2.5 rounded bg-zinc-900/80 border border-zinc-800/80">
-                          <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Language</span>
-                          <span className="font-semibold text-zinc-200">{project.profile.framework?.language || 'Unknown'}</span>
+                        <div className="p-2.5 rounded bg-panel/80 border border-line">
+                          <span className="text-[10px] text-muted uppercase block mb-0.5">Language</span>
+                          <span className="font-semibold text-ink">{project.profile.framework?.language || 'Unknown'}</span>
                         </div>
-                        <div className="p-2.5 rounded bg-zinc-900/80 border border-zinc-800/80">
-                          <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Framework</span>
-                          <span className="font-semibold text-zinc-200">{project.profile.framework?.name || 'Vanilla'}</span>
+                        <div className="p-2.5 rounded bg-panel/80 border border-line">
+                          <span className="text-[10px] text-muted uppercase block mb-0.5">Framework</span>
+                          <span className="font-semibold text-ink">{project.profile.framework?.name || 'Vanilla'}</span>
                         </div>
-                        <div className="p-2.5 rounded bg-zinc-900/80 border border-zinc-800/80">
-                          <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Runtime Version</span>
-                          <span className="font-semibold text-zinc-200">{project.profile.runtime_version || '3.14'}</span>
+                        <div className="p-2.5 rounded bg-panel/80 border border-line">
+                          <span className="text-[10px] text-muted uppercase block mb-0.5">Runtime Version</span>
+                          <span className="font-semibold text-ink">{project.profile.runtime_version || '3.14'}</span>
                         </div>
-                        <div className="p-2.5 rounded bg-zinc-900/80 border border-zinc-800/80">
-                          <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Package Manager</span>
-                          <span className="font-semibold text-zinc-200 uppercase">{project.profile.package_manager || 'pip'}</span>
+                        <div className="p-2.5 rounded bg-panel/80 border border-line">
+                          <span className="text-[10px] text-muted uppercase block mb-0.5">Package Manager</span>
+                          <span className="font-semibold text-ink uppercase">{project.profile.package_manager || 'pip'}</span>
                         </div>
-                        <div className="p-2.5 rounded bg-zinc-900/80 border border-zinc-800/80">
-                          <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Operating System</span>
-                          <span className="font-semibold text-zinc-200">{project.profile.operating_system || 'Linux'}</span>
+                        <div className="p-2.5 rounded bg-panel/80 border border-line">
+                          <span className="text-[10px] text-muted uppercase block mb-0.5">Operating System</span>
+                          <span className="font-semibold text-ink">{project.profile.operating_system || 'Linux'}</span>
                         </div>
-                        <div className="p-2.5 rounded bg-zinc-900/80 border border-zinc-800/80">
-                          <span className="text-[10px] text-zinc-500 uppercase block mb-0.5">Detected At</span>
-                          <span className="text-zinc-400">{new Date(project.profile.detected_at).toLocaleDateString()}</span>
+                        <div className="p-2.5 rounded bg-panel/80 border border-line">
+                          <span className="text-[10px] text-muted uppercase block mb-0.5">Detected At</span>
+                          <span className="text-muted">{new Date(project.profile.detected_at).toLocaleDateString()}</span>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-xs text-zinc-500 font-mono py-2">
-                        No runtime profile scanned yet. Run <code className="text-zinc-300">noir connect</code> in your workspace.
+                      <p className="text-xs text-muted font-mono py-2">
+                        No runtime profile scanned yet. Run <code className="text-secondary">noir connect</code> in your workspace.
                       </p>
                     )}
                   </div>
 
                   {/* Docker Containers Table */}
-                  <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg overflow-hidden">
-                    <div className="p-3 px-4 border-b border-zinc-800/80 flex items-center justify-between bg-zinc-900/40">
+                  <div className="bg-panel border border-line rounded-lg overflow-hidden">
+                    <div className="p-3 px-4 border-b border-line flex items-center justify-between bg-panel/40">
                       <div className="flex items-center gap-2">
-                        <Boxes className="w-3.5 h-3.5 text-cyan-400" />
-                        <span className="text-xs font-semibold text-zinc-200">Discovered Docker Containers</span>
-                        <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-zinc-800 text-zinc-400">
+                        <Boxes className="w-3.5 h-3.5 text-tone-cyan" />
+                        <span className="text-xs font-semibold text-ink">Discovered Docker Containers</span>
+                        <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-inset text-muted">
                           {project.profile?.docker_containers?.length || 0}
                         </span>
                       </div>
-                      <span className="text-[11px] font-mono text-zinc-500">
+                      <span className="text-[11px] font-mono text-muted">
                         Targetable for Chaos Injections
                       </span>
                     </div>
@@ -490,7 +490,7 @@ export default function ProjectDetail() {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                          <tr className="border-b border-zinc-800/60 text-zinc-400 font-mono text-[11px] uppercase bg-zinc-900/20">
+                          <tr className="border-b border-line text-muted font-mono text-[11px] uppercase bg-panel/20">
                             <th className="py-2 px-3.5 font-medium">Container</th>
                             <th className="py-2 px-3 font-medium">Status</th>
                             <th className="py-2 px-3 font-medium">Service</th>
@@ -504,32 +504,32 @@ export default function ProjectDetail() {
                             project.profile.docker_containers.map((c, idx) => {
                               const isRunning = c.status?.toLowerCase() === 'running';
                               return (
-                                <tr key={c.id && c.id !== '-' ? c.id : `${c.name}-${idx}`} className="hover:bg-zinc-900/40 text-zinc-300">
-                                  <td className="py-2 px-3.5 font-semibold text-zinc-200">
+                                <tr key={c.id && c.id !== '-' ? c.id : `${c.name}-${idx}`} className="hover:bg-panel/40 text-secondary">
+                                  <td className="py-2 px-3.5 font-semibold text-ink">
                                     {c.name}
                                   </td>
                                   <td className="py-2 px-3">
                                     <span className="inline-flex items-center gap-1 text-[10px]">
                                       <span className={`w-1.5 h-1.5 rounded-full ${isRunning ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
-                                      <span className={isRunning ? 'text-emerald-400' : 'text-zinc-500'}>{c.status || 'unknown'}</span>
+                                      <span className={isRunning ? 'text-tone-emerald' : 'text-muted'}>{c.status || 'unknown'}</span>
                                     </span>
                                   </td>
-                                  <td className="py-2 px-3 text-zinc-400">
+                                  <td className="py-2 px-3 text-muted">
                                     {c.service || '-'}
                                   </td>
-                                  <td className="py-2 px-3 text-cyan-400 truncate max-w-[140px]">
+                                  <td className="py-2 px-3 text-tone-cyan truncate max-w-[140px]">
                                     {c.image || '-'}
                                   </td>
-                                  <td className="py-2 px-3 text-zinc-400 truncate max-w-[100px]">
+                                  <td className="py-2 px-3 text-muted truncate max-w-[100px]">
                                     {c.ports && c.ports.length > 0 ? c.ports.join(', ') : '-'}
                                   </td>
                                   <td className="py-2 px-3.5 text-right">
                                     <button
                                       type="button"
                                       onClick={() => setActiveTab('faults')}
-                                      className="h-6 px-2 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-300 hover:text-amber-200 text-[10px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                      className="h-6 px-2 rounded bg-inset hover:bg-zinc-700 text-tone-amber hover:text-tone-amber text-[10px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                     >
-                                      <Zap className="w-2.5 h-2.5 text-amber-400" />
+                                      <Zap className="w-2.5 h-2.5 text-tone-amber" />
                                       <span>Inject Fault</span>
                                     </button>
                                   </td>
@@ -538,10 +538,10 @@ export default function ProjectDetail() {
                             })
                           ) : (
                             <tr>
-                              <td colSpan={6} className="py-6 text-center text-zinc-500">
+                              <td colSpan={6} className="py-6 text-center text-muted">
                                 <p className="text-xs">No local containers detected.</p>
-                                <p className="text-[10px] text-zinc-600 mt-0.5">
-                                  Run <code className="text-zinc-400">noir fault listen</code> with Docker active to discover services.
+                                <p className="text-[10px] text-muted mt-0.5">
+                                  Run <code className="text-muted">noir fault listen</code> with Docker active to discover services.
                                 </p>
                               </td>
                             </tr>
@@ -555,35 +555,35 @@ export default function ProjectDetail() {
 
                 {/* Right (4 cols): Workspace Configuration Sidebar */}
                 <div className="lg:col-span-4 space-y-3.5">
-                  <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200 flex items-center gap-1.5 pb-2 border-b border-zinc-800/80">
-                      <Settings className="w-3.5 h-3.5 text-violet-400" />
+                  <div className="bg-panel border border-line rounded-lg p-3.5 space-y-3">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink flex items-center gap-1.5 pb-2 border-b border-line">
+                      <Settings className="w-3.5 h-3.5 text-tone-violet" />
                       Workspace Metadata
                     </h3>
 
                     <div className="space-y-2 font-mono text-[11px]">
                       <div>
-                        <span className="text-zinc-500 block text-[10px] uppercase">Deployment Type</span>
-                        <span className="text-zinc-200 font-semibold uppercase">{project.architecture}</span>
+                        <span className="text-muted block text-[10px] uppercase">Deployment Type</span>
+                        <span className="text-ink font-semibold uppercase">{project.architecture}</span>
                       </div>
                       <div>
-                        <span className="text-zinc-500 block text-[10px] uppercase">Visibility</span>
-                        <span className="text-zinc-200 font-semibold uppercase">{project.visibility}</span>
+                        <span className="text-muted block text-[10px] uppercase">Visibility</span>
+                        <span className="text-ink font-semibold uppercase">{project.visibility}</span>
                       </div>
                       <div>
-                        <span className="text-zinc-500 block text-[10px] uppercase">Analysis Routine</span>
-                        <span className="text-zinc-200 font-semibold uppercase">{project.analysis_mode}</span>
+                        <span className="text-muted block text-[10px] uppercase">Analysis Routine</span>
+                        <span className="text-ink font-semibold uppercase">{project.analysis_mode}</span>
                       </div>
                       <div>
-                        <span className="text-zinc-500 block text-[10px] uppercase">Owner</span>
-                        <span className="text-zinc-200 font-semibold">{project.owner?.username || 'engineer'}</span>
+                        <span className="text-muted block text-[10px] uppercase">Owner</span>
+                        <span className="text-ink font-semibold">{project.owner?.username || 'engineer'}</span>
                       </div>
-                      <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between text-zinc-400">
-                        <span className="text-zinc-500">Created:</span>
+                      <div className="pt-2 border-t border-line flex items-center justify-between text-muted">
+                        <span className="text-muted">Created:</span>
                         <span>{new Date(project.created_at).toLocaleDateString()}</span>
                       </div>
-                      <div className="flex items-center justify-between text-zinc-400">
-                        <span className="text-zinc-500">Last Sync:</span>
+                      <div className="flex items-center justify-between text-muted">
+                        <span className="text-muted">Last Sync:</span>
                         <span>{new Date(project.updated_at).toLocaleDateString()}</span>
                       </div>
                     </div>

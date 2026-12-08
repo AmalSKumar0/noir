@@ -457,15 +457,15 @@ export default function Dashboard() {
         {/* =========================================================================
             1. MINIMAL HEADER: Clean, Focused, Developer-Grade
            ========================================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight text-zinc-100 flex items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight text-ink flex items-center gap-2">
               <span>Overview</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-normal">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-inset text-muted font-normal">
                 User Workspace
               </span>
             </h1>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               Live telemetry, real agent daemon status, and automated test audits.
             </p>
           </div>
@@ -473,13 +473,13 @@ export default function Dashboard() {
           <div className="flex items-center gap-2">
             {/* Search Input */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
               <input
                 type="text"
                 placeholder="Filter projects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 pl-8 pr-3 text-xs bg-zinc-900 border border-zinc-800 rounded-md text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-700 w-44 sm:w-56 transition-all"
+                className="h-8 pl-8 pr-3 text-xs bg-panel border border-line rounded-md text-ink placeholder-muted focus:outline-none focus:border-line w-44 sm:w-56 transition-all"
               />
             </div>
 
@@ -499,14 +499,14 @@ export default function Dashboard() {
             2. PENDING INVITATIONS BANNER (Only when active)
            ========================================================================= */}
         {developerCompany ? (
-          <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg px-3.5 py-2 flex items-center justify-between gap-3 text-xs">
+          <div className="bg-panel border border-line rounded-lg px-3.5 py-2 flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2">
-              <Building2 className="w-3.5 h-3.5 text-violet-400" />
-              <span className="text-zinc-400 font-mono text-[11px]">Organization:</span>
-              <span className="font-semibold text-zinc-200">{developerCompany.company_name}</span>
-              <span className="text-emerald-400 font-mono text-[11px]">✓ Team Member</span>
+              <Building2 className="w-3.5 h-3.5 text-tone-violet" />
+              <span className="text-muted font-mono text-[11px]">Organization:</span>
+              <span className="font-semibold text-ink">{developerCompany.company_name}</span>
+              <span className="text-tone-emerald font-mono text-[11px]">✓ Team Member</span>
             </div>
-            <Link to="/organization" className="text-zinc-400 hover:text-zinc-200 font-mono text-[11px] flex items-center gap-1">
+            <Link to="/organization" className="text-muted hover:text-ink font-mono text-[11px] flex items-center gap-1">
               <span>Teams</span>
               <ChevronRight className="w-3 h-3" />
             </Link>
@@ -519,10 +519,10 @@ export default function Dashboard() {
                 className="bg-amber-950/20 border border-amber-600/30 rounded-lg px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
               >
                 <div className="flex items-center gap-2.5">
-                  <Building2 className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Building2 className="w-4 h-4 text-tone-amber shrink-0" />
                   <div>
-                    <span className="font-semibold text-zinc-200">Invitation from {req.company_name}</span>
-                    <span className="text-zinc-400 ml-2">"{req.message || 'Wants you to join their engineering team.'}"</span>
+                    <span className="font-semibold text-ink">Invitation from {req.company_name}</span>
+                    <span className="text-muted ml-2">"{req.message || 'Wants you to join their engineering team.'}"</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 self-end sm:self-auto">
@@ -536,7 +536,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={() => handleRespondCompanyRequest(req.id, 'reject')}
-                    className="h-7 px-2.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-[11px] font-medium transition-colors cursor-pointer"
+                    className="h-7 px-2.5 rounded bg-inset hover:bg-zinc-700 text-secondary text-[11px] font-medium transition-colors cursor-pointer"
                   >
                     Decline
                   </button>
@@ -552,64 +552,64 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           
           {/* Metric 1: Total Projects */}
-          <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex items-center justify-between">
+          <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Total Projects</span>
-              <div className="text-xl font-bold font-mono text-zinc-100 mt-0.5">
-                {isLoading ? <Skeleton className="h-6 w-12 bg-zinc-800/50" /> : projects.length}
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted">Total Projects</span>
+              <div className="text-xl font-bold font-mono text-ink mt-0.5">
+                {isLoading ? <Skeleton className="h-6 w-12 bg-inset/50" /> : projects.length}
               </div>
-              <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+              <p className="text-[10px] text-muted font-mono mt-0.5">
                 {projects.filter(p => p.connectionCode).length} paired with CLI
               </p>
             </div>
-            <div className="w-8 h-8 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center">
-              <Folder className="w-4 h-4 text-zinc-400" />
+            <div className="w-8 h-8 rounded-md bg-panel border border-line flex items-center justify-center">
+              <Folder className="w-4 h-4 text-muted" />
             </div>
           </div>
 
           {/* Metric 2: Real Daemon Cluster Status */}
-          <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex items-center justify-between">
+          <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Daemon Status</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted">Daemon Status</span>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className={`w-2 h-2 rounded-full ${activeDaemonsCount > 0 ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-600'}`} />
-                <span className={`text-sm font-semibold font-mono ${activeDaemonsCount > 0 ? 'text-emerald-400' : 'text-zinc-400'}`}>
+                <span className={`text-sm font-semibold font-mono ${activeDaemonsCount > 0 ? 'text-tone-emerald' : 'text-muted'}`}>
                   {activeDaemonsCount > 0 ? `${activeDaemonsCount} Active` : '0 Active (Standby)'}
                 </span>
               </div>
-              <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+              <p className="text-[10px] text-muted font-mono mt-0.5">
                 {activeDaemonsCount > 0 ? 'Listening for remote faults' : 'Run noir fault listen to connect'}
               </p>
             </div>
             <div className={`w-8 h-8 rounded-md border flex items-center justify-center ${
-              activeDaemonsCount > 0 ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-zinc-900 border-zinc-800 text-zinc-500'
+              activeDaemonsCount > 0 ? 'bg-emerald-500/10 border-emerald-500/20 text-tone-emerald' : 'bg-panel border-line text-muted'
             }`}>
               <Radio className={`w-4 h-4 ${activeDaemonsCount > 0 ? 'animate-pulse' : ''}`} />
             </div>
           </div>
 
           {/* Metric 3: Real Pipeline Test Audits */}
-          <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 px-3.5 flex items-center justify-between">
+          <div className="bg-panel border border-line rounded-lg p-3 px-3.5 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Test Executions</span>
-              <div className="text-xl font-bold font-mono text-zinc-100 mt-0.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted">Test Executions</span>
+              <div className="text-xl font-bold font-mono text-ink mt-0.5">
                 {testRuns.length > 0 ? (
                   <span>
-                    {testRuns.length} <span className="text-xs text-emerald-400 font-normal">({testPassRate}% Pass)</span>
+                    {testRuns.length} <span className="text-xs text-tone-emerald font-normal">({testPassRate}% Pass)</span>
                   </span>
                 ) : (
-                  <span className="text-sm font-mono text-zinc-400">0 Runs</span>
+                  <span className="text-sm font-mono text-muted">0 Runs</span>
                 )}
               </div>
-              <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+              <p className="text-[10px] text-muted font-mono mt-0.5">
                 {testRuns.length > 0 
                   ? `${passedTestRunsCount} passed, ${testRuns.length - passedTestRunsCount} failed`
                   : 'Execute tests via noir run'
                 }
               </p>
             </div>
-            <div className="w-8 h-8 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center">
-              <Shield className="w-4 h-4 text-violet-400" />
+            <div className="w-8 h-8 rounded-md bg-panel border border-line flex items-center justify-center">
+              <Shield className="w-4 h-4 text-tone-violet" />
             </div>
           </div>
 
@@ -618,20 +618,20 @@ export default function Dashboard() {
         {/* =========================================================================
             NOIR CLI AGENT (GO v2.0) QUICK DOWNLOAD STRIP
            ========================================================================= */}
-        <div className="bg-gradient-to-r from-violet-950/40 via-[#0D0F17] to-indigo-950/30 border border-violet-500/20 rounded-lg p-3 px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-lg">
+        <div className="bg-gradient-to-r from-violet-500/10 via-panel to-indigo-500/10 border border-violet-500/20 rounded-lg p-3 px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-lg">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-md bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 shrink-0">
+            <div className="w-8 h-8 rounded-md bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-tone-violet shrink-0">
               <Terminal className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-zinc-100">Noir CLI Agent</span>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="font-semibold text-ink">Noir CLI Agent</span>
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/10 text-tone-emerald border border-emerald-500/20">
                   v2.0 Go Native
                 </span>
-                <span className="text-[11px] text-zinc-500 hidden md:inline">Linux, Windows & macOS zero-dependency binaries</span>
+                <span className="text-[11px] text-muted hidden md:inline">Linux, Windows & macOS zero-dependency binaries</span>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
+              <p className="text-[11px] text-muted mt-0.5">
                 Install directly to stream live container telemetry, inject chaos faults, and automate test audits.
               </p>
             </div>
@@ -651,16 +651,16 @@ export default function Dashboard() {
         {/* =========================================================================
             4. CONNECTED PROJECTS TABLE: Accurate Statuses & 1-Click Code Copy
            ========================================================================= */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg overflow-hidden">
-          <div className="p-3 px-4 border-b border-zinc-800/80 flex items-center justify-between bg-zinc-900/40">
+        <div className="bg-panel border border-line rounded-lg overflow-hidden">
+          <div className="p-3 px-4 border-b border-line flex items-center justify-between bg-panel/40">
             <div className="flex items-center gap-2">
-              <Folder className="w-4 h-4 text-zinc-400" />
-              <span className="text-xs font-semibold text-zinc-200">Connected Projects</span>
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-zinc-800 text-zinc-400">
+              <Folder className="w-4 h-4 text-muted" />
+              <span className="text-xs font-semibold text-ink">Connected Projects</span>
+              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-inset text-muted">
                 {filteredProjects.length}
               </span>
             </div>
-            <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
+            <span className="text-[11px] font-mono text-muted hidden sm:inline">
               Select project to inspect live feed
             </span>
           </div>
@@ -668,7 +668,7 @@ export default function Dashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-zinc-800/60 text-zinc-400 font-mono text-[11px] uppercase bg-zinc-900/20">
+                <tr className="border-b border-line text-muted font-mono text-[11px] uppercase bg-panel/20">
                   <th className="py-2.5 px-4 font-medium">Project Name</th>
                   <th className="py-2.5 px-3 font-medium">Daemon Status</th>
                   <th className="py-2.5 px-3 font-medium">Connection Code</th>
@@ -682,16 +682,16 @@ export default function Dashboard() {
                   [1, 2, 3].map((n) => (
                     <tr key={n}>
                       <td colSpan={6} className="p-3">
-                        <Skeleton className="h-6 w-full bg-zinc-800/40" />
+                        <Skeleton className="h-6 w-full bg-inset/40" />
                       </td>
                     </tr>
                   ))
                 ) : filteredProjects.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-zinc-500">
-                      <Folder className="w-8 h-8 text-zinc-600 mx-auto mb-2" />
-                      <p className="text-xs text-zinc-300 font-medium">No projects found</p>
-                      <p className="text-[11px] text-zinc-500 mt-0.5">
+                    <td colSpan={6} className="py-12 text-center text-muted">
+                      <Folder className="w-8 h-8 text-muted mx-auto mb-2" />
+                      <p className="text-xs text-secondary font-medium">No projects found</p>
+                      <p className="text-[11px] text-muted mt-0.5">
                         {searchQuery ? "No projects match your search query." : "Register your first project to start streaming telemetry."}
                       </p>
                       {!searchQuery && (
@@ -716,18 +716,18 @@ export default function Dashboard() {
                       <tr
                         key={prj.id}
                         onClick={() => setSelectedProjectId(prj.id)}
-                        className={`hover:bg-zinc-900/50 cursor-pointer transition-colors group text-zinc-300 ${
-                          isSelected ? 'bg-zinc-900/40 border-l-2 border-violet-500' : ''
+                        className={`hover:bg-panel/50 cursor-pointer transition-colors group text-secondary ${
+                          isSelected ? 'bg-panel/40 border-l-2 border-violet-500' : ''
                         }`}
                       >
                         {/* Name */}
                         <td className="py-2.5 px-4 font-medium">
                           <div className="flex items-center gap-2">
-                            <span className={`font-semibold transition-colors ${isSelected ? 'text-violet-300' : 'text-zinc-200 group-hover:text-violet-300'}`}>
+                            <span className={`font-semibold transition-colors ${isSelected ? 'text-tone-violet' : 'text-ink group-hover:text-tone-violet'}`}>
                               {prj.name}
                             </span>
                             {isSelected && (
-                              <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                              <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-violet-500/20 text-tone-violet border border-violet-500/30">
                                 Monitored
                               </span>
                             )}
@@ -737,17 +737,17 @@ export default function Dashboard() {
                         {/* Daemon Status (Real) */}
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {isDaemon ? (
-                            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 font-medium">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-tone-emerald font-medium">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                               <span>Daemon Active</span>
                             </span>
                           ) : isStream ? (
-                            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400 font-medium">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-tone-cyan font-medium">
                               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                               <span>Streaming</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted">
                               <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
                               <span>Inactive (Idle)</span>
                             </span>
@@ -759,37 +759,37 @@ export default function Dashboard() {
                           {prj.connectionCode ? (
                             <div 
                               onClick={(e) => e.stopPropagation()} 
-                              className="inline-flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded text-zinc-300"
+                              className="inline-flex items-center gap-1.5 bg-panel border border-line px-2 py-0.5 rounded text-secondary"
                             >
                               <span>{prj.connectionCode}</span>
                               <button
                                 type="button"
                                 onClick={() => copyConnectionCode(prj.connectionCode!, prj.id)}
                                 title="Copy code"
-                                className="text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer"
+                                className="text-muted hover:text-ink transition-colors cursor-pointer"
                               >
                                 {copiedCodeId === prj.id ? (
-                                  <Check className="w-3 h-3 text-emerald-400" />
+                                  <Check className="w-3 h-3 text-tone-emerald" />
                                 ) : (
                                   <Copy className="w-3 h-3" />
                                 )}
                               </button>
                             </div>
                           ) : (
-                            <span className="text-zinc-600 font-mono text-[11px]">Unlinked</span>
+                            <span className="text-muted font-mono text-[11px]">Unlinked</span>
                           )}
                         </td>
 
                         {/* Topology / Containers */}
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-zinc-400 whitespace-nowrap">
+                        <td className="py-2.5 px-3 font-mono text-[11px] text-muted whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
-                            <Cpu className="w-3 h-3 text-zinc-500" />
+                            <Cpu className="w-3 h-3 text-muted" />
                             <span>Docker ({prj.containersCount || 0})</span>
                           </div>
                         </td>
 
                         {/* Last Sync */}
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-zinc-500 whitespace-nowrap">
+                        <td className="py-2.5 px-3 font-mono text-[11px] text-muted whitespace-nowrap">
                           {prj.lastUpdated || 'Just now'}
                         </td>
 
@@ -802,14 +802,14 @@ export default function Dashboard() {
                               className={`h-6 px-2 rounded text-[11px] font-mono transition-colors cursor-pointer ${
                                 isSelected 
                                   ? 'bg-violet-600 text-white font-medium' 
-                                  : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300'
+                                  : 'bg-inset hover:bg-zinc-700 text-secondary'
                               }`}
                             >
                               {isSelected ? 'Live Feed' : 'Select'}
                             </button>
                             <Link
                               to={`/dashboard/projects/${prj.id}`}
-                              className="h-6 px-2 rounded bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 text-[11px] font-medium inline-flex items-center gap-0.5 transition-colors"
+                              className="h-6 px-2 rounded bg-inset/80 hover:bg-zinc-700 text-secondary text-[11px] font-medium inline-flex items-center gap-0.5 transition-colors"
                               title="Open Project Workspace"
                             >
                               <span>Open</span>
@@ -829,12 +829,12 @@ export default function Dashboard() {
         {/* =========================================================================
             5. AGENT DAEMON LIVE FEED: ONLY REAL DATA (Inactive Daemon Warning if Idle)
            ========================================================================= */}
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3.5 space-y-2.5">
+        <div className="bg-panel border border-line rounded-lg p-3.5 space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 flex-wrap">
               <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-violet-400" />
-                <h2 className="text-xs font-semibold uppercase tracking-wider font-mono text-zinc-200">
+                <Terminal className="w-4 h-4 text-tone-violet" />
+                <h2 className="text-xs font-semibold uppercase tracking-wider font-mono text-ink">
                   Agent Daemon Live Feed
                 </h2>
               </div>
@@ -842,11 +842,11 @@ export default function Dashboard() {
               {/* Project selector dropdown */}
               {projects.length > 0 && (
                 <div className="flex items-center gap-1.5 ml-0 sm:ml-2">
-                  <span className="text-[10px] text-zinc-500 font-mono">Workspace:</span>
+                  <span className="text-[10px] text-muted font-mono">Workspace:</span>
                   <select
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="h-6 px-2 text-[11px] font-mono bg-zinc-900 border border-zinc-800 rounded text-zinc-200 focus:outline-none focus:border-zinc-700 cursor-pointer"
+                    className="h-6 px-2 text-[11px] font-mono bg-panel border border-line rounded text-ink focus:outline-none focus:border-line cursor-pointer"
                   >
                     {projects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -862,10 +862,10 @@ export default function Dashboard() {
               {/* Daemon Status Badge (Real) */}
               <span className={`flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded border transition-all ${
                 daemonStatus?.is_daemon_active
-                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 font-medium'
+                  ? 'bg-emerald-500/10 border-emerald-500/20 text-tone-emerald font-medium'
                   : daemonStatus?.is_streaming
-                  ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400 font-medium'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                  ? 'bg-cyan-500/10 border-cyan-500/20 text-tone-cyan font-medium'
+                  : 'bg-panel border-line text-muted'
               }`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${
                   daemonStatus?.is_daemon_active
@@ -882,7 +882,7 @@ export default function Dashboard() {
               </span>
 
               {/* WebSocket Status Indicator */}
-              <span className="text-[10px] font-mono text-zinc-500 hidden md:inline">
+              <span className="text-[10px] font-mono text-muted hidden md:inline">
                 {isWsConnected ? 'WS: CONNECTED' : 'WS: STANDBY'}
               </span>
 
@@ -891,17 +891,17 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={copyCliDaemonCommand}
-                  className="h-6 px-2 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-[10px] font-mono inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  className="h-6 px-2 rounded bg-panel hover:bg-inset border border-line text-secondary text-[10px] font-mono inline-flex items-center gap-1 transition-colors cursor-pointer"
                   title="Copy command to start daemon locally"
                 >
                   {copiedCliCommand ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3 h-3 text-tone-emerald" />
+                      <span className="text-tone-emerald">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3 text-zinc-500" />
+                      <Copy className="w-3 h-3 text-muted" />
                       <span>Copy CLI Daemon Command</span>
                     </>
                   )}
@@ -913,7 +913,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setLogs([])}
-                  className="text-[10px] font-mono text-zinc-400 hover:text-zinc-200 px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 rounded border border-zinc-800 transition-colors cursor-pointer"
+                  className="text-[10px] font-mono text-muted hover:text-ink px-2 py-0.5 bg-panel hover:bg-inset rounded border border-line transition-colors cursor-pointer"
                 >
                   Clear
                 </button>
@@ -924,52 +924,52 @@ export default function Dashboard() {
           {/* Terminal Screen (Real Logs / Inactive Daemon Status) */}
           <div 
             ref={terminalRef}
-            className="preserve-dark bg-[#090A0F] border border-zinc-800/80 rounded-md p-3.5 font-mono text-[11px] text-zinc-300 h-64 overflow-y-auto space-y-1 shadow-inner select-text"
+            className="preserve-dark bg-panel border border-line rounded-md p-3.5 font-mono text-[11px] text-secondary h-64 overflow-y-auto space-y-1 shadow-inner select-text"
           >
             {logs.length === 0 ? (
               daemonStatus?.is_active ? (
-                <div className="space-y-1 py-1 text-zinc-400">
-                  <div className="flex items-center gap-2 text-emerald-400">
-                    <span className="text-zinc-500 text-[10px] select-none">{currentTime}</span>
+                <div className="space-y-1 py-1 text-muted">
+                  <div className="flex items-center gap-2 text-tone-emerald">
+                    <span className="text-muted text-[10px] select-none">{currentTime}</span>
                     <span>[System] Daemon status: ACTIVE (CONNECTED)</span>
                   </div>
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-zinc-500 text-[10px] select-none">{currentTime}</span>
+                  <div className="flex items-center gap-2 text-secondary">
+                    <span className="text-muted text-[10px] select-none">{currentTime}</span>
                     <span>[System] Noir telemetry daemon is connected to '{selectedProject?.name}'. Awaiting process events...</span>
                   </div>
-                  <div className="flex items-center gap-2 text-zinc-500">
-                    <span className="text-zinc-500 text-[10px] select-none">{currentTime}</span>
+                  <div className="flex items-center gap-2 text-muted">
+                    <span className="text-muted text-[10px] select-none">{currentTime}</span>
                     <span>[System] Trigger tests with 'noir run' or manual chaos injections from the project view.</span>
                   </div>
                 </div>
               ) : (
                 /* EXPLICIT INACTIVE DAEMON LOG (Required by user prompt) */
-                <div className="space-y-1.5 py-1 text-zinc-400">
-                  <div className="flex items-center gap-2 text-amber-400 font-semibold">
-                    <span className="text-zinc-500 text-[10px] select-none">{currentTime}</span>
+                <div className="space-y-1.5 py-1 text-muted">
+                  <div className="flex items-center gap-2 text-tone-amber font-semibold">
+                    <span className="text-muted text-[10px] select-none">{currentTime}</span>
                     <span>[System] Daemon status: INACTIVE</span>
                   </div>
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-zinc-500 text-[10px] select-none">{currentTime}</span>
+                  <div className="flex items-center gap-2 text-secondary">
+                    <span className="text-muted text-[10px] select-none">{currentTime}</span>
                     <span>
                       [System] No active Noir daemon connected to project '{selectedProject?.name || 'Workspace'}' ({selectedProject?.connectionCode || 'UNLINKED'}).
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-zinc-400 pl-4 border-l border-zinc-800 my-1">
+                  <div className="flex items-center gap-2 text-muted pl-4 border-l border-line my-1">
                     <span>
                       To start daemon in this repository, run:
                       <br />
-                      <span className="text-emerald-400 font-mono font-medium">
+                      <span className="text-tone-emerald font-mono font-medium">
                         $ noir connect {selectedProject?.connectionCode || '<CONNECTION_CODE>'}
                       </span>
                       <br />
-                      <span className="text-emerald-400 font-mono font-medium">
+                      <span className="text-tone-emerald font-mono font-medium">
                         $ noir fault listen
                       </span>
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-zinc-500">
-                    <span className="text-zinc-500 text-[10px] select-none">{currentTime}</span>
+                  <div className="flex items-center gap-2 text-muted">
+                    <span className="text-muted text-[10px] select-none">{currentTime}</span>
                     <span>[System] Listening for incoming agent daemon heartbeat on WebSocket...</span>
                   </div>
                 </div>
@@ -977,11 +977,11 @@ export default function Dashboard() {
             ) : (
               /* REAL LOG STREAM */
               logs.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-2 hover:bg-zinc-900/60 p-0.5 rounded transition-colors">
-                  <span className="text-zinc-500 text-[10px] select-none min-w-[55px] font-mono shrink-0">
+                <div key={idx} className="flex items-start gap-2 hover:bg-panel/60 p-0.5 rounded transition-colors">
+                  <span className="text-muted text-[10px] select-none min-w-[55px] font-mono shrink-0">
                     {item.timestamp}
                   </span>
-                  <span className={item.stream === 'stderr' ? 'text-rose-400' : 'text-emerald-400'}>
+                  <span className={item.stream === 'stderr' ? 'text-tone-rose' : 'text-tone-emerald'}>
                     {item.log}
                   </span>
                 </div>
@@ -993,19 +993,19 @@ export default function Dashboard() {
         {/* =========================================================================
             6. QUICKSTART HELPER BAR: Developer Pairing Guide
            ========================================================================= */}
-        <div className="p-3 px-4 bg-[#0D0F17] border border-zinc-800/80 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div className="p-3 px-4 bg-panel border border-line rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
-            <Terminal className="w-4 h-4 text-violet-400 shrink-0" />
+            <Terminal className="w-4 h-4 text-tone-violet shrink-0" />
             <div>
-              <span className="font-semibold text-zinc-200">Terminal CLI pairing:</span>
-              <span className="text-zinc-400 ml-1.5 font-mono text-[11px]">
-                Run <code className="text-emerald-400 bg-zinc-950 px-1.5 py-0.5 rounded border border-zinc-800">noir connect &lt;code&gt;</code> in your repository
+              <span className="font-semibold text-ink">Terminal CLI pairing:</span>
+              <span className="text-muted ml-1.5 font-mono text-[11px]">
+                Run <code className="text-tone-emerald bg-panel px-1.5 py-0.5 rounded border border-line">noir connect &lt;code&gt;</code> in your repository
               </span>
             </div>
           </div>
           <Link
             to="/quickstart"
-            className="text-xs font-medium text-zinc-300 hover:text-white flex items-center gap-1 shrink-0 transition-colors"
+            className="text-xs font-medium text-secondary hover:text-ink flex items-center gap-1 shrink-0 transition-colors"
           >
             <span>Quickstart guide</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -1023,41 +1023,41 @@ export default function Dashboard() {
         title="Register New Project"
       >
         <form onSubmit={handleCreateProject} className="space-y-3.5">
-          <div className="flex items-center gap-2 text-zinc-300">
-            <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+          <div className="flex items-center gap-2 text-secondary">
+            <Sparkles className="w-3.5 h-3.5 text-tone-violet" />
             <span className="text-xs uppercase font-mono tracking-wider font-semibold">New Project Workspace</span>
           </div>
 
           {error && (
-            <div className="p-3 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono">
+            <div className="p-3 rounded-md bg-rose-500/10 border border-rose-500/30 text-tone-rose text-xs font-mono">
               {error}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-              Project Title <span className="text-rose-400">*</span>
+            <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+              Project Title <span className="text-tone-rose">*</span>
             </label>
             <input
               type="text"
               placeholder="e.g. Acme API"
               value={newProjectTitle}
               onChange={(e) => setNewProjectTitle(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-2 px-3 text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-700 transition-colors"
+              className="w-full bg-panel border border-line rounded-md py-2 px-3 text-xs font-mono text-ink placeholder-muted focus:outline-none focus:border-line transition-colors"
               required
               disabled={isCreating}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-              Description <span className="text-rose-400">*</span>
+            <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+              Description <span className="text-tone-rose">*</span>
             </label>
             <textarea
               placeholder="Brief summary of service dependencies..."
               value={newProjectDesc}
               onChange={(e) => setNewProjectDesc(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-2 px-3 text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-700 transition-colors resize-none h-16"
+              className="w-full bg-panel border border-line rounded-md py-2 px-3 text-xs font-mono text-ink placeholder-muted focus:outline-none focus:border-line transition-colors resize-none h-16"
               required
               disabled={isCreating}
             />
@@ -1065,13 +1065,13 @@ export default function Dashboard() {
 
           <div className="grid grid-cols-3 gap-2.5">
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-                Architecture <span className="text-rose-400">*</span>
+              <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+                Architecture <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectArch}
                 onChange={(e) => setNewProjectArch(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-700 transition-colors cursor-pointer"
+                className="w-full bg-panel border border-line rounded-md py-1.5 px-2 text-xs font-mono text-ink focus:outline-none focus:border-line transition-colors cursor-pointer"
                 required
                 disabled={isCreating}
               >
@@ -1081,13 +1081,13 @@ export default function Dashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-                Visibility <span className="text-rose-400">*</span>
+              <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+                Visibility <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectVis}
                 onChange={(e) => setNewProjectVis(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-700 transition-colors cursor-pointer"
+                className="w-full bg-panel border border-line rounded-md py-1.5 px-2 text-xs font-mono text-ink focus:outline-none focus:border-line transition-colors cursor-pointer"
                 required
                 disabled={isCreating}
               >
@@ -1097,13 +1097,13 @@ export default function Dashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
-                Analysis Mode <span className="text-rose-400">*</span>
+              <label className="text-[10px] font-mono uppercase tracking-wider text-muted block">
+                Analysis Mode <span className="text-tone-rose">*</span>
               </label>
               <select
                 value={newProjectAnalysisMode}
                 onChange={(e) => setNewProjectAnalysisMode(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-700 transition-colors cursor-pointer"
+                className="w-full bg-panel border border-line rounded-md py-1.5 px-2 text-xs font-mono text-ink focus:outline-none focus:border-line transition-colors cursor-pointer"
                 required
                 disabled={isCreating}
               >
@@ -1113,7 +1113,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="flex gap-2 pt-3 border-t border-zinc-800 mt-3">
+          <div className="flex gap-2 pt-3 border-t border-line mt-3">
             <button
               type="submit"
               disabled={isCreating}
@@ -1131,7 +1131,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="px-4 py-2 rounded-md border border-zinc-800 hover:bg-zinc-850 text-zinc-400 hover:text-zinc-200 text-xs font-medium transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-md border border-line hover:bg-zinc-850 text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer"
             >
               Cancel
             </button>

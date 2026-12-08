@@ -680,24 +680,24 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
   return (
     <div className="space-y-3 font-sans">
       {/* COMPACT TOP TOOLBAR */}
-      <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg p-3 relative">
+      <div className="bg-panel border border-line rounded-lg p-3 relative">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-1.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <div className="p-1.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-tone-amber">
               <Zap className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-semibold tracking-tight text-zinc-100">
+                <h2 className="text-sm font-semibold tracking-tight text-ink">
                   Injections
                 </h2>
                 {/* WebSocket Connection Status Pill */}
                 <div className={`px-2 py-0.5 rounded-full text-[10px] font-mono flex items-center gap-1.5 border ${
                   wsStatus === 'connected'
-                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                    ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/20'
                     : wsStatus === 'reconnecting'
-                    ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                    : 'bg-zinc-800/50 text-zinc-400 border-zinc-700/50'
+                    ? 'bg-amber-500/10 text-tone-amber border-amber-500/20'
+                    : 'bg-inset/50 text-muted border-line'
                 }`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${
                     wsStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : wsStatus === 'reconnecting' ? 'bg-amber-400 animate-spin' : 'bg-zinc-500'
@@ -708,8 +708,8 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                 {/* Daemon Status Pill */}
                 <div className={`px-2 py-0.5 rounded-full text-[10px] font-mono flex items-center gap-1.5 border ${
                   isDaemonActive
-                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                    : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                    ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/20'
+                    : 'bg-amber-500/10 text-tone-amber border-amber-500/20'
                 }`} title={isDaemonActive ? "Noir daemon ('noir fault listen') is running" : "Noir daemon ('noir fault listen') is not running"}>
                   <span className={`w-1.5 h-1.5 rounded-full ${
                     isDaemonActive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
@@ -717,7 +717,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                   <span>{isDaemonActive ? 'DAEMON ACTIVE' : 'DAEMON INACTIVE'}</span>
                 </div>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
+              <p className="text-[11px] text-muted mt-0.5">
                 Asynchronous fault execution queue with live telemetry and Docker control.
               </p>
             </div>
@@ -725,16 +725,16 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             {/* Quick CLI command */}
-            <div className="hidden md:flex items-center gap-2 bg-[#090A0F] border border-zinc-800/80 rounded px-2 py-1 font-mono text-[11px]">
-              <span className="text-zinc-500">$</span>
-              <span className="text-emerald-400">noir fault listen</span>
+            <div className="hidden md:flex items-center gap-2 bg-panel border border-line rounded px-2 py-1 font-mono text-[11px]">
+              <span className="text-muted">$</span>
+              <span className="text-tone-emerald">noir fault listen</span>
               <button
                 type="button"
                 onClick={() => handleCopy('noir fault listen', 'listen')}
-                className="text-zinc-400 hover:text-white p-0.5 cursor-pointer"
+                className="text-muted hover:text-ink p-0.5 cursor-pointer"
                 title="Copy CLI listener command"
               >
-                {copiedCmd === 'listen' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedCmd === 'listen' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
               </button>
             </div>
 
@@ -746,10 +746,10 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                   const isCo = window.location.pathname.startsWith('/company');
                   navigate(isCo ? `/company/projects/${projectIdentifier}/chaos/reports` : `/dashboard/projects/${projectIdentifier}/chaos/reports`);
                 }}
-                className="px-2.5 py-1.5 rounded bg-purple-950/40 hover:bg-purple-900/50 text-purple-300 hover:text-purple-100 text-xs font-mono font-medium border border-purple-700/50 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="px-2.5 py-1.5 rounded bg-purple-950/40 hover:bg-purple-900/50 text-tone-purple hover:text-purple-100 text-xs font-mono font-medium border border-purple-700/50 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
                 title="Open full project Chaos Engineering Audit Report"
               >
-                <Activity className="w-3.5 h-3.5 text-purple-400" />
+                <Activity className="w-3.5 h-3.5 text-tone-purple" />
                 <span className="hidden sm:inline">Chaos Report</span>
               </button>
             )}
@@ -773,15 +773,15 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
       </div>
 
       {submitSuccessMsg && (
-        <div className="px-3 py-2 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono flex items-center justify-between">
+        <div className="px-3 py-2 rounded bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald text-xs font-mono flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald shrink-0" />
             <span>{submitSuccessMsg}</span>
           </div>
           <button 
             type="button" 
             onClick={() => setSubmitSuccessMsg(null)}
-            className="text-emerald-400/60 hover:text-emerald-300 cursor-pointer text-[10px]"
+            className="text-tone-emerald hover:text-tone-emerald cursor-pointer text-[10px]"
           >
             ✕
           </button>
@@ -795,16 +795,16 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            className="bg-[#0D0F17] border border-amber-500/30 rounded-lg overflow-hidden"
+            className="bg-panel border border-amber-500/30 rounded-lg overflow-hidden"
           >
             {/* Active Header Bar */}
             <div className="p-3 bg-amber-950/20 border-b border-amber-500/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5">
               <div className="flex items-center gap-2.5 flex-wrap">
                 {/* State Indicator */}
-                <div className="flex items-center gap-1.5 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded text-[11px] font-mono font-bold text-amber-300">
+                <div className="flex items-center gap-1.5 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded text-[11px] font-mono font-bold text-tone-amber">
                   {runningFault.status === 'cancel_requested' ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin text-amber-400" />
+                      <Loader2 className="w-3 h-3 animate-spin text-tone-amber" />
                       <span>STOPPING...</span>
                     </>
                   ) : (
@@ -816,22 +816,22 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                 </div>
 
                 {/* Strategy & Target */}
-                <div className="flex items-center gap-1.5 text-xs text-zinc-200 font-mono">
-                  <span className="font-semibold text-white uppercase">{runningFault.fault_type.replace('_', ' ')}</span>
-                  <ArrowRight className="w-3 h-3 text-zinc-500" />
-                  <span className="text-cyan-400 font-bold bg-cyan-950/40 border border-cyan-800/40 px-1.5 py-0.2 rounded">
+                <div className="flex items-center gap-1.5 text-xs text-ink font-mono">
+                  <span className="font-semibold text-ink uppercase">{runningFault.fault_type.replace('_', ' ')}</span>
+                  <ArrowRight className="w-3 h-3 text-muted" />
+                  <span className="text-tone-cyan font-bold bg-cyan-950/40 border border-cyan-800/40 px-1.5 py-0.2 rounded">
                     {runningFault.target}
                   </span>
                 </div>
 
                 {/* Live Elapsed Counter */}
-                <div className="flex items-center gap-1 text-xs font-mono text-zinc-400 bg-black/40 border border-zinc-800 px-2 py-0.5 rounded">
-                  <Clock className="w-3 h-3 text-zinc-500" />
-                  <span className="text-zinc-200 font-semibold">{formatTimer(elapsedSeconds)}</span>
+                <div className="flex items-center gap-1 text-xs font-mono text-muted bg-inset border border-line px-2 py-0.5 rounded">
+                  <Clock className="w-3 h-3 text-muted" />
+                  <span className="text-ink font-semibold">{formatTimer(elapsedSeconds)}</span>
                 </div>
 
                 {/* Parameters Tag */}
-                <div className="text-[11px] font-mono text-zinc-400 hidden md:inline">
+                <div className="text-[11px] font-mono text-muted hidden md:inline">
                   {runningFault.parameters.duration && `(${runningFault.parameters.duration}s duration)`}
                   {runningFault.parameters.workers && `(${runningFault.parameters.workers} workers)`}
                   {runningFault.parameters.latency_ms && `(${runningFault.parameters.latency_ms}ms)`}
@@ -845,7 +845,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                   type="button"
                   disabled={runningFault.status === 'cancel_requested' || stoppingFaultIds.has(runningFault.id)}
                   onClick={() => handleStopActiveFault(runningFault.id)}
-                  className="px-3 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 hover:text-white text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-tone-rose hover:text-ink text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   title="Stop active execution and safely rollback Docker changes"
                 >
                   {runningFault.status === 'cancel_requested' || stoppingFaultIds.has(runningFault.id) ? (
@@ -855,7 +855,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     </>
                   ) : (
                     <>
-                      <Square className="w-3 h-3 fill-rose-400 text-rose-400" />
+                      <Square className="w-3 h-3 fill-rose-400 text-tone-rose" />
                       <span>STOP</span>
                     </>
                   )}
@@ -864,20 +864,20 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
             </div>
 
             {/* Live Monospace Log Terminal */}
-            <div className="p-3 bg-[#08090D]">
-              <div className="flex items-center justify-between pb-1.5 text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+            <div className="p-3 bg-panel">
+              <div className="flex items-center justify-between pb-1.5 text-[10px] font-mono text-muted uppercase tracking-wider">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-3 h-3 text-zinc-400" />
+                  <Terminal className="w-3 h-3 text-muted" />
                   <span>Live Output Stream</span>
-                  <span className="text-zinc-600">({liveLogs.length} events)</span>
+                  <span className="text-muted">({liveLogs.length} events)</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <label className="flex items-center gap-1 cursor-pointer text-zinc-400 hover:text-zinc-300">
+                  <label className="flex items-center gap-1 cursor-pointer text-muted hover:text-secondary">
                     <input 
                       type="checkbox" 
                       checked={autoScroll} 
                       onChange={e => setAutoScroll(e.target.checked)}
-                      className="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0 w-3 h-3" 
+                      className="rounded border-line bg-panel text-amber-500 focus:ring-0 w-3 h-3"
                     />
                     <span>Auto-scroll</span>
                   </label>
@@ -887,7 +887,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                       const text = liveLogs.map(l => `[${l.timestamp}] [${l.level}] ${l.message}`).join('\n');
                       handleCopy(text, 'logs');
                     }}
-                    className="hover:text-zinc-300 transition-colors cursor-pointer"
+                    className="hover:text-secondary transition-colors cursor-pointer"
                   >
                     {copiedCmd === 'logs' ? 'Copied' : 'Copy'}
                   </button>
@@ -896,26 +896,26 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
 
               <div 
                 ref={terminalScrollRef}
-                className="bg-[#050608] border border-zinc-800/80 rounded p-2.5 font-mono text-[11px] leading-relaxed max-h-44 overflow-y-auto space-y-1 select-text scrollbar-thin scrollbar-thumb-zinc-800"
+                className="bg-panel border border-line rounded p-2.5 font-mono text-[11px] leading-relaxed max-h-44 overflow-y-auto space-y-1 select-text scrollbar-thin scrollbar-thumb-zinc-800"
               >
                 {liveLogs.length === 0 ? (
-                  <div className="text-zinc-600 italic py-2">
+                  <div className="text-muted italic py-2">
                     Listening for incoming injection logs on WebSocket...
                   </div>
                 ) : (
                   liveLogs.map((log, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <span className="text-zinc-500 text-[10px] shrink-0 select-none">{log.timestamp}</span>
+                      <span className="text-muted text-[10px] shrink-0 select-none">{log.timestamp}</span>
                       <span className={`text-[9px] uppercase px-1 rounded select-none shrink-0 ${
                         log.level === 'ERROR' 
-                          ? 'bg-rose-500/20 text-rose-400' 
+                          ? 'bg-rose-500/20 text-tone-rose'
                           : log.level === 'WARN' 
-                          ? 'bg-amber-500/20 text-amber-400' 
-                          : 'bg-emerald-500/10 text-emerald-400'
+                          ? 'bg-amber-500/20 text-tone-amber'
+                          : 'bg-emerald-500/10 text-tone-emerald'
                       }`}>
                         {log.level}
                       </span>
-                      <span className="text-zinc-300 break-all">{log.message}</span>
+                      <span className="text-secondary break-all">{log.message}</span>
                     </div>
                   ))
                 )}
@@ -927,38 +927,38 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
 
       {/* 2. QUEUED SECTION */}
       {queuedFaults.length > 0 && (
-        <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg overflow-hidden">
-          <div className="px-3 py-2 bg-zinc-900/60 border-b border-zinc-800/80 flex items-center justify-between">
+        <div className="bg-panel border border-line rounded-lg overflow-hidden">
+          <div className="px-3 py-2 bg-panel/60 border-b border-line flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">Queue</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-violet-500/20 text-violet-300 border border-violet-500/30">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-secondary">Queue</span>
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-violet-500/20 text-tone-violet border border-violet-500/30">
                 {queuedFaults.length}
               </span>
             </div>
-            <span className="text-[11px] text-zinc-500 font-mono">FIFO Execution Policy</span>
+            <span className="text-[11px] text-muted font-mono">FIFO Execution Policy</span>
           </div>
 
           <div className="divide-y divide-zinc-800/60">
             {queuedFaults.map((q, idx) => (
               <div 
                 key={q.id}
-                className="px-3 py-2.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 hover:bg-zinc-900/30 transition-colors"
+                className="px-3 py-2.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 hover:bg-panel/30 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-zinc-500 w-4">
+                  <span className="font-mono text-xs font-bold text-muted w-4">
                     #{idx + 1}
                   </span>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-semibold text-zinc-200 uppercase">
+                      <span className="text-xs font-mono font-semibold text-ink uppercase">
                         {q.fault_type.replace('_', ' ')}
                       </span>
-                      <span className="text-zinc-500 text-xs">→</span>
-                      <span className="text-xs font-mono text-cyan-400 bg-cyan-950/30 border border-cyan-800/30 px-1 rounded">
+                      <span className="text-muted text-xs">→</span>
+                      <span className="text-xs font-mono text-tone-cyan bg-cyan-950/30 border border-cyan-800/30 px-1 rounded">
                         {q.target}
                       </span>
                     </div>
-                    <div className="text-[10px] font-mono text-zinc-400 mt-0.5">
+                    <div className="text-[10px] font-mono text-muted mt-0.5">
                       {q.parameters.duration && `${q.parameters.duration}s duration `}
                       {q.parameters.workers && `• ${q.parameters.workers} workers `}
                       {q.parameters.latency_ms && `• ${q.parameters.latency_ms}ms latency `}
@@ -968,14 +968,14 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                 </div>
 
                 <div className="flex items-center gap-2 self-end sm:self-center">
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/30">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-semibold bg-violet-500/10 text-tone-violet border border-violet-500/30">
                     QUEUED
                   </span>
                   <button
                     type="button"
                     disabled={cancellingFaultIds.has(q.id)}
                     onClick={() => handleCancelQueuedFault(q.id)}
-                    className="px-2 py-0.5 rounded bg-zinc-800 hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-500/30 text-zinc-400 text-[11px] font-mono border border-zinc-700/60 transition-colors cursor-pointer disabled:opacity-50"
+                    className="px-2 py-0.5 rounded bg-inset hover:bg-rose-500/20 hover:text-tone-rose hover:border-rose-500/30 text-muted text-[11px] font-mono border border-line transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {cancellingFaultIds.has(q.id) ? (
                       <Loader2 className="w-3 h-3 animate-spin" />
@@ -991,17 +991,17 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
       )}
 
       {/* 3. RECENT INJECTIONS SECTION */}
-      <div className="bg-[#0D0F17] border border-zinc-800/80 rounded-lg overflow-hidden">
-        <div className="px-3 py-2 bg-zinc-900/60 border-b border-zinc-800/80 flex items-center justify-between">
+      <div className="bg-panel border border-line rounded-lg overflow-hidden">
+        <div className="px-3 py-2 bg-panel/60 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">Recent</span>
-            <span className="text-[11px] text-zinc-500 font-mono">({recentFaults.length} runs)</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-secondary">Recent</span>
+            <span className="text-[11px] text-muted font-mono">({recentFaults.length} runs)</span>
           </div>
 
           <button
             type="button"
             onClick={() => fetchFaults(true)}
-            className="text-zinc-500 hover:text-zinc-300 text-xs flex items-center gap-1 font-mono transition-colors cursor-pointer"
+            className="text-muted hover:text-secondary text-xs flex items-center gap-1 font-mono transition-colors cursor-pointer"
             title="Refresh history"
           >
             <RefreshCw className="w-3 h-3" />
@@ -1010,13 +1010,13 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
         </div>
 
         {recentFaults.length === 0 ? (
-          <div className="p-4 text-center text-xs font-mono text-zinc-500">
+          <div className="p-4 text-center text-xs font-mono text-muted">
             No completed or cancelled fault executions recorded yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left font-mono text-xs">
-              <thead className="bg-[#090A0F] text-zinc-500 text-[10px] uppercase border-b border-zinc-800/80">
+              <thead className="bg-panel text-muted text-[10px] uppercase border-b border-line">
                 <tr>
                   <th className="px-3 py-2">Status</th>
                   <th className="px-3 py-2">Strategy</th>
@@ -1027,16 +1027,16 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                   <th className="px-3 py-2 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60 text-zinc-300">
+              <tbody className="divide-y divide-zinc-800/60 text-secondary">
                 {recentFaults.slice(0, 15).map((record) => (
-                  <tr key={record.id} className="hover:bg-zinc-900/40 transition-colors">
+                  <tr key={record.id} className="hover:bg-panel/40 transition-colors">
                     <td className="px-3 py-2 whitespace-nowrap">
                       <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
                         record.status === 'completed'
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                          ? 'bg-emerald-500/10 text-tone-emerald border border-emerald-500/20'
                           : record.status === 'cancelled'
-                          ? 'bg-zinc-800 text-zinc-400 border border-zinc-700'
-                          : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                          ? 'bg-inset text-muted border border-line'
+                          : 'bg-rose-500/10 text-tone-rose border border-rose-500/20'
                       }`}>
                         {record.status === 'completed' && <CheckCircle className="w-2.5 h-2.5" />}
                         {record.status === 'cancelled' && <Ban className="w-2.5 h-2.5" />}
@@ -1044,10 +1044,10 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                         <span>{record.status}</span>
                       </span>
                     </td>
-                    <td className="px-3 py-2 font-medium text-white whitespace-nowrap">
+                    <td className="px-3 py-2 font-medium text-ink whitespace-nowrap">
                       {record.fault_type.replace('_', ' ')}
                     </td>
-                    <td className="px-3 py-2 text-cyan-400 whitespace-nowrap">
+                    <td className="px-3 py-2 text-tone-cyan whitespace-nowrap">
                       {record.target}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
@@ -1056,10 +1056,10 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                         const grade = record.resilience_grade ?? record.result?.resilience?.grade ?? record.result?.resilience_grade;
                         if (grade && score !== undefined && score !== null) {
                           const colorClass =
-                            grade === 'A' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' :
-                            grade === 'B' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' :
-                            grade === 'C' ? 'bg-orange-500/10 text-orange-400 border-orange-500/30' :
-                            'bg-rose-500/10 text-rose-400 border-rose-500/30';
+                            grade === 'A' ? 'bg-emerald-500/10 text-tone-emerald border-emerald-500/30' :
+                            grade === 'B' ? 'bg-amber-500/10 text-tone-amber border-amber-500/30' :
+                            grade === 'C' ? 'bg-orange-500/10 text-tone-orange border-orange-500/30' :
+                            'bg-rose-500/10 text-tone-rose border-rose-500/30';
                           return (
                             <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold border ${colorClass}`}>
                               <span>Grade {grade}</span>
@@ -1067,13 +1067,13 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                             </span>
                           );
                         }
-                        return <span className="text-zinc-600 text-[10px]">—</span>;
+                        return <span className="text-muted text-[10px]">—</span>;
                       })()}
                     </td>
-                    <td className="px-3 py-2 text-zinc-400 whitespace-nowrap">
+                    <td className="px-3 py-2 text-muted whitespace-nowrap">
                       {formatCompletedDuration(record)}
                     </td>
-                    <td className="px-3 py-2 text-zinc-500 text-[11px] whitespace-nowrap">
+                    <td className="px-3 py-2 text-muted text-[11px] whitespace-nowrap">
                       {record.completed_at ? new Date(record.completed_at).toLocaleTimeString() : new Date(record.requested_at).toLocaleTimeString()}
                     </td>
                     <td className="px-3 py-2 text-right whitespace-nowrap">
@@ -1081,7 +1081,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                         <button
                           type="button"
                           onClick={() => setSelectedDetailRecord(record)}
-                          className="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-[11px] transition-colors cursor-pointer"
+                          className="px-2 py-0.5 rounded bg-inset hover:bg-zinc-700 text-secondary hover:text-ink text-[11px] transition-colors cursor-pointer"
                         >
                           Details
                         </button>
@@ -1091,7 +1091,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                             const isCo = window.location.pathname.startsWith('/company');
                             navigate(isCo ? `/company/projects/${projectIdentifier}/chaos/reports/${record.id}` : `/dashboard/projects/${projectIdentifier}/chaos/reports/${record.id}`);
                           }}
-                          className="px-2 py-0.5 rounded bg-purple-950/40 hover:bg-purple-900/50 text-purple-300 hover:text-purple-100 border border-purple-700/50 text-[11px] transition-colors cursor-pointer flex items-center gap-1 font-mono"
+                          className="px-2 py-0.5 rounded bg-purple-950/40 hover:bg-purple-900/50 text-tone-purple hover:text-purple-100 border border-purple-700/50 text-[11px] transition-colors cursor-pointer flex items-center gap-1 font-mono"
                           title="View full SRE Chaos Audit Report"
                         >
                           <FileText className="w-3 h-3" />
@@ -1116,35 +1116,35 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
       >
         <form onSubmit={handleDispatchInjection} className="space-y-3 font-mono">
           {formError && (
-            <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+            <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-tone-rose text-xs flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-tone-rose" />
               <span>{formError}</span>
             </div>
           )}
 
           {/* Compact 1-Line Daemon Status Strip */}
           {isDaemonActive ? (
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
+            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald text-xs">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="font-medium">Daemon Active: 'noir fault listen' is connected</span>
               </div>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 uppercase font-bold tracking-wider">
+              <span className="text-[10px] bg-emerald-500/20 text-tone-emerald px-2 py-0.5 rounded border border-emerald-500/30 uppercase font-bold tracking-wider">
                 Ready
               </span>
             </div>
           ) : (
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs">
+            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-tone-amber text-xs">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Daemon offline: start <code className="text-white font-bold bg-black/40 px-1 py-0.5 rounded">noir fault listen</code> in your terminal</span>
+                <AlertTriangle className="w-3.5 h-3.5 text-tone-amber shrink-0" />
+                <span>Daemon offline: start <code className="text-ink font-bold bg-black/40 px-1 py-0.5 rounded">noir fault listen</code> in your terminal</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy('noir fault listen', 'modal-listen')}
-                className="text-amber-200 hover:text-white flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 transition-colors cursor-pointer"
+                className="text-tone-amber hover:text-ink flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 transition-colors cursor-pointer"
               >
-                {copiedCmd === 'modal-listen' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedCmd === 'modal-listen' ? <Check className="w-3 h-3 text-tone-emerald" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedCmd === 'modal-listen' ? 'Copied' : 'Copy Command'}</span>
               </button>
             </div>
@@ -1156,7 +1156,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
             <div className="md:col-span-5 space-y-3">
               {/* Fault Strategy Selector (Compact Grid) */}
               <div>
-                <label className="text-[11px] text-zinc-400 block mb-1.5 uppercase tracking-wider font-bold">
+                <label className="text-[11px] text-muted block mb-1.5 uppercase tracking-wider font-bold">
                   1. Injection Strategy
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -1170,13 +1170,13 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                         onClick={() => setSelectedFaultType(f.key)}
                         className={`p-2 rounded-lg border text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-amber-500/15 border-amber-500 text-white shadow-sm ring-1 ring-amber-500/30'
-                            : 'bg-[#090A0F] border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                            ? 'bg-amber-500/15 border-amber-500 text-ink shadow-sm ring-1 ring-amber-500/30'
+                            : 'bg-panel border-line text-muted hover:border-line hover:text-ink'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-400' : 'text-zinc-500'}`} />
-                          <span className="text-[9px] text-zinc-500 uppercase font-mono">{f.badge}</span>
+                          <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-tone-amber' : 'text-muted'}`} />
+                          <span className="text-[9px] text-muted uppercase font-mono">{f.badge}</span>
                         </div>
                         <div className="text-xs font-semibold leading-tight line-clamp-1">{f.label.split(' / ')[0]}</div>
                       </button>
@@ -1188,11 +1188,11 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
               {/* Target Docker Container */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] text-zinc-400 uppercase tracking-wider font-bold">
+                  <label className="text-[11px] text-muted uppercase tracking-wider font-bold">
                     2. Target Container
                   </label>
                   {containers.length > 0 && (
-                    <span className="text-[10px] text-emerald-400/90 font-mono">
+                    <span className="text-[10px] text-tone-emerald font-mono">
                       {containers.length} active on host
                     </span>
                   )}
@@ -1202,7 +1202,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     <select
                       value={targetContainer}
                       onChange={e => setTargetContainer(e.target.value)}
-                      className="w-full bg-[#090A0F] border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-500 font-mono"
+                      className="w-full bg-panel border border-line rounded-lg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-amber-500 font-mono"
                     >
                       <option value="">-- Select running container --</option>
                       {containers.map((c, i) => (
@@ -1216,7 +1216,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                       placeholder="Or custom"
                       value={targetContainer}
                       onChange={e => setTargetContainer(e.target.value)}
-                      className="w-1/3 bg-[#090A0F] border border-zinc-800 rounded-lg px-2 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-500 font-mono"
+                      className="w-1/3 bg-panel border border-line rounded-lg px-2 py-1.5 text-xs text-ink focus:outline-none focus:border-amber-500 font-mono"
                     />
                   </div>
                 ) : (
@@ -1225,18 +1225,18 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     placeholder="e.g. dormcare-app, api-server, redis"
                     value={targetContainer}
                     onChange={e => setTargetContainer(e.target.value)}
-                    className="w-full bg-[#090A0F] border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-500 font-mono"
+                    className="w-full bg-panel border border-line rounded-lg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-amber-500 font-mono"
                   />
                 )}
               </div>
             </div>
 
             {/* Right Column: Execution Parameters & Hypothesis */}
-            <div className="md:col-span-7 bg-[#0b0c13] border border-zinc-800/80 rounded-xl p-3.5 space-y-3 flex flex-col justify-between">
+            <div className="md:col-span-7 bg-panel border border-line rounded-xl p-3.5 space-y-3 flex flex-col justify-between">
               {/* Parameters Header */}
-              <div className="text-[11px] text-zinc-400 font-bold uppercase tracking-wider flex items-center justify-between">
+              <div className="text-[11px] text-muted font-bold uppercase tracking-wider flex items-center justify-between">
                 <span>3. Parameters & Resilience SLA</span>
-                <span className="text-[10px] text-amber-400/90 font-mono font-normal">
+                <span className="text-[10px] text-tone-amber font-mono font-normal">
                   {selectedFaultType}
                 </span>
               </div>
@@ -1245,9 +1245,9 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
               <div className="grid grid-cols-2 gap-3">
                 {selectedFaultType !== 'container_restart' ? (
                   <div>
-                    <div className="flex justify-between text-xs text-zinc-400 mb-1">
+                    <div className="flex justify-between text-xs text-muted mb-1">
                       <span className="text-[11px] uppercase font-semibold">Duration</span>
-                      <span className="text-amber-400 font-bold font-mono">{durationSec}s</span>
+                      <span className="text-tone-amber font-bold font-mono">{durationSec}s</span>
                     </div>
                     <input 
                       type="range" 
@@ -1255,32 +1255,32 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                       max={60} 
                       value={durationSec}
                       onChange={e => setDurationSec(Number(e.target.value))}
-                      className="w-full accent-amber-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" 
+                      className="w-full accent-amber-500 h-1.5 bg-inset rounded-lg cursor-pointer"
                     />
                   </div>
                 ) : (
                   <div>
-                    <label className="text-[11px] text-zinc-400 uppercase font-semibold block mb-1">Timeout</label>
-                    <div className="flex items-center gap-1.5 bg-black/50 border border-zinc-800 rounded-lg px-2 py-1">
+                    <label className="text-[11px] text-muted uppercase font-semibold block mb-1">Timeout</label>
+                    <div className="flex items-center gap-1.5 bg-inset border border-line rounded-lg px-2 py-1">
                       <input
                         type="number"
                         min={1}
                         max={30}
                         value={timeoutSec}
                         onChange={e => setTimeoutSec(Number(e.target.value))}
-                        className="w-full bg-transparent text-xs text-zinc-200 focus:outline-none font-mono"
+                        className="w-full bg-transparent text-xs text-ink focus:outline-none font-mono"
                       />
-                      <span className="text-[10px] text-zinc-500 font-mono">sec</span>
+                      <span className="text-[10px] text-muted font-mono">sec</span>
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <div className="flex justify-between text-xs text-zinc-400 mb-1">
+                  <div className="flex justify-between text-xs text-muted mb-1">
                     <span className="text-[11px] uppercase font-semibold">RTO Target</span>
-                    <span className="text-purple-400 font-bold font-mono">{rtoTargetSec}s</span>
+                    <span className="text-tone-purple font-bold font-mono">{rtoTargetSec}s</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-black/50 border border-zinc-800 rounded-lg px-2 py-1">
+                  <div className="flex items-center gap-1.5 bg-inset border border-line rounded-lg px-2 py-1">
                     <input
                       type="number"
                       min={0.5}
@@ -1288,19 +1288,19 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                       step={0.5}
                       value={rtoTargetSec}
                       onChange={e => setRtoTargetSec(Number(e.target.value))}
-                      className="w-full bg-transparent text-xs text-zinc-200 focus:outline-none font-mono"
+                      className="w-full bg-transparent text-xs text-ink focus:outline-none font-mono"
                     />
-                    <span className="text-[10px] text-zinc-500 font-mono">max</span>
+                    <span className="text-[10px] text-muted font-mono">max</span>
                   </div>
                 </div>
               </div>
 
               {/* Fault-Specific Intensity Parameter */}
               {selectedFaultType === 'cpu_stress' && (
-                <div className="bg-black/40 border border-zinc-800/60 rounded-lg p-2.5">
-                  <div className="flex justify-between text-xs text-zinc-300 mb-1">
+                <div className="bg-inset border border-line rounded-lg p-2.5">
+                  <div className="flex justify-between text-xs text-secondary mb-1">
                     <span className="text-[11px] uppercase tracking-wider font-semibold">CPU Workers</span>
-                    <span className="text-amber-400 font-bold font-mono">{cpuWorkers} Core{cpuWorkers > 1 ? 's' : ''}</span>
+                    <span className="text-tone-amber font-bold font-mono">{cpuWorkers} Core{cpuWorkers > 1 ? 's' : ''}</span>
                   </div>
                   <input 
                     type="range" 
@@ -1308,16 +1308,16 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     max={8} 
                     value={cpuWorkers}
                     onChange={e => setCpuWorkers(Number(e.target.value))}
-                    className="w-full accent-amber-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" 
+                    className="w-full accent-amber-500 h-1.5 bg-inset rounded-lg cursor-pointer"
                   />
                 </div>
               )}
 
               {selectedFaultType === 'memory_stress' && (
-                <div className="bg-black/40 border border-zinc-800/60 rounded-lg p-2.5">
-                  <div className="flex justify-between text-xs text-zinc-300 mb-1">
+                <div className="bg-inset border border-line rounded-lg p-2.5">
+                  <div className="flex justify-between text-xs text-secondary mb-1">
                     <span className="text-[11px] uppercase tracking-wider font-semibold">Memory Pressure</span>
-                    <span className="text-amber-400 font-bold font-mono">{memoryMb} MB</span>
+                    <span className="text-tone-amber font-bold font-mono">{memoryMb} MB</span>
                   </div>
                   <input 
                     type="range" 
@@ -1326,16 +1326,16 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     step={32}
                     value={memoryMb}
                     onChange={e => setMemoryMb(Number(e.target.value))}
-                    className="w-full accent-amber-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" 
+                    className="w-full accent-amber-500 h-1.5 bg-inset rounded-lg cursor-pointer"
                   />
                 </div>
               )}
 
               {selectedFaultType === 'network_loss' && (
-                <div className="bg-black/40 border border-zinc-800/60 rounded-lg p-2.5">
-                  <div className="flex justify-between text-xs text-zinc-300 mb-1">
+                <div className="bg-inset border border-line rounded-lg p-2.5">
+                  <div className="flex justify-between text-xs text-secondary mb-1">
                     <span className="text-[11px] uppercase tracking-wider font-semibold">Packet Loss</span>
-                    <span className="text-amber-400 font-bold font-mono">{lossPercent}%</span>
+                    <span className="text-tone-amber font-bold font-mono">{lossPercent}%</span>
                   </div>
                   <input 
                     type="range" 
@@ -1343,57 +1343,57 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     max={80} 
                     value={lossPercent}
                     onChange={e => setLossPercent(Number(e.target.value))}
-                    className="w-full accent-amber-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" 
+                    className="w-full accent-amber-500 h-1.5 bg-inset rounded-lg cursor-pointer"
                   />
                 </div>
               )}
 
               {selectedFaultType === 'network_delay' && (
-                <div className="grid grid-cols-2 gap-2 bg-black/40 border border-zinc-800/60 rounded-lg p-2.5">
+                <div className="grid grid-cols-2 gap-2 bg-inset border border-line rounded-lg p-2.5">
                   <div>
-                    <label className="text-[10px] text-zinc-400 uppercase font-semibold block mb-1">Latency Delay</label>
-                    <div className="flex items-center gap-1 bg-black/50 border border-zinc-800 rounded px-2 py-1">
+                    <label className="text-[10px] text-muted uppercase font-semibold block mb-1">Latency Delay</label>
+                    <div className="flex items-center gap-1 bg-inset border border-line rounded px-2 py-1">
                       <input
                         type="number"
                         min={10}
                         max={2000}
                         value={latencyMs}
                         onChange={e => setLatencyMs(Number(e.target.value))}
-                        className="w-full bg-transparent text-xs text-zinc-200 focus:outline-none font-mono"
+                        className="w-full bg-transparent text-xs text-ink focus:outline-none font-mono"
                       />
-                      <span className="text-[10px] text-zinc-500">ms</span>
+                      <span className="text-[10px] text-muted">ms</span>
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] text-zinc-400 uppercase font-semibold block mb-1">Jitter</label>
-                    <div className="flex items-center gap-1 bg-black/50 border border-zinc-800 rounded px-2 py-1">
+                    <label className="text-[10px] text-muted uppercase font-semibold block mb-1">Jitter</label>
+                    <div className="flex items-center gap-1 bg-inset border border-line rounded px-2 py-1">
                       <input
                         type="number"
                         min={0}
                         max={500}
                         value={jitterMs}
                         onChange={e => setJitterMs(Number(e.target.value))}
-                        className="w-full bg-transparent text-xs text-zinc-200 focus:outline-none font-mono"
+                        className="w-full bg-transparent text-xs text-ink focus:outline-none font-mono"
                       />
-                      <span className="text-[10px] text-zinc-500">±ms</span>
+                      <span className="text-[10px] text-muted">±ms</span>
                     </div>
                   </div>
                 </div>
               )}
 
               {selectedFaultType === 'container_stop' && (
-                <div className="bg-black/40 border border-zinc-800/60 rounded-lg p-2.5 flex items-center justify-between">
-                  <span className="text-[11px] text-zinc-400 uppercase font-semibold">SIGTERM Graceful Timeout</span>
-                  <div className="flex items-center gap-1 bg-black/50 border border-zinc-800 rounded px-2 py-1 w-24">
+                <div className="bg-inset border border-line rounded-lg p-2.5 flex items-center justify-between">
+                  <span className="text-[11px] text-muted uppercase font-semibold">SIGTERM Graceful Timeout</span>
+                  <div className="flex items-center gap-1 bg-inset border border-line rounded px-2 py-1 w-24">
                     <input
                       type="number"
                       min={1}
                       max={30}
                       value={timeoutSec}
                       onChange={e => setTimeoutSec(Number(e.target.value))}
-                      className="w-full bg-transparent text-xs text-zinc-200 focus:outline-none font-mono text-right"
+                      className="w-full bg-transparent text-xs text-ink focus:outline-none font-mono text-right"
                     />
-                    <span className="text-[10px] text-zinc-500">sec</span>
+                    <span className="text-[10px] text-muted">sec</span>
                   </div>
                 </div>
               )}
@@ -1401,10 +1401,10 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
               {/* Single Resilience Hypothesis Input */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] text-zinc-400 uppercase tracking-wider font-bold">
+                  <label className="text-[11px] text-muted uppercase tracking-wider font-bold">
                     Resilience Hypothesis
                   </label>
-                  <span className="text-[10px] text-zinc-500 font-mono">Audit Objective</span>
+                  <span className="text-[10px] text-muted font-mono">Audit Objective</span>
                 </div>
                 <input
                   type="text"
@@ -1423,7 +1423,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                   }
                   value={hypothesis}
                   onChange={e => setHypothesis(e.target.value)}
-                  className="w-full bg-black/50 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-amber-500 font-mono"
+                  className="w-full bg-inset border border-line rounded-lg px-2.5 py-1.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-amber-500 font-mono"
                 />
               </div>
 
@@ -1432,10 +1432,10 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                 <button
                   type="button"
                   onClick={() => setShowAdvancedProbe(prev => !prev)}
-                  className="text-[10px] text-zinc-500 hover:text-cyan-400 flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-[10px] text-muted hover:text-tone-cyan flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <span>{showAdvancedProbe ? '▾' : '▸'} Custom Probe URL (Optional)</span>
-                  <span className="text-[9px] text-zinc-600 font-mono">• auto-detected from Docker port</span>
+                  <span className="text-[9px] text-muted font-mono">• auto-detected from Docker port</span>
                 </button>
                 {showAdvancedProbe && (
                   <input
@@ -1443,7 +1443,7 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                     placeholder="e.g. http://localhost:8001/api/health/"
                     value={probeUrl}
                     onChange={e => setProbeUrl(e.target.value)}
-                    className="w-full mt-1.5 bg-black/50 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-cyan-500 font-mono"
+                    className="w-full mt-1.5 bg-inset border border-line rounded-lg px-2.5 py-1 text-xs text-ink placeholder-muted focus:outline-none focus:border-cyan-500 font-mono"
                   />
                 )}
               </div>
@@ -1451,26 +1451,26 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
           </div>
 
           {/* Action Buttons & Summary Footer */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-zinc-800/80">
-            <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-              <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 font-mono text-[10px]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-line">
+            <div className="text-[11px] text-muted flex items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded bg-panel border border-line text-secondary font-mono text-[10px]">
                 {selectedFaultType}
               </span>
               <span>→</span>
-              <span className="font-semibold text-white font-mono">
+              <span className="font-semibold text-ink font-mono">
                 {targetContainer.trim() || 'No target selected'}
               </span>
               <span>•</span>
-              <span className="text-amber-400 font-mono">{durationSec}s</span>
+              <span className="text-tone-amber font-mono">{durationSec}s</span>
               <span>•</span>
-              <span className="text-purple-400 font-mono">RTO ≤ {rtoTargetSec}s</span>
+              <span className="text-tone-purple font-mono">RTO ≤ {rtoTargetSec}s</span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowDispatchModal(false)}
-                className="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-mono transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg bg-inset hover:bg-zinc-700 text-secondary text-xs font-mono transition-colors cursor-pointer"
               >
                 Cancel
               </button>

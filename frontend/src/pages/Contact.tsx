@@ -45,7 +45,7 @@ export default function Contact() {
   };
 
   return (
-    <main className="w-full flex flex-col min-h-screen bg-[#07060B] text-white font-sans relative overflow-hidden select-none">
+    <main className="w-full flex flex-col min-h-screen bg-panel text-ink font-sans relative overflow-hidden select-none">
       {/* Floating Petal/Leaf Background Animation */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         {PARTICLES.map((particle) => (
@@ -69,7 +69,7 @@ export default function Contact() {
               ease: 'easeInOut',
               delay: particle.delay,
             }}
-            className="absolute text-violet-400/20"
+            className="absolute text-tone-violet"
           >
             {/* SVG Petal Shape */}
             <svg
@@ -98,7 +98,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="mb-12 md:mb-16"
         >
-          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-bold tracking-tight text-white leading-none">
+          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-bold tracking-tight text-ink leading-none">
             Contact me
           </h1>
         </motion.div>
@@ -116,10 +116,10 @@ export default function Contact() {
             <div>
               {/* Location & Year Header */}
               <div className="mb-10">
-                <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-stone-400 block mb-1">
+                <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-muted block mb-1">
                   LOCATION & YEAR
                 </span>
-                <p className="text-xs sm:text-sm font-mono text-violet-300/80">
+                <p className="text-xs sm:text-sm font-mono text-tone-violet">
                   Kerala, India &copy; 2026
                 </p>
               </div>
@@ -128,13 +128,13 @@ export default function Contact() {
               <div className="space-y-3">
                 <a
                   href="mailto:amalskumardev@gmail.com"
-                  className="block text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-bold text-white hover:text-stone-300 transition-colors tracking-tight break-all"
+                  className="block text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-bold text-ink hover:text-secondary transition-colors tracking-tight break-all"
                 >
                   amalskumardev@gmail.com
                 </a>
                 <a
                   href="tel:+918590774603"
-                  className="block text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-bold text-[#C084FC] hover:text-purple-300 transition-colors tracking-tight"
+                  className="block text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-bold text-accent hover:text-tone-purple transition-colors tracking-tight"
                 >
                   +91 85907 74603
                 </a>
@@ -142,18 +142,18 @@ export default function Contact() {
             </div>
 
             {/* Bottom Left Sub-Footer Info */}
-            <div className="pt-12 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
-              <div className="text-xs font-mono text-stone-500 space-y-1">
+            <div className="pt-12 border-t border-line flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+              <div className="text-xs font-mono text-muted space-y-1">
                 <p>Kerala, India / 2026</p>
                 <p>Say hello : Work with us</p>
               </div>
 
-              <div className="flex items-center gap-6 text-xs font-mono text-stone-300">
+              <div className="flex items-center gap-6 text-xs font-mono text-secondary">
                 <a
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-ink transition-colors"
                 >
                   GitHub
                 </a>
@@ -161,13 +161,13 @@ export default function Contact() {
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-ink transition-colors"
                 >
                   LinkedIn
                 </a>
                 <a
                   href="mailto:amalskumardev@gmail.com"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-ink transition-colors"
                 >
                   Email
                 </a>
@@ -195,7 +195,7 @@ export default function Contact() {
                   {/* First Name & Last Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6">
                     <div className="space-y-3">
-                      <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-400">
+                      <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-muted">
                         FIRST NAME
                       </label>
                       <input
@@ -204,12 +204,12 @@ export default function Contact() {
                         value={formData.firstName}
                         onChange={handleChange}
                         placeholder="First Name"
-                        className="w-full bg-transparent border-b border-white/20 pb-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-violet-400 transition-colors"
+                        className="w-full bg-transparent border-b border-line pb-3 text-sm text-ink placeholder-muted focus:outline-none focus:border-violet-400 transition-colors"
                       />
                     </div>
 
                     <div className="space-y-3">
-                      <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-400">
+                      <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-muted">
                         LAST NAME
                       </label>
                       <input
@@ -218,14 +218,14 @@ export default function Contact() {
                         value={formData.lastName}
                         onChange={handleChange}
                         placeholder="Last Name"
-                        className="w-full bg-transparent border-b border-white/20 pb-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-violet-400 transition-colors"
+                        className="w-full bg-transparent border-b border-line pb-3 text-sm text-ink placeholder-muted focus:outline-none focus:border-violet-400 transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Email Address (Required) */}
                   <div className="space-y-3">
-                    <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-400">
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-muted">
                       EMAIL ADDRESS (REQUIRED)
                     </label>
                     <input
@@ -235,13 +235,13 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="your.email@example.com"
-                      className="w-full bg-transparent border-b border-white/20 pb-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-violet-400 transition-colors"
+                      className="w-full bg-transparent border-b border-line pb-3 text-sm text-ink placeholder-muted focus:outline-none focus:border-violet-400 transition-colors"
                     />
                   </div>
 
                   {/* Project Description */}
                   <div className="space-y-3">
-                    <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-400">
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.25em] text-muted">
                       PROJECT DESCRIPTION
                     </label>
                     <textarea
@@ -250,7 +250,7 @@ export default function Contact() {
                       value={formData.projectDescription}
                       onChange={handleChange}
                       placeholder="Tell me about your project details, goals, timeline..."
-                      className="w-full bg-transparent border-b border-white/20 pb-3 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-violet-400 transition-colors resize-none"
+                      className="w-full bg-transparent border-b border-line pb-3 text-sm text-ink placeholder-muted focus:outline-none focus:border-violet-400 transition-colors resize-none"
                     />
                   </div>
 
@@ -282,14 +282,14 @@ export default function Contact() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4 }}
-                  className="py-12 border-t border-white/10 flex flex-col items-start space-y-4"
+                  className="py-12 border-t border-line flex flex-col items-start space-y-4"
                 >
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-tone-emerald flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Thank you!</h3>
-                  <p className="text-stone-400 text-sm font-mono leading-relaxed max-w-md">
-                    Your message has been received. I'll get back to you at <span className="text-violet-300">{formData.email}</span> as soon as possible.
+                  <h3 className="text-3xl font-bold text-ink">Thank you!</h3>
+                  <p className="text-muted text-sm font-mono leading-relaxed max-w-md">
+                    Your message has been received. I'll get back to you at <span className="text-tone-violet">{formData.email}</span> as soon as possible.
                   </p>
                   <button
                     onClick={() => {

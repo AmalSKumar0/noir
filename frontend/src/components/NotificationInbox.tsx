@@ -146,17 +146,17 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case 'company_invite':
-        return <UserPlus className="w-4 h-4 text-violet-400" />;
+        return <UserPlus className="w-4 h-4 text-tone-violet" />;
       case 'company_accept':
-        return <CheckCircle2 className="w-4 h-4 text-emerald-400" />;
+        return <CheckCircle2 className="w-4 h-4 text-tone-emerald" />;
       case 'company_reject':
-        return <XCircle className="w-4 h-4 text-rose-400" />;
+        return <XCircle className="w-4 h-4 text-tone-rose" />;
       case 'company_cancel':
-        return <Clock className="w-4 h-4 text-amber-400" />;
+        return <Clock className="w-4 h-4 text-tone-amber" />;
       case 'company_remove':
-        return <UserX className="w-4 h-4 text-rose-400" />;
+        return <UserX className="w-4 h-4 text-tone-rose" />;
       default:
-        return <Bell className="w-4 h-4 text-blue-400" />;
+        return <Bell className="w-4 h-4 text-tone-blue" />;
     }
   };
 
@@ -190,41 +190,41 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -300 }}
             transition={{ type: 'spring', damping: 25, stiffness: 250 }}
-            className="fixed left-20 top-6 bottom-6 w-96 max-w-[calc(100vw-6rem)] bg-[#0C081A]/95 border border-white/10 rounded-[2.5rem] shadow-2xl backdrop-blur-2xl z-[101] flex flex-col overflow-hidden"
+            className="fixed left-20 top-6 bottom-6 w-96 max-w-[calc(100vw-6rem)] bg-panel/95 border border-line rounded-[2.5rem] shadow-2xl backdrop-blur-2xl z-[101] flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="p-6 border-b border-white/5 flex items-center justify-between">
+            <div className="p-6 border-b border-line flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 relative">
+                <div className="w-10 h-10 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-tone-violet relative">
                   <Inbox className="w-5 h-5" />
                   {unreadCount > 0 && (
                     <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-rose-500 rounded-full border-2 border-[#0C081A]" />
                   )}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+                  <h3 className="text-base font-bold text-ink tracking-tight flex items-center gap-2">
                     <span>Notifications</span>
                     {unreadCount > 0 && (
-                      <span className="px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/30 text-violet-300 text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/30 text-tone-violet text-[10px] font-mono">
                         {unreadCount} new
                       </span>
                     )}
                   </h3>
-                  <p className="text-[10px] text-white/40 font-mono">Noir Enterprise Messaging</p>
+                  <p className="text-[10px] text-secondary font-mono">Noir Enterprise Messaging</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-1">
                 <button
                   onClick={fetchNotifications}
-                  className="p-2 rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+                  className="p-2 rounded-xl text-secondary hover:text-ink hover:bg-white/5 transition-all cursor-pointer"
                   title="Refresh notifications"
                 >
                   <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
                 </button>
                 <button
                   onClick={onClose}
-                  className="p-2 rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+                  className="p-2 rounded-xl text-secondary hover:text-ink hover:bg-white/5 transition-all cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -232,14 +232,14 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
             </div>
 
             {/* Filter Tabs & Quick Action */}
-            <div className="px-6 py-3 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+            <div className="px-6 py-3 border-b border-line flex items-center justify-between bg-white/[0.02]">
               <div className="flex gap-2">
                 <button
                   onClick={() => setFilter('all')}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
                     filter === 'all'
                       ? 'bg-white text-black font-bold'
-                      : 'bg-white/5 text-white/50 hover:text-white'
+                      : 'bg-white/5 text-secondary hover:text-ink'
                   }`}
                 >
                   All ({notifications.length})
@@ -249,7 +249,7 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
                   className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
                     filter === 'unread'
                       ? 'bg-white text-black font-bold'
-                      : 'bg-white/5 text-white/50 hover:text-white'
+                      : 'bg-white/5 text-secondary hover:text-ink'
                   }`}
                 >
                   Unread ({unreadCount})
@@ -259,7 +259,7 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarkAllRead}
-                  className="text-[10px] font-mono text-violet-400 hover:text-violet-300 flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-[10px] font-mono text-tone-violet hover:text-tone-violet flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
                   <span>Mark all read</span>
@@ -270,14 +270,14 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
             {/* Notification List */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
               {isLoading && notifications.length === 0 ? (
-                <div className="py-12 text-center text-xs font-mono text-white/40">
+                <div className="py-12 text-center text-xs font-mono text-secondary">
                   Loading notifications...
                 </div>
               ) : filteredNotifications.length === 0 ? (
                 <div className="py-16 text-center">
-                  <Inbox className="w-10 h-10 text-white/10 mx-auto mb-3" />
-                  <p className="text-xs font-semibold text-white/60">No notifications found</p>
-                  <p className="text-[10px] font-mono text-white/30 mt-1">
+                  <Inbox className="w-10 h-10 text-secondary mx-auto mb-3" />
+                  <p className="text-xs font-semibold text-secondary">No notifications found</p>
+                  <p className="text-[10px] font-mono text-secondary mt-1">
                     {filter === 'unread' ? 'All caught up! No unread messages.' : 'Your inbox is clear.'}
                   </p>
                 </div>
@@ -290,7 +290,7 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
                     className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative group ${
                       !n.is_read
                         ? 'bg-gradient-to-r from-violet-950/30 to-purple-950/20 border-violet-500/30 shadow-md'
-                        : 'bg-white/5 border-white/5 hover:border-white/10 hover:bg-white/[0.07]'
+                        : 'bg-white/5 border-line hover:border-line hover:bg-white/[0.07]'
                     }`}
                   >
                     {!n.is_read && (
@@ -298,33 +298,33 @@ export default function NotificationInbox({ isOpen, onClose, onUnreadCountChange
                     )}
 
                     <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-xl bg-white/5 border border-white/10 mt-0.5 flex-shrink-0">
+                      <div className="p-2 rounded-xl bg-white/5 border border-line mt-0.5 flex-shrink-0">
                         {getNotificationIcon(n.notification_type)}
                       </div>
 
                       <div className="flex-1 pr-4">
-                        <h4 className="text-xs font-bold text-white leading-tight">
+                        <h4 className="text-xs font-bold text-ink leading-tight">
                           {n.title}
                         </h4>
-                        <p className="text-[11px] text-white/60 font-light mt-1 leading-relaxed">
+                        <p className="text-[11px] text-secondary font-light mt-1 leading-relaxed">
                           {n.message}
                         </p>
 
-                        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-white/5">
-                          <span className="text-[9px] font-mono text-white/30">
+                        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-line">
+                          <span className="text-[9px] font-mono text-secondary">
                             {formatRelativeTime(n.created_at)}
                           </span>
 
                           <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                             {n.link && (
-                              <span className="text-[9px] font-mono text-violet-400 flex items-center gap-0.5">
+                              <span className="text-[9px] font-mono text-tone-violet flex items-center gap-0.5">
                                 <span>View</span>
                                 <ExternalLink className="w-2.5 h-2.5" />
                               </span>
                             )}
                             <button
                               onClick={(e) => handleDelete(n.id, e)}
-                              className="p-1 text-white/40 hover:text-rose-400 hover:bg-rose-500/10 rounded transition-colors"
+                              className="p-1 text-secondary hover:text-tone-rose hover:bg-rose-500/10 rounded transition-colors"
                               title="Delete notification"
                             >
                               <Trash2 className="w-3 h-3" />

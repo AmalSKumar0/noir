@@ -258,23 +258,23 @@ ${faults
     : `/dashboard/projects/${projectId}`;
 
   return (
-    <div className="min-h-screen bg-[#090B10] text-slate-100 font-sans print:bg-white print:text-black">
+    <div className="min-h-screen bg-panel text-ink font-sans print:bg-white print:text-black">
       {/* TOP APPLICATION CONTROL BAR (no-print) */}
-      <header className="no-print sticky top-0 z-40 bg-[#0D0F17]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3">
+      <header className="no-print sticky top-0 z-40 bg-panel/95 backdrop-blur-md border-b border-line px-4 sm:px-8 py-3">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 font-mono text-xs">
           <div className="flex items-center gap-3">
             <Link
               to={backLink}
-              className="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-colors flex items-center gap-1.5"
+              className="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink transition-colors flex items-center gap-1.5"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Project</span>
             </Link>
             <div className="h-4 w-px bg-white/10 hidden sm:block" />
             <div>
-              <span className="text-[10px] text-white/40 uppercase block">Report Engine</span>
-              <span className="font-bold text-white flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-violet-400" />
+              <span className="text-[10px] text-secondary uppercase block">Report Engine</span>
+              <span className="font-bold text-ink flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-tone-violet" />
                 {mode === 'single' ? 'Individual Experiment Report' : 'Project Chaos Resilience Audit'}
               </span>
             </div>
@@ -283,7 +283,7 @@ ${faults
           {/* Action & Filter Controls */}
           <div className="flex flex-wrap items-center gap-2 self-stretch sm:self-auto justify-end">
             {/* Mode Switcher */}
-            <div className="flex items-center bg-black/50 border border-white/10 rounded-lg p-0.5">
+            <div className="flex items-center bg-inset border border-line rounded-lg p-0.5">
               <button
                 type="button"
                 onClick={() => {
@@ -293,7 +293,7 @@ ${faults
                 className={`px-3 py-1 rounded text-xs transition-colors cursor-pointer ${
                   mode === 'collective'
                     ? 'bg-violet-600 text-white font-bold shadow'
-                    : 'text-white/60 hover:text-white'
+                    : 'text-secondary hover:text-ink'
                 }`}
               >
                 Collective Audit
@@ -309,7 +309,7 @@ ${faults
                 className={`px-3 py-1 rounded text-xs transition-colors cursor-pointer ${
                   mode === 'single'
                     ? 'bg-violet-600 text-white font-bold shadow'
-                    : 'text-white/60 hover:text-white'
+                    : 'text-secondary hover:text-ink'
                 }`}
               >
                 Single Experiment
@@ -326,7 +326,7 @@ ${faults
                     setSelectedFaultId(id);
                     setSearchParams({ faultId: String(id) });
                   }}
-                  className="h-8 pl-2.5 pr-7 rounded-lg bg-zinc-900 border border-zinc-800 text-white text-xs font-mono appearance-none cursor-pointer focus:outline-none focus:border-violet-500"
+                  className="h-8 pl-2.5 pr-7 rounded-lg bg-panel border border-line text-ink text-xs font-mono appearance-none cursor-pointer focus:outline-none focus:border-violet-500"
                 >
                   {faults.map((f) => (
                     <option key={f.id} value={f.id}>
@@ -334,14 +334,14 @@ ${faults
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-white/40 absolute right-2 top-2.5 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-secondary absolute right-2 top-2.5 pointer-events-none" />
               </div>
             )}
 
             {/* Status Filter for Collective View */}
             {mode === 'collective' && (
-              <div className="flex items-center gap-1 bg-black/40 border border-white/10 rounded-lg p-0.5 text-[11px]">
-                <Filter className="w-3 h-3 text-white/40 ml-1.5" />
+              <div className="flex items-center gap-1 bg-inset border border-line rounded-lg p-0.5 text-[11px]">
+                <Filter className="w-3 h-3 text-secondary ml-1.5" />
                 {(['all', 'completed', 'failed', 'cancelled'] as const).map((st) => (
                   <button
                     key={st}
@@ -350,7 +350,7 @@ ${faults
                     className={`px-2 py-0.5 rounded capitalize transition-colors cursor-pointer ${
                       statusFilter === st
                         ? 'bg-violet-600 text-white font-bold'
-                        : 'text-white/60 hover:text-white'
+                        : 'text-secondary hover:text-ink'
                     }`}
                   >
                     {st}
@@ -363,10 +363,10 @@ ${faults
             <button
               type="button"
               onClick={handleCopyMarkdown}
-              className="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Copy markdown summary"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'MD'}</span>
             </button>
 
@@ -374,7 +374,7 @@ ${faults
             <button
               type="button"
               onClick={handleExportJSON}
-              className="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Download raw audit JSON"
             >
               <Download className="w-3.5 h-3.5" />
@@ -397,7 +397,7 @@ ${faults
       {/* DOCUMENT PREVIEW CONTAINER */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         {isLoading ? (
-          <div className="bg-slate-900 border border-white/10 p-12 rounded-2xl max-w-4xl mx-auto space-y-4 font-mono text-xs text-center text-white/50">
+          <div className="bg-panel border border-line p-12 rounded-2xl max-w-4xl mx-auto space-y-4 font-mono text-xs text-center text-secondary">
             <Skeleton className="h-8 w-64 mx-auto mb-4" />
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-5/6 mx-auto" />
@@ -406,14 +406,14 @@ ${faults
         ) : (
           <div className="printable-report-container max-w-4xl mx-auto bg-white text-slate-900 p-8 sm:p-14 rounded-2xl shadow-2xl border border-slate-200 font-sans print:border-none print:shadow-none print:m-0 print:p-0 print:max-w-none print:rounded-none">
             {/* REPORT LETTERHEAD */}
-            <div className="border-b-2 border-slate-900 pb-5 mb-6 space-y-3">
+            <div className="border-b-2 border-line pb-5 mb-6 space-y-3">
               <div className="flex justify-between items-start">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xl font-black tracking-widest text-violet-700 uppercase font-sans">
                       NOIR
                     </span>
-                    <span className="text-xs font-mono text-slate-500 tracking-wider">
+                    <span className="text-xs font-mono text-muted tracking-wider">
                       // RESILIENCE & CHAOS AUDIT
                     </span>
                   </div>
@@ -428,7 +428,7 @@ ${faults
                   <span className="inline-block px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold rounded bg-slate-100 text-slate-700 border border-slate-300">
                     OFFICIAL DEV/QA AUDIT
                   </span>
-                  <div className="text-xs font-mono text-slate-500">
+                  <div className="text-xs font-mono text-muted">
                     Date: {new Date().toLocaleDateString()}
                   </div>
                 </div>
@@ -437,15 +437,15 @@ ${faults
               {/* PROJECT METADATA STRIP */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 font-mono text-xs">
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase block">Project Title</span>
+                  <span className="text-muted text-[10px] uppercase block">Project Title</span>
                   <span className="font-bold text-slate-900">{project?.title || `Project ${projectId}`}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase block">Connection Code</span>
+                  <span className="text-muted text-[10px] uppercase block">Connection Code</span>
                   <span className="font-bold text-violet-700">{project?.connection_code || '-'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase block">
+                  <span className="text-muted text-[10px] uppercase block">
                     {mode === 'single' ? 'Audit ID' : 'Total Executions'}
                   </span>
                   <span className="font-bold text-slate-900">
@@ -453,7 +453,7 @@ ${faults
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase block">Report Generated</span>
+                  <span className="text-muted text-[10px] uppercase block">Report Generated</span>
                   <span className="font-bold text-slate-700">
                     {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
@@ -493,7 +493,7 @@ ${faults
                   </div>
 
                   <div className="text-right shrink-0 font-mono">
-                    <span className="text-[10px] text-slate-500 uppercase block">Active Hold</span>
+                    <span className="text-[10px] text-muted uppercase block">Active Hold</span>
                     <span className="text-base font-bold text-slate-900">
                       {(currentSingleRecord.duration_seconds ?? currentSingleRecord.result?.duration_seconds ?? 0).toFixed(2)}s
                     </span>
@@ -514,26 +514,26 @@ ${faults
 
                   return (
                     <div className="space-y-4 print-avoid-break">
-                      <div className="p-5 rounded-2xl bg-slate-900 text-white shadow-lg border border-slate-800 space-y-4 font-mono print:bg-slate-50 print:text-slate-900 print:border-slate-300">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/10 print:border-slate-200">
+                      <div className="p-5 rounded-2xl bg-panel text-ink shadow-lg border border-line space-y-4 font-mono print:bg-slate-50 print:text-slate-900 print:border-slate-300">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-line print:border-slate-200">
                           <div className="flex items-center gap-3">
                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl font-black border ${
-                              gr === 'A' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 print:bg-emerald-100 print:text-emerald-800' :
-                              gr === 'B' ? 'bg-amber-500/20 text-amber-400 border-amber-500/40 print:bg-amber-100 print:text-amber-800' :
-                              gr === 'C' ? 'bg-orange-500/20 text-orange-400 border-orange-500/40 print:bg-orange-100 print:text-orange-800' :
-                              'bg-rose-500/20 text-rose-400 border-rose-500/40 print:bg-rose-100 print:text-rose-800'
+                              gr === 'A' ? 'bg-emerald-500/20 text-tone-emerald border-emerald-500/40 print:bg-emerald-100 print:text-emerald-800' :
+                              gr === 'B' ? 'bg-amber-500/20 text-tone-amber border-amber-500/40 print:bg-amber-100 print:text-amber-800' :
+                              gr === 'C' ? 'bg-orange-500/20 text-tone-orange border-orange-500/40 print:bg-orange-100 print:text-orange-800' :
+                              'bg-rose-500/20 text-tone-rose border-rose-500/40 print:bg-rose-100 print:text-rose-800'
                             }`}>
                               {gr}
                             </div>
                             <div>
-                              <div className="text-[10px] uppercase tracking-wider text-slate-400 print:text-slate-500">Resilience Engineering Score</div>
+                              <div className="text-[10px] uppercase tracking-wider text-muted print:text-muted">Resilience Engineering Score</div>
                               <div className="text-xl font-black flex items-center gap-2">
                                 <span>{Math.round(sc)} / 100</span>
                                 <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold border ${
-                                  gr === 'A' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' :
-                                  gr === 'B' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' :
-                                  gr === 'C' ? 'bg-orange-500/20 text-orange-300 border-orange-500/30' :
-                                  'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                                  gr === 'A' ? 'bg-emerald-500/20 text-tone-emerald border-emerald-500/30' :
+                                  gr === 'B' ? 'bg-amber-500/20 text-tone-amber border-amber-500/30' :
+                                  gr === 'C' ? 'bg-orange-500/20 text-tone-orange border-orange-500/30' :
+                                  'bg-rose-500/20 text-tone-rose border-rose-500/30'
                                 }`}>
                                   Grade {gr}
                                 </span>
@@ -542,8 +542,8 @@ ${faults
                           </div>
                           {cls && (
                             <div className="text-right">
-                              <div className="text-[10px] uppercase text-slate-400 print:text-slate-500">Resilience Classification</div>
-                              <div className="text-xs font-bold text-violet-400 print:text-violet-700 uppercase tracking-wide">
+                              <div className="text-[10px] uppercase text-muted print:text-muted">Resilience Classification</div>
+                              <div className="text-xs font-bold text-tone-violet print:text-violet-700 uppercase tracking-wide">
                                 {cls}
                               </div>
                             </div>
@@ -553,46 +553,46 @@ ${faults
                         {/* LIFECYCLE 3-STAGE BREAKDOWN */}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                           {/* 1. Baseline */}
-                          <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 space-y-1.5 print:bg-white print:border-slate-200">
+                          <div className="p-3.5 rounded-xl bg-white/[0.04] border border-line space-y-1.5 print:bg-white print:border-slate-200">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] text-slate-400 print:text-slate-500 uppercase font-bold tracking-wider">Phase 1: Steady Baseline</span>
+                              <span className="text-[10px] text-muted print:text-muted uppercase font-bold tracking-wider">Phase 1: Steady Baseline</span>
                               <span className={`w-2 h-2 rounded-full ${base?.status ? 'bg-emerald-400' : 'bg-amber-400'}`} />
                             </div>
-                            <div className="text-base font-bold text-white print:text-slate-900">
+                            <div className="text-base font-bold text-ink print:text-slate-900">
                               {base?.mean_latency_ms !== undefined ? `${base.mean_latency_ms.toFixed(1)} ms` : 'Verified Active'}
                             </div>
-                            <div className="text-[10px] text-slate-400 print:text-slate-500">
+                            <div className="text-[10px] text-muted print:text-muted">
                               HTTP {base?.status_code || 200} | {base?.sample_count || 1} pre-flight probe(s)
                             </div>
                           </div>
 
                           {/* 2. In-Fault Synthetic Impact */}
-                          <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 space-y-1.5 print:bg-white print:border-slate-200">
+                          <div className="p-3.5 rounded-xl bg-white/[0.04] border border-line space-y-1.5 print:bg-white print:border-slate-200">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] text-slate-400 print:text-slate-500 uppercase font-bold tracking-wider">Phase 2: In-Fault Probing</span>
+                              <span className="text-[10px] text-muted print:text-muted uppercase font-bold tracking-wider">Phase 2: In-Fault Probing</span>
                               <span className={`w-2 h-2 rounded-full ${
                                 (expM?.availability_pct ?? 100) >= 90 ? 'bg-emerald-400' :
                                 (expM?.availability_pct ?? 100) >= 50 ? 'bg-amber-400' : 'bg-rose-400'
                               }`} />
                             </div>
-                            <div className="text-base font-bold text-white print:text-slate-900">
+                            <div className="text-base font-bold text-ink print:text-slate-900">
                               {expM?.availability_pct !== undefined ? `${expM.availability_pct.toFixed(0)}% Availability` : 'Monitored'}
                             </div>
-                            <div className="text-[10px] text-slate-400 print:text-slate-500">
+                            <div className="text-[10px] text-muted print:text-muted">
                               P95: {expM?.p95_latency_ms ? `${expM.p95_latency_ms.toFixed(1)}ms` : '-'} | Latency Impact: {expM?.latency_degradation_factor ? `${expM.latency_degradation_factor.toFixed(1)}x` : '1.0x'}
                             </div>
                           </div>
 
                           {/* 3. Recovery RTO */}
-                          <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 space-y-1.5 print:bg-white print:border-slate-200">
+                          <div className="p-3.5 rounded-xl bg-white/[0.04] border border-line space-y-1.5 print:bg-white print:border-slate-200">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] text-slate-400 print:text-slate-500 uppercase font-bold tracking-wider">Phase 3: Rollback & RTO</span>
+                              <span className="text-[10px] text-muted print:text-muted uppercase font-bold tracking-wider">Phase 3: Rollback & RTO</span>
                               <span className="w-2 h-2 rounded-full bg-emerald-400" />
                             </div>
-                            <div className="text-base font-bold text-emerald-400 print:text-emerald-700">
+                            <div className="text-base font-bold text-tone-emerald print:text-emerald-700">
                               {recM?.rto_seconds !== undefined ? `${recM.rto_seconds.toFixed(2)}s RTO` : 'Clean Rollback'}
                             </div>
-                            <div className="text-[10px] text-slate-400 print:text-slate-500">
+                            <div className="text-[10px] text-muted print:text-muted">
                               Steady-State Restored Successfully
                             </div>
                           </div>
@@ -628,17 +628,17 @@ ${faults
                   <table className="w-full text-left text-xs border border-slate-200 font-mono">
                     <tbody className="divide-y divide-slate-200">
                       <tr>
-                        <td className="p-2.5 text-slate-500 bg-slate-50 w-1/3">Chaos Strategy</td>
+                        <td className="p-2.5 text-muted bg-slate-50 w-1/3">Chaos Strategy</td>
                         <td className="p-2.5 font-bold text-violet-700 capitalize">
                           {currentSingleRecord.fault_type.replace('_', ' ')}
                         </td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 text-slate-500 bg-slate-50">Target Container / Service</td>
+                        <td className="p-2.5 text-muted bg-slate-50">Target Container / Service</td>
                         <td className="p-2.5 font-bold text-cyan-800">{currentSingleRecord.target}</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 text-slate-500 bg-slate-50">State Rollback Verification</td>
+                        <td className="p-2.5 text-muted bg-slate-50">State Rollback Verification</td>
                         <td className="p-2.5 font-bold text-emerald-700">
                           {currentSingleRecord.result?.recovered !== false
                             ? 'Verified Clean Rollback (Passed)'
@@ -646,14 +646,14 @@ ${faults
                         </td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 text-slate-500 bg-slate-50">Requested By</td>
+                        <td className="p-2.5 text-muted bg-slate-50">Requested By</td>
                         <td className="p-2.5 text-slate-800">
                           {currentSingleRecord.requested_by?.username || 'User'} (
                           {currentSingleRecord.requested_by?.email || '-'})
                         </td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 text-slate-500 bg-slate-50">Timestamps</td>
+                        <td className="p-2.5 text-muted bg-slate-50">Timestamps</td>
                         <td className="p-2.5 text-slate-800">
                           Dispatched: {new Date(currentSingleRecord.requested_at).toLocaleString()}{' '}
                           {currentSingleRecord.completed_at &&
@@ -672,13 +672,13 @@ ${faults
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs">
                     {Object.entries(currentSingleRecord.parameters || {}).map(([k, v]) => (
                       <div key={k} className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                        <span className="text-[10px] text-slate-400 uppercase block">{k.replace('_', ' ')}</span>
+                        <span className="text-[10px] text-muted uppercase block">{k.replace('_', ' ')}</span>
                         <span className="font-bold text-violet-800">{String(v)}</span>
                       </div>
                     ))}
                     {(!currentSingleRecord.parameters ||
                       Object.keys(currentSingleRecord.parameters).length === 0) && (
-                      <div className="col-span-full p-3 text-slate-500 text-center bg-slate-50 rounded-lg">
+                      <div className="col-span-full p-3 text-muted text-center bg-slate-50 rounded-lg">
                         Standard default execution parameters applied.
                       </div>
                     )}
@@ -706,29 +706,29 @@ ${faults
                 {/* RESILIENCE SCORECARD */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Resilience Score</span>
+                    <span className="text-[10px] text-muted uppercase tracking-wider block">Resilience Score</span>
                     <div className="text-3xl font-black text-emerald-700">{metrics.successRate}%</div>
-                    <span className="text-[10px] text-slate-500 block">Rollback & Pass Rate</span>
+                    <span className="text-[10px] text-muted block">Rollback & Pass Rate</span>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Total Injections</span>
+                    <span className="text-[10px] text-muted uppercase tracking-wider block">Total Injections</span>
                     <div className="text-3xl font-black text-slate-900">{metrics.total}</div>
-                    <span className="text-[10px] text-slate-500 block">Experiments</span>
+                    <span className="text-[10px] text-muted block">Experiments</span>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Completed / Failed</span>
+                    <span className="text-[10px] text-muted uppercase tracking-wider block">Completed / Failed</span>
                     <div className="text-3xl font-black text-cyan-800">
                       {metrics.completed} / {metrics.failed}
                     </div>
-                    <span className="text-[10px] text-slate-500 block">Clean vs Degraded</span>
+                    <span className="text-[10px] text-muted block">Clean vs Degraded</span>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Total Stress Time</span>
+                    <span className="text-[10px] text-muted uppercase tracking-wider block">Total Stress Time</span>
                     <div className="text-3xl font-black text-amber-700">{metrics.totalDuration.toFixed(1)}s</div>
-                    <span className="text-[10px] text-slate-500 block">Active Chaos Duration</span>
+                    <span className="text-[10px] text-muted block">Active Chaos Duration</span>
                   </div>
                 </div>
 
@@ -742,11 +742,11 @@ ${faults
                       {Object.entries(metrics.containerStats).map(([name, count]) => (
                         <div key={name} className="flex justify-between items-center">
                           <span className="text-cyan-800 font-bold">{name}</span>
-                          <span className="text-slate-500">{count} test(s)</span>
+                          <span className="text-muted">{count} test(s)</span>
                         </div>
                       ))}
                       {Object.keys(metrics.containerStats).length === 0 && (
-                        <div className="text-slate-400 py-1">No containers recorded.</div>
+                        <div className="text-muted py-1">No containers recorded.</div>
                       )}
                     </div>
                   </div>
@@ -759,11 +759,11 @@ ${faults
                       {Object.entries(metrics.strategyStats).map(([st, count]) => (
                         <div key={st} className="flex justify-between items-center">
                           <span className="text-violet-800 font-bold capitalize">{st.replace('_', ' ')}</span>
-                          <span className="text-slate-500">{count} execution(s)</span>
+                          <span className="text-muted">{count} execution(s)</span>
                         </div>
                       ))}
                       {Object.keys(metrics.strategyStats).length === 0 && (
-                        <div className="text-slate-400 py-1">No strategies recorded.</div>
+                        <div className="text-muted py-1">No strategies recorded.</div>
                       )}
                     </div>
                   </div>
@@ -782,7 +782,7 @@ ${faults
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border border-slate-200 font-mono">
-                      <thead className="bg-slate-100 text-slate-600 uppercase tracking-wider border-b border-slate-200 text-[10px]">
+                      <thead className="bg-slate-100 text-muted uppercase tracking-wider border-b border-slate-200 text-[10px]">
                         <tr>
                           <th className="p-2.5">#ID</th>
                           <th className="p-2.5">Strategy</th>
@@ -798,7 +798,7 @@ ${faults
                       <tbody className="divide-y divide-slate-200 text-slate-800">
                         {filteredRecords.map((r) => (
                           <tr key={r.id} className="hover:bg-slate-50">
-                            <td className="p-2.5 font-bold text-slate-500">#{r.id}</td>
+                            <td className="p-2.5 font-bold text-muted">#{r.id}</td>
                             <td className="p-2.5 font-bold text-violet-800 capitalize">
                               {r.fault_type.replace('_', ' ')}
                             </td>
@@ -819,10 +819,10 @@ ${faults
                                     </span>
                                   );
                                 }
-                                return <span className="text-slate-400">—</span>;
+                                return <span className="text-muted">—</span>;
                               })()}
                             </td>
-                            <td className="p-2.5 text-slate-500 max-w-[160px] truncate" title={JSON.stringify(r.parameters)}>
+                            <td className="p-2.5 text-muted max-w-[160px] truncate" title={JSON.stringify(r.parameters)}>
                               {Object.entries(r.parameters || {})
                                 .map(([k, v]) => `${k}=${v}`)
                                 .join(', ') || '-'}
@@ -844,13 +844,13 @@ ${faults
                                     ? 'text-emerald-700'
                                     : r.status === 'failed'
                                     ? 'text-rose-700'
-                                    : 'text-slate-500'
+                                    : 'text-muted'
                                 }
                               >
                                 {r.status}
                               </span>
                             </td>
-                            <td className="p-2.5 text-slate-500 text-[11px]">
+                            <td className="p-2.5 text-muted text-[11px]">
                               {new Date(r.requested_at).toLocaleDateString([], {
                                 month: 'short',
                                 day: 'numeric',
@@ -862,7 +862,7 @@ ${faults
                         ))}
                         {filteredRecords.length === 0 && (
                           <tr>
-                            <td colSpan={8} className="p-6 text-center text-slate-400">
+                            <td colSpan={8} className="p-6 text-center text-muted">
                               No records found matching current criteria.
                             </td>
                           </tr>
@@ -907,27 +907,27 @@ ${faults
             )}
 
             {/* AUDITOR SIGN-OFF / FOOTER BLOCK */}
-            <div className="print-avoid-break border-t-2 border-slate-900 pt-6 mt-8 space-y-4 font-mono text-xs">
+            <div className="print-avoid-break border-t-2 border-line pt-6 mt-8 space-y-4 font-mono text-xs">
               <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-700">
                 Audit Verification & Engineering Approval
               </h4>
-              <div className="grid grid-cols-3 gap-6 text-slate-600">
+              <div className="grid grid-cols-3 gap-6 text-muted">
                 <div className="border-b border-slate-400 pb-2">
-                  <span className="block text-[10px] uppercase text-slate-400">Audited By (Lead Engineer)</span>
+                  <span className="block text-[10px] uppercase text-muted">Audited By (Lead Engineer)</span>
                   <span className="font-bold text-slate-900">
                     {currentSingleRecord?.requested_by?.username || 'DevOps / QA Engineer'}
                   </span>
                 </div>
                 <div className="border-b border-slate-400 pb-2">
-                  <span className="block text-[10px] uppercase text-slate-400">Signature / Approval</span>
+                  <span className="block text-[10px] uppercase text-muted">Signature / Approval</span>
                   <span className="font-bold text-slate-900">VERIFIED — NOIR SYSTEM AUDIT</span>
                 </div>
                 <div className="border-b border-slate-400 pb-2">
-                  <span className="block text-[10px] uppercase text-slate-400">Sign-Off Date</span>
+                  <span className="block text-[10px] uppercase text-muted">Sign-Off Date</span>
                   <span className="font-bold text-slate-900">{new Date().toLocaleDateString()}</span>
                 </div>
               </div>
-              <div className="text-[10px] text-slate-400 flex justify-between pt-2">
+              <div className="text-[10px] text-muted flex justify-between pt-2">
                 <span>Noir Continuous Resilience & Chaos Engineering Framework</span>
                 <span>Page 1 of 1 // Internal Confidential Report</span>
               </div>
