@@ -25,7 +25,22 @@ from .views import (
     ProjectChaosCollectiveReportAPIView,
 )
 
+from .regression_drafts import TestDraftView
+from .regression_execution import RegressionPilotView
+
+from .requirements import RequirementList, RequirementDetail, RequirementDrafts
+from .case_history import JUnitImport, FlakyCandidates, CaseRunDetail
+
 urlpatterns = [
+    path("<str:identifier>/case-history/junit/", JUnitImport.as_view()),
+    path("<str:identifier>/case-history/candidates/", FlakyCandidates.as_view()),
+    path("<str:identifier>/case-history/runs/<int:run_id>/", CaseRunDetail.as_view()),
+    path("<str:identifier>/requirements/", RequirementList.as_view()),
+    path("<str:identifier>/requirements/<int:requirement_id>/", RequirementDetail.as_view()),
+    path("<str:identifier>/requirements/<int:requirement_id>/test-drafts/", RequirementDrafts.as_view()),
+    path("<str:identifier>/requirements/<int:requirement_id>/test-drafts/<int:index>/pilot/", RegressionPilotView.as_view()),
+    path("<str:identifier>/faults/<int:fault_id>/test-drafts/<int:index>/pilot/", RegressionPilotView.as_view(), name="regression_pilot"),
+    path("<str:identifier>/faults/<int:fault_id>/test-drafts/", TestDraftView.as_view(), name="fault_test_drafts"),
     path("all/", ProjectListView.as_view()),
     path("create/", ProjectCreateAPIView.as_view()),
     path("my/", MyProjectListView.as_view()),

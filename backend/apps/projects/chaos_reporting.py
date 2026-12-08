@@ -1445,6 +1445,15 @@ def generate_experiment_report(fault: Any) -> Dict[str, Any]:
         custom_expected=custom_exp,
     )
 
+    # Older reports can have a violated hypothesis without granular criteria.
+    if hypothesis_eval["verdict"] == "VIOLATED" and not hypothesis_eval.get("criteria_evaluated"):
+        hypothesis_eval["criteria_evaluated"] = [{
+            "criterion": hypothesis_eval["hypothesis"],
+            "expected": hypothesis_eval["expected_behavior"],
+            "actual": hypothesis_eval["observed_behavior"],
+            "passed": False,
+        }]
+
     # 6. Findings & Anomalies
     rollback_ok = res.get("recovered", True)
     findings = FindingDetector.detect_findings(

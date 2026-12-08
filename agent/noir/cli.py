@@ -3,6 +3,7 @@ import typer
 import noir.commands.connect as connect
 import noir.commands.disconnect as disconnect
 import noir.commands.status as status
+from noir.commands.regression import regression
 import noir.commands.test as test
 import noir.commands.analyze as analyze
 import noir.commands.scan as scan
@@ -25,6 +26,7 @@ app.add_typer(connect.app, name="init")
 app.add_typer(disconnect.app, name="disconnect")
 app.add_typer(status.app, name="status")
 app.add_typer(test.app, name="test")
+app.command("regression")(regression)
 app.add_typer(scan.app, name="scan")
 app.add_typer(analyze.app, name="analyze")
 app.add_typer(sync.app, name="sync")

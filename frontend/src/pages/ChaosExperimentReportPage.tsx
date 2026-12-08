@@ -42,6 +42,7 @@ import {
 } from 'recharts';
 import UserLayout from '../components/UserLayout';
 import { Skeleton } from '../components/Skeleton';
+import RegressionDraftReview from '../components/RegressionDraftReview';
 import { apiFetch, getApiBaseUrl } from '../utils/api';
 import { checkAndRefreshToken } from '../utils/auth';
 
@@ -1639,24 +1640,8 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                   </div>
 
                   {report.hypothesis.criteria_evaluated && report.hypothesis.criteria_evaluated.length > 0 && (
-                    <div className="space-y-1.5 pt-1">
-                      <span className="text-[10px] text-muted uppercase block">Evaluated Acceptance Criteria:</span>
-                      {report.hypothesis.criteria_evaluated.map((c, idx) => (
-                        <div key={idx} className="bg-panel p-2 rounded border border-line flex items-start gap-2 text-[11px]">
-                          {c.passed ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald shrink-0 mt-0.5" />
-                          ) : (
-                            <XCircle className="w-3.5 h-3.5 text-tone-rose shrink-0 mt-0.5" />
-                          )}
-                          <div className="space-y-0.5">
-                            <span className="font-semibold text-ink">{c.criterion}</span>
-                            <div className="text-[10px] text-muted">
-                              Expected: {c.expected} • Observed: <strong className={c.passed ? 'text-tone-emerald' : 'text-tone-rose'}>{c.actual}</strong>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <RegressionDraftReview key={report.metadata.id} projectId={report.metadata.project_id}
+                      experimentId={report.metadata.id} criteria={report.hypothesis.criteria_evaluated} />
                   )}
                 </div>
               </div>

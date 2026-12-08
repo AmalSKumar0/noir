@@ -95,11 +95,31 @@ class TestRun(models.Model):
     logs = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
 
+    commit = models.CharField(max_length=64, blank=True)
+    environment = models.CharField(max_length=120, blank=True)
+    series = models.CharField(max_length=160, blank=True)
+    attempt = models.PositiveIntegerField(default=1)
+    report_digest = models.CharField(max_length=64, blank=True)
+    dirty = models.BooleanField(default=False)
+
     class Meta:
+        constraints = [models.UniqueConstraint(fields=["project", "commit", "environment", "series", "attempt"],
+                       condition=~models.Q(series=""), name="unique_test_attempt")]
         ordering = ['-created_at']
 
     def __str__(self):
         return f"TestRun #{self.id} on {self.project.title} by {self.executor.username} ({self.status})"
+
+
+class TestCaseResult(models.Model):
+    run = models.ForeignKey(TestRun, on_delete=models.CASCADE, related_name="cases")
+    test_id = models.CharField(max_length=700, db_index=True)
+    outcome = models.CharField(max_length=10)
+    message = models.TextField(blank=True)
+    duration_ms = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["run", "test_id"], name="unique_case_per_run")]
 
 
 class FaultInjection(models.Model):
@@ -168,3 +188,46 @@ class FaultInjectionLog(models.Model):
 
 
         
+
+
+class TestRequirement(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="test_requirements")
+    text = models.TextField()
+    behaviors = models.JSONField()
+    revision = models.PositiveIntegerField(default=1)
+
+
+class RegressionTestDraft(models.Model):
+    requirement = models.ForeignKey(TestRequirement, null=True, on_delete=models.CASCADE, related_name="test_drafts")
+    fault = models.ForeignKey(FaultInjection, null=True, on_delete=models.CASCADE, related_name="test_drafts")
+    criterion_index = models.PositiveIntegerField()
+    evidence = models.JSONField()
+    content = models.JSONField()
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["fault", "criterion_index"], name="unique_fault_test_draft"),
+            models.UniqueConstraint(fields=["requirement", "criterion_index"], name="unique_requirement_test_draft"),
+            models.CheckConstraint(condition=(models.Q(fault__isnull=True, requirement__isnull=False)
+                                   | models.Q(fault__isnull=False, requirement__isnull=True)), name="one_test_draft_source"),
+        ]
+
+
+class ApprovedRegressionTest(models.Model):
+    draft = models.ForeignKey(RegressionTestDraft, on_delete=models.CASCADE, related_name="approvals")
+    revision = models.PositiveIntegerField()
+    source = models.TextField()
+    digest = models.CharField(max_length=64)
+    snapshot = models.JSONField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["draft", "revision"], name="unique_approved_revision")]
+
+
+class RegressionExecution(models.Model):
+    approval = models.ForeignKey(ApprovedRegressionTest, on_delete=models.CASCADE, related_name="executions")
+    run = models.OneToOneField(TestRun, on_delete=models.CASCADE)
+    request_id = models.UUIDField(unique=True)
+    commit = models.CharField(max_length=64)
+    dirty = models.BooleanField()

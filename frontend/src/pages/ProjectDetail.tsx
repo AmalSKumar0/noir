@@ -1,3 +1,4 @@
+import RequirementsWorkspace from '../components/RequirementsWorkspace';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -86,7 +87,7 @@ export default function ProjectDetail() {
   const [testRuns, setTestRuns] = useState<TestRunItem[]>([]);
   const [isLoadingTestRuns, setIsLoadingTestRuns] = useState(true);
   const [isCopied, setIsCopied] = useState(false);
-  const [activeTab, setActiveTab] = useState<'monitoring' | 'specs' | 'faults'>('monitoring');
+  const [activeTab, setActiveTab] = useState<'monitoring' | 'specs' | 'faults' | 'requirements'>('monitoring');
   const [error, setError] = useState<string | null>(null);
 
   const fetchProjectDetails = async () => {
@@ -282,7 +283,7 @@ export default function ProjectDetail() {
           <div className="space-y-3.5">
             
             {/* Sub-Navigation Tab Strip */}
-            <div className="flex items-center gap-1 border-b border-line pb-2 text-xs font-medium">
+            <div className="flex flex-wrap items-center gap-1 border-b border-line pb-2 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setActiveTab('monitoring')}
@@ -327,6 +328,17 @@ export default function ProjectDetail() {
                 <Zap className="w-3.5 h-3.5 text-tone-amber" />
                 <span>Chaos Injection</span>
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('requirements')}
+                className={`h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
+                  activeTab === 'requirements'
+                    ? 'bg-inset text-ink font-semibold shadow-sm'
+                    : 'text-muted hover:text-ink hover:bg-inset/50'
+                }`}
+              >
+                Requirements
+              </button>
 
               <Link
                 to={`/dashboard/projects/${projectId}/reports`}
@@ -338,6 +350,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* TAB 1: LIVE MONITORING */}
+            {activeTab === 'requirements' && <RequirementsWorkspace key={project.id} projectId={project.id} />}
             {activeTab === 'monitoring' && (
               <div className="space-y-3.5">
                 {/* Live Terminal */}

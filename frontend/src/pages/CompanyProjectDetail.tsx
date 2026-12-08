@@ -1,3 +1,4 @@
+import RequirementsWorkspace from '../components/RequirementsWorkspace';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -111,7 +112,7 @@ export default function CompanyProjectDetail() {
   const [project, setProject] = useState<ProjectDetailData | null>(null);
   const [testRuns, setTestRuns] = useState<TestRunItem[]>([]);
   const [isCopied, setIsCopied] = useState(false);
-  const [activeTab, setActiveTab] = useState<'monitoring' | 'specs' | 'faults'>('monitoring');
+  const [activeTab, setActiveTab] = useState<'monitoring' | 'specs' | 'faults' | 'requirements'>('monitoring');
   const [error, setError] = useState<string | null>(null);
 
   const fetchProjectDetails = async () => {
@@ -316,6 +317,17 @@ export default function CompanyProjectDetail() {
                 <Zap className="w-4 h-4 text-tone-amber" />
                 Manual Fault Injection
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('requirements')}
+                className={`px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                  activeTab === 'requirements'
+                    ? 'bg-violet-600 text-white shadow-lg shadow-violet-900/30'
+                    : 'bg-white/5 hover:bg-white/10 border border-line text-secondary hover:text-ink'
+                }`}
+              >
+                Requirements
+              </button>
 
               <Link
                 to={`/company/projects/${projectId}/analytics`}
@@ -330,6 +342,7 @@ export default function CompanyProjectDetail() {
             </div>
 
             {/* DEFAULT TAB: LIVE MONITORING */}
+            {activeTab === 'requirements' && <RequirementsWorkspace key={project.id} projectId={project.id} />}
             {activeTab === 'monitoring' && (
               <div className="space-y-8">
                 {/* Real-time Telemetry & Container Stream Terminal */}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { 
   ArrowLeft, 
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import UserLayout from '../components/UserLayout';
 import { Skeleton } from '../components/Skeleton';
+import CaseHistory from '../components/CaseHistory';
 import TestHistoryAnalytics, { TestRunItem } from '../components/TestHistoryAnalytics';
 import { apiFetch, getApiBaseUrl } from '../utils/api';
 import { checkAndRefreshToken } from '../utils/auth';
@@ -32,6 +33,7 @@ interface ProjectDetailData {
 export default function ProjectAnalyticsPage({ isCompanyView = false }: { isCompanyView?: boolean }) {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(true);
   const [project, setProject] = useState<ProjectDetailData | null>(null);
   const [testRuns, setTestRuns] = useState<TestRunItem[]>([]);
@@ -136,8 +138,8 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
           </div>
         ) : (
           <div className="space-y-3.5">
-            {/* Test History Analytics Component */}
-            <TestHistoryAnalytics testRuns={testRuns} isLoading={isLoading} />
+            {projectId && <CaseHistory key={projectId} projectId={projectId} />}
+            <TestHistoryAnalytics testRuns={testRuns} isLoading={isLoading} onOpenCases={id => setSearchParams({ caseRun: String(id) })} />
           </div>
         )}
       </div>

@@ -224,6 +224,7 @@ class TestRunSerializer(serializers.ModelSerializer):
             "executor_last_name",
             "team_id",
             "team_name",
+            "series",
             "suite_name",
             "status",
             "command",

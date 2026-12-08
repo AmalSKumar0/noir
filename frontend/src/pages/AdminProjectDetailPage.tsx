@@ -1,3 +1,5 @@
+import CaseHistory from '../components/CaseHistory';
+import RequirementsWorkspace from '../components/RequirementsWorkspace';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
@@ -551,6 +553,11 @@ export default function AdminProjectDetailPage() {
         {/* MAIN CONTENT */}
         {!isLoading && project && (
           <div className="space-y-6">
+            <CaseHistory key={project.id} projectId={project.id} />
+            <details className="rounded-lg border border-line bg-panel p-3">
+              <summary className="cursor-pointer font-semibold text-ink">Requirements</summary>
+              <RequirementsWorkspace key={project.id} projectId={project.id} />
+            </details>
 
             {/* ===================================================================
                 SECTION 5: PROJECT STATISTICS BAR

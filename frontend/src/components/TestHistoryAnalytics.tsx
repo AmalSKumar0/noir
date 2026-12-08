@@ -33,6 +33,7 @@ export interface TestRunItem {
   team_id: number | null;
   team_name: string | null;
   suite_name: string;
+  series?: string;
   status: 'passed' | 'failed' | 'running' | 'error';
   command: string;
   total_tests: number;
@@ -47,9 +48,10 @@ export interface TestRunItem {
 interface TestHistoryAnalyticsProps {
   testRuns: TestRunItem[];
   isLoading?: boolean;
+  onOpenCases?: (id: number) => void;
 }
 
-export default function TestHistoryAnalytics({ testRuns, isLoading = false }: TestHistoryAnalyticsProps) {
+export default function TestHistoryAnalytics({ testRuns, isLoading = false, onOpenCases }: TestHistoryAnalyticsProps) {
   const [statusFilter, setStatusFilter] = useState<'all' | 'passed' | 'failed'>('all');
   const [developerFilter, setDeveloperFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -378,6 +380,8 @@ export default function TestHistoryAnalytics({ testRuns, isLoading = false }: Te
                       {selectedRun.suite_name} (Run #{selectedRun.id})
                     </h3>
                   </div>
+                  {selectedRun.series && onOpenCases && <button type="button" className="text-xs text-accent underline"
+                    onClick={() => { onOpenCases(selectedRun.id); setSelectedRun(null); }}>View individual test results</button>}
                   <p className="text-xs font-mono text-secondary">
                     Executed: <span className="text-tone-violet">${selectedRun.command}</span> • Duration: {(selectedRun.duration_ms / 1000).toFixed(2)}s
                   </p>

@@ -1,5 +1,6 @@
 import json
 import shutil
+import shlex
 from pathlib import Path
 
 IGNORED_DIRS = {
@@ -21,12 +22,12 @@ def resolve_test_command(test_cmd: str, root: Path = Path(".")) -> str:
     Resolves test_cmd to an executable command by checking local virtualenvs (.venv, venv, env)
     and providing smart fallbacks if a binary (such as pytest) is missing.
     """
-    parts = test_cmd.strip().split()
+    parts = test_cmd.strip().split(maxsplit=1)
     if not parts:
         return test_cmd
 
     binary = parts[0]
-    args = parts[1:]
+    rest = parts[1] if len(parts) > 1 else ""
     venvs = ["venv", ".venv", "env", ".env"]
 
     venv_binary = None
@@ -37,8 +38,7 @@ def resolve_test_command(test_cmd: str, root: Path = Path(".")) -> str:
             break
 
     if venv_binary:
-        rest = " ".join(args)
-        return f"{venv_binary} {rest}".strip()
+        return f"{shlex.quote(venv_binary)} {rest}".strip()
 
     if shutil.which(binary) is not None:
         return test_cmd
@@ -52,6 +52,8 @@ def resolve_test_command(test_cmd: str, root: Path = Path(".")) -> str:
 
     python_exec = venv_python or (shutil.which("python3") or shutil.which("python") or "python")
 
+    python_exec = shlex.quote(python_exec)
+
     if binary == "pytest":
         if (root / "manage.py").exists():
             return f"{python_exec} manage.py test"
@@ -59,7 +61,6 @@ def resolve_test_command(test_cmd: str, root: Path = Path(".")) -> str:
             return f"{python_exec} -m unittest discover"
 
     if binary in ["python", "python3"]:
-        rest = " ".join(args)
         return f"{python_exec} {rest}".strip()
 
     return test_cmd
