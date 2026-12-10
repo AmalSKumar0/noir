@@ -17,6 +17,12 @@ import {
 import UserLayout from '../components/UserLayout';
 import { Skeleton } from '../components/Skeleton';
 import CaseHistory from '../components/CaseHistory';
+import IntelligenceStatusPanel from '../components/IntelligenceStatusPanel';
+import NoirLabWorkspace from '../components/NoirLabWorkspace';
+import ModelRegistryWorkspace from '../components/ModelRegistryWorkspace';
+import AnomalyWorkspace from '../components/AnomalyWorkspace';
+import PullRequestTests from '../components/PullRequestTests';
+import TelemetryWorkspace from '../components/TelemetryWorkspace';
 import TestHistoryAnalytics, { TestRunItem } from '../components/TestHistoryAnalytics';
 import { apiFetch, getApiBaseUrl } from '../utils/api';
 import { checkAndRefreshToken } from '../utils/auth';
@@ -138,7 +144,14 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
           </div>
         ) : (
           <div className="space-y-3.5">
+            {projectId && <IntelligenceStatusPanel key={`intel-${projectId}`} projectId={projectId} />}
+            {projectId && <NoirLabWorkspace key={`lab-${projectId}`} projectId={projectId} />}
+            {projectId && <ModelRegistryWorkspace key={`ml-${projectId}`} projectId={projectId} />}
+            {projectId && <AnomalyWorkspace key={`anom-${projectId}`} projectId={projectId} />}
+            {projectId && <TelemetryWorkspace key={`telemetry-${projectId}`} projectId={projectId} />}
             {projectId && <CaseHistory key={projectId} projectId={projectId} />}
+            {projectId && <PullRequestTests key={`pull-requests-${projectId}`} projectId={projectId}
+              analyticsPath={`${isCompanyView ? '/company' : '/dashboard'}/projects/${projectId}/analytics`} />}
             <TestHistoryAnalytics testRuns={testRuns} isLoading={isLoading} onOpenCases={id => setSearchParams({ caseRun: String(id) })} />
           </div>
         )}

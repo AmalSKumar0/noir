@@ -1,5 +1,5 @@
 
-from django.urls import path
+from django.urls import include, path
 from .views import (
     ProjectListView,
     ProjectCreateAPIView,
@@ -26,20 +26,35 @@ from .views import (
 )
 
 from .regression_drafts import TestDraftView
+from .loop_review import LoopReview
 from .regression_execution import RegressionPilotView
 
 from .requirements import RequirementList, RequirementDetail, RequirementDrafts
-from .case_history import JUnitImport, FlakyCandidates, CaseRunDetail
+from .case_history import JUnitImport, FlakyCandidates, CaseRunDetail, FailureGroups
+from .pr_selection import PullRequestTestSelectionView
+from .experiment_recommendations import ExperimentRecommendationsView
 
 urlpatterns = [
+    path("<str:identifier>/intelligence/", include("apps.intelligence.urls")),
+    path("<str:identifier>/campaigns/", include("apps.campaigns.urls")),
+    path("<str:identifier>/telemetry/", include("apps.telemetry.urls")),
+    path("<str:identifier>/lab/", include("apps.lab.urls")),
+    path("<str:identifier>/ml/", include("apps.ml_models.urls")),
     path("<str:identifier>/case-history/junit/", JUnitImport.as_view()),
     path("<str:identifier>/case-history/candidates/", FlakyCandidates.as_view()),
+    path("<str:identifier>/case-history/failure-groups/", FailureGroups.as_view()),
     path("<str:identifier>/case-history/runs/<int:run_id>/", CaseRunDetail.as_view()),
+    path("<str:identifier>/test-selection/", PullRequestTestSelectionView.as_view()),
+    path("<str:identifier>/experiment-recommendations/", ExperimentRecommendationsView.as_view()),
     path("<str:identifier>/requirements/", RequirementList.as_view()),
     path("<str:identifier>/requirements/<int:requirement_id>/", RequirementDetail.as_view()),
     path("<str:identifier>/requirements/<int:requirement_id>/test-drafts/", RequirementDrafts.as_view()),
     path("<str:identifier>/requirements/<int:requirement_id>/test-drafts/<int:index>/pilot/", RegressionPilotView.as_view()),
+    path("<str:identifier>/requirements/<int:requirement_id>/test-drafts/<int:index>/pilot/review/", LoopReview.as_view()),
+    path("<str:identifier>/requirements/<int:requirement_id>/test-drafts/<int:index>/pilot/decide/", LoopReview.as_view()),
     path("<str:identifier>/faults/<int:fault_id>/test-drafts/<int:index>/pilot/", RegressionPilotView.as_view(), name="regression_pilot"),
+    path("<str:identifier>/faults/<int:fault_id>/test-drafts/<int:index>/pilot/review/", LoopReview.as_view()),
+    path("<str:identifier>/faults/<int:fault_id>/test-drafts/<int:index>/pilot/decide/", LoopReview.as_view()),
     path("<str:identifier>/faults/<int:fault_id>/test-drafts/", TestDraftView.as_view(), name="fault_test_drafts"),
     path("all/", ProjectListView.as_view()),
     path("create/", ProjectCreateAPIView.as_view()),

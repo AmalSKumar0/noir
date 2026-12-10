@@ -122,6 +122,26 @@ class TestCaseResult(models.Model):
         constraints = [models.UniqueConstraint(fields=["run", "test_id"], name="unique_case_per_run")]
 
 
+class PullRequestTestSelection(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="test_selections")
+    base_commit = models.CharField(max_length=64)
+    head_commit = models.CharField(max_length=64)
+    environment = models.CharField(max_length=120)
+    changed_files = models.JSONField()
+    mapping = models.JSONField()
+    selected_test_ids = models.JSONField()
+    full_suite_required = models.BooleanField(default=False)
+    rationale = models.JSONField()
+    explanation = models.CharField(max_length=1000, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(
+            fields=["project", "head_commit", "environment"], name="unique_pr_test_selection"
+        )]
+
+
 class FaultInjection(models.Model):
     class FaultType(models.TextChoices):
         CONTAINER_STOP = "container_stop", "Container Stop"
@@ -226,6 +246,7 @@ class ApprovedRegressionTest(models.Model):
 
 
 class RegressionExecution(models.Model):
+    insight = models.JSONField(null=True, blank=True)
     approval = models.ForeignKey(ApprovedRegressionTest, on_delete=models.CASCADE, related_name="executions")
     run = models.OneToOneField(TestRun, on_delete=models.CASCADE)
     request_id = models.UUIDField(unique=True)

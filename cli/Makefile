@@ -19,3 +19,11 @@ test:
 
 clean:
 	rm -f $(BINARY_NAME)
+
+.PHONY: downloads
+downloads:
+	@set -e; for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do \
+		os=$${target%/*}; arch=$${target#*/}; name=noir-$$os-$$arch; \
+		if [ "$$os" = windows ]; then name=$$name.exe; fi; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build -trimpath $(LDFLAGS) -o "../frontend/public/downloads/$$name" .; \
+	done

@@ -1,3 +1,4 @@
+import { getApiBaseUrl } from '../utils/api';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -157,6 +158,10 @@ export default function QuickstartModal({
     }
   ];
 
+  const cli = /^http:\/\/(127\.0\.0\.1|localhost):8000$/.test(getApiBaseUrl()) ? 'noir --local' : 'noir';
+  const loginCommand = cli + ' login';
+  const connectCommand = cli + ' connect ' + (connectionCode || '<connection_code>');
+
   return (
     <Modal
       isOpen={isOpen}
@@ -170,7 +175,7 @@ export default function QuickstartModal({
           <div className="flex items-center gap-2">
             <Terminal className="w-5 h-5 text-tone-violet" />
             <span className="text-xs uppercase font-mono tracking-wider font-bold text-ink">
-              {isCompany ? 'Enterprise Telemetry CLI Setup' : 'AI Reliability Agent CLI'}
+              {isCompany ? 'Enterprise Telemetry CLI Setup' : 'Autonomous Reliability Agent CLI'}
             </span>
           </div>
 
@@ -274,13 +279,13 @@ export default function QuickstartModal({
                   <span className="w-6 h-6 rounded-full bg-violet-500/20 text-tone-violet flex items-center justify-center text-xs font-bold font-mono">01</span>
                   <span className="text-xs font-bold uppercase tracking-wider text-ink">Install Agent CLI</span>
                 </div>
-                <p className="text-xs text-muted">Install Noir CLI globally or inside your project Python environment:</p>
+                <p className="text-xs text-muted">Build and install the Go CLI from the Noir repository root.</p>
                 <div className="relative group">
                   <pre className="p-3 rounded-xl bg-inset border border-line text-xs font-mono text-tone-emerald overflow-x-auto">
-                    <code>pip install -e agent/   # Or npm install -g noir-agent</code>
+                    <code>make install</code>
                   </pre>
                   <button
-                    onClick={() => handleCopy('pip install -e agent/', 'step1')}
+                    onClick={() => handleCopy('make install', 'step1')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-white/5 text-muted hover:text-ink transition-all cursor-pointer"
                   >
                     {copiedCommand === 'step1' ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}
@@ -297,10 +302,10 @@ export default function QuickstartModal({
                 <p className="text-xs text-muted">Log in to authenticate your CLI session with your dashboard account:</p>
                 <div className="relative group">
                   <pre className="p-3 rounded-xl bg-inset border border-line text-xs font-mono text-tone-emerald overflow-x-auto">
-                    <code>noir login</code>
+                    <code>{loginCommand}</code>
                   </pre>
                   <button
-                    onClick={() => handleCopy('noir login', 'step2')}
+                    onClick={() => handleCopy(loginCommand, 'step2')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-white/5 text-muted hover:text-ink transition-all cursor-pointer"
                   >
                     {copiedCommand === 'step2' ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}
@@ -317,10 +322,10 @@ export default function QuickstartModal({
                 <p className="text-xs text-muted">Navigate to your project root directory and run connect with your connection code:</p>
                 <div className="relative group">
                   <pre className="p-3 rounded-xl bg-inset border border-line text-xs font-mono text-tone-emerald overflow-x-auto">
-                    <code>{connectionCode ? `noir connect ${connectionCode}` : 'noir connect <connection_code>'}</code>
+                    <code>{connectCommand}</code>
                   </pre>
                   <button
-                    onClick={() => handleCopy(connectionCode ? `noir connect ${connectionCode}` : 'noir connect <connection_code>', 'step3')}
+                    onClick={() => handleCopy(connectCommand, 'step3')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-white/5 text-muted hover:text-ink transition-all cursor-pointer"
                   >
                     {copiedCommand === 'step3' ? <Check className="w-3.5 h-3.5 text-tone-emerald" /> : <Copy className="w-3.5 h-3.5" />}

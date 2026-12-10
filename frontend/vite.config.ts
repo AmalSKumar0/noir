@@ -32,6 +32,7 @@ function installerScriptPlugin(targetUrl: string): Plugin {
     name: 'noir-installer-scripts-plugin',
     // Sync public files during build start
     buildStart() {
+      if (this.meta.watchMode) return;
       const publicDir = path.resolve(__dirname, 'public');
       replaceInFile(path.join(publicDir, 'install.sh'), false);
       replaceInFile(path.join(publicDir, 'install.ps1'), true);

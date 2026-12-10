@@ -69,6 +69,20 @@ function CandidateRow({ row, endpoint }: { row: Candidate; endpoint: string }) {
   const [summary, setSummary] = useState<{summary: string; runs: number[]} | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [groups, setGroups] = useState<{message: string; samples: number; run: number}[] | null>(null);
+  const [loadingGroups, setLoadingGroups] = useState(false);
+  async function showGroups() {
+    setError('');
+    setLoadingGroups(true);
+    try {
+      const query = new URLSearchParams({
+        test_id: row.test_id, pass_run: String(row.pass_run), fail_run: String(row.fail_run),
+      });
+      const data = await request<{groups: NonNullable<typeof groups>}>(endpoint + 'failure-groups/?' + query);
+      setGroups(data.groups);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not load failure messages.'); }
+    finally { setLoadingGroups(false); }
+  }
   async function summarize() {
     setError(''); setBusy(true);
     try { setSummary(await request(endpoint + 'candidates/', { test_id: row.test_id, pass_run: row.pass_run, fail_run: row.fail_run })); }
@@ -82,8 +96,19 @@ function CandidateRow({ row, endpoint }: { row: Candidate; endpoint: string }) {
     <div className="flex flex-wrap gap-3 items-center">
       <Link className="text-accent underline" to={evidenceLink(row.fail_run,row.test_id)}>Failed run #{row.fail_run}</Link>
       <Link className="text-accent underline" to={evidenceLink(row.pass_run,row.test_id)}>Passed run #{row.pass_run}</Link>
+      {groups === null && <button type="button" className={button} disabled={loadingGroups} onClick={showGroups}>
+        {loadingGroups ? 'Loading messages…' : 'Show failure messages'}
+      </button>}
       <button type="button" className={button} disabled={busy} onClick={summarize}>{busy ? 'Summarizing…' : 'Summarize failures'}</button>
     </div>
+    {groups && <div className="space-y-2">
+      <h5 className="font-medium text-ink">Most frequent failure messages (up to 5)</h5>
+      {groups.map(group => <div key={group.run} className="rounded bg-inset p-2">
+        <pre className="whitespace-pre-wrap break-words">{group.message || 'No message recorded'}</pre>
+        <span>{group.samples} {group.samples === 1 ? 'failure' : 'failures'} · </span>
+        <Link className="text-accent underline" to={evidenceLink(group.run, row.test_id)}>Run #{group.run}</Link>
+      </div>)}
+    </div>}
     {summary && <div className="rounded bg-inset p-2"><p>{summary.summary}</p>
       <div className="mt-2 flex flex-wrap gap-2">{summary.runs.map(id => <Link key={id} className="text-accent underline" to={evidenceLink(id,row.test_id)}>Run #{id}</Link>)}</div>
     </div>}

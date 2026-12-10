@@ -5,20 +5,7 @@
 [![Binary Size](https://img.shields.io/badge/binary-9.4MB-blue)]()
 [![Startup Latency](https://img.shields.io/badge/startup-<8ms-success)]()
 
-The **Noir CLI Agent** is an autonomous, AI-powered reliability engineering agent engineered for developer workspaces and CI/CD pipelines. This directory contains the production-grade, zero-dependency Go implementation that replaces the Python Typer agent.
-
----
-
-## ⚡ Why Go? (Architecture Decision Record)
-
-| Dimension | Python Agent (`agent/noir`) | Go Agent (`cli/noir`) | Improvement |
-| :--- | :--- | :--- | :--- |
-| **Startup Latency** | 450ms – 800ms (interpreter + import overhead) | **~8ms** (native binary) | **~100x faster** |
-| **Memory Footprint (RSS)** | 48MB – 75MB | **~9MB** | **~8x less memory** |
-| **Distribution** | Requires Python >=3.10, `pip`, virtualenv, compiled wheels | **Single statically-linked binary** | **Zero host dependencies** |
-| **Filesystem Traversal** | GIL-bound sequential walker | **Parallel goroutine directory scanner** | **~10x faster AST profile** |
-| **Docker Streaming** | Blocking subprocess loop | **Concurrent multiplexed stdout/stderr goroutine pipeline** | **Zero dropped frame telemetry** |
-| **Chaos Fault Engine** | Synchronous requests/time loops | **Lock-free concurrent probe loops with microsecond timers** | **Sub-millisecond RTO measurement** |
+The **Noir CLI Agent** is an autonomous, AI-powered reliability engineering agent engineered for developer workspaces and CI/CD pipelines. This directory contains the production-grade, zero-dependency Go implementation that powers the Noir CLI.
 
 ---
 
@@ -86,7 +73,7 @@ cli/
 ## 🚀 Installation & Build
 
 ### Prerequisites
-- Go 1.22 or higher (only needed to build from source)
+- Go version specified by go.mod (only needed to build from source)
 - Docker (optional, needed for container execution and chaos fault injection)
 
 ### Build & Install Locally

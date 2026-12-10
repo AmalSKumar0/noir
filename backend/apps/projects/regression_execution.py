@@ -6,6 +6,9 @@ from django.shortcuts import get_object_or_404
 from rest_framework import serializers
 from rest_framework.response import Response
 
+from apps.intelligence.interfaces import default_registry
+from apps.intelligence.policies import MAX_APPROVED_BUDGET
+
 from .models import TestCaseResult, ApprovedRegressionTest, RegressionExecution, RegressionTestDraft, TestRun
 from .regression_drafts import DraftSourceView, redact
 
@@ -61,10 +64,20 @@ class RunResult(serializers.Serializer):
 
 def history(draft):
     return [
-        {"revision": row.approval.revision, "commit": row.commit, "dirty": row.dirty,
-         "status": row.run.status, "output": row.run.logs, "id": row.run_id}
+        {
+            "revision": row.approval.revision,
+            "commit": row.commit,
+            "dirty": row.dirty,
+            "insight": row.insight,
+            "decision_record": row.decision_record.to_api_payload() if getattr(row, "decision_record", None) else None,
+            "attempt": row.run.attempt,
+            "status": row.run.status,
+            "output": row.run.logs,
+            "id": row.run_id,
+        }
         for row in RegressionExecution.objects.filter(approval__draft=draft)
-        .select_related("approval", "run").order_by("-id")[:50]
+        .select_related("approval", "run", "decision_record")
+        .order_by("-id")[:50]
     ]
 
 
@@ -74,9 +87,14 @@ class RegressionPilotView(DraftSourceView):
         draft = get_object_or_404(self.source.test_drafts, criterion_index=index)
         revision = serializers.IntegerField(min_value=1).run_validation(request.query_params.get("revision", draft.revision))
         approval = draft.approvals.filter(revision=revision).first()
-        return Response({"approval": {"source": approval.source, "digest": approval.digest,
-                                      "revision": approval.revision} if approval else None,
-                         "history": history(draft)})
+        return Response({
+            "approval": {"source": approval.source, "digest": approval.digest, "revision": approval.revision} if approval else None,
+            "history": history(draft),
+            "engine_status": {
+                **default_registry.engine_status_summary(project_id=self.project.pk),
+                "max_approved_budget": MAX_APPROVED_BUDGET,
+            },
+        })
 
     @transaction.atomic
     def post(self, request, index, **kwargs):
@@ -132,4 +150,15 @@ class RegressionPilotView(DraftSourceView):
                                       message=run.logs, duration_ms=data["duration_ms"])
         RegressionExecution.objects.create(run=run, approval=approval, request_id=data["request_id"],
                                            commit=data["commit"], dirty=data["dirty"])
+        try:
+            from apps.telemetry.pipeline import TelemetryIngestionPipeline
+
+            TelemetryIngestionPipeline().rebuild_summary_for_run(
+                project=self.project,
+                run=run,
+                fault_injection=draft.fault,
+                extra_payload={"expected_behavior": (approval.snapshot or {}).get("content", {}).get("assertion", "")},
+            )
+        except Exception:
+            pass
         return Response({"id": run.pk}, status=201)

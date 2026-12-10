@@ -1,11 +1,13 @@
 package auth
 
 import (
+	"github.com/zalando/go-keyring"
 	"os"
 	"testing"
 )
 
 func TestAuthStorage(t *testing.T) {
+	keyring.MockInit()
 	// Temporarily override HOME to isolate the test from user's real ~/.noir
 	origHome := os.Getenv("HOME")
 	tempHome, err := os.MkdirTemp("", "noir_auth_test_*")

@@ -10,9 +10,14 @@ class RegressionDraftTests(APITestCase):
     def setUp(self):
         owner = get_user_model().objects.create_user(username="author", email="author@example.com")
         project = Project.objects.create(owner=owner, title="Draft tests", connection_code="NR-DRAFT")
-        self.fault = FaultInjection.objects.create(project=project, requested_by=owner,
-            fault_type="network_delay", target="service", status="completed",
-            parameters={"delay_ms": 500, "api_key": "never-send"})
+        self.fault = FaultInjection.objects.create(
+            project=project,
+            requested_by=owner,
+            fault_type="network_delay",
+            target="service",
+            status="completed",
+            parameters={"delay_ms": 500, "api_key": "never-send"},
+        )
         self.url = f"/api/project/{project.pk}/faults/{self.fault.pk}/test-drafts/"
         self.client.force_authenticate(owner)
         self.criteria = [{"criterion": "Fallback", "expected": "", "actual": "Timeout at https://internal/?key=private", "passed": False}]
@@ -21,29 +26,40 @@ class RegressionDraftTests(APITestCase):
         report.start()
         self.addCleanup(report.stop)
 
-    @patch("apps.projects.regression_drafts.requests.post")
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test"})
-    def test_review_lifecycle(self, provider):
-        import json
+    @patch.dict("os.environ", {"OPENAI_API_KEY": ""}, clear=False)
+    def test_deterministic_template_review_lifecycle_without_ai_key(self):
         form = {"criterion_index": 0, "criterion": "Fallback"}
         self.assertEqual(self.client.post(self.url, form, format="json").data["code"], "expected_behavior_required")
-        provider.assert_not_called()
-        content = {"setup": "Enable fallback", "action": "Simulate delay", "assertion": "Fallback is served",
-                   "evidence_references": ["developer_expected"], "open_questions": []}
-        provider.return_value.json.return_value = {"choices": [{"message": {"content": json.dumps(content)}}]}
+
         form["expected_behavior"] = "Use fallback"
         created = self.client.post(self.url, form, format="json")
         self.assertEqual(created.status_code, 201, created.data)
-        payload = str(provider.call_args.kwargs["json"])
+        payload = str(created.data)
         for secret in ("never-send", "internal", "key=private"):
             self.assertNotIn(secret, payload)
         self.assertIn("parameters.delay_ms", payload)
+        self.assertIn("developer_expected", created.data["content"]["evidence_references"])
         self.assertEqual(self.client.post(self.url, form, format="json").status_code, 200)
-        provider.assert_called_once()
-        edit = {"criterion_index": 0, "revision": 1, "content": dict(content, assertion="Cached response is served")}
+
+        edit = {
+            "criterion_index": 0,
+            "revision": 1,
+            "content": dict(created.data["content"], assertion="Cached response is served"),
+        }
         self.assertEqual(self.client.patch(self.url, edit, format="json").status_code, 200)
         self.assertEqual(self.client.patch(self.url, edit, format="json").status_code, 409)
         self.assertEqual(self.client.get(self.url).data[0]["content"], edit["content"])
+
+    def test_unsupported_fault_template_requests_input(self):
+        self.fault.fault_type = "custom_unknown_fault"
+        self.fault.save(update_fields=["fault_type"])
+        response = self.client.post(
+            self.url,
+            {"criterion_index": 0, "criterion": "Fallback", "expected_behavior": "Use fallback"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.data["code"], "unsupported_fault_template")
 
     def test_edit_without_source_expectation(self):
         self.fault.test_drafts.create(criterion_index=0, evidence={}, content={})

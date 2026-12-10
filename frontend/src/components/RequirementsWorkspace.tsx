@@ -79,6 +79,10 @@ export default function RequirementsWorkspace({ projectId }: { projectId: number
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [attempt, setAttempt] = useState(0);
+  const [needsStructure, setNeedsStructure] = useState(false);
+  const [behaviorTitle, setBehaviorTitle] = useState('');
+  const [behaviorExcerpt, setBehaviorExcerpt] = useState('');
+  const [behaviorQuestions, setBehaviorQuestions] = useState('');
   useEffect(() => {
     let active = true;
     setLoading(true);
@@ -90,21 +94,54 @@ export default function RequirementsWorkspace({ projectId }: { projectId: number
     return () => { active = false; };
   }, [endpoint, attempt]);
 
-  async function create() {
+  async function create(useExplicitStructure = false) {
     setBusy(true); setError('');
     try {
-      const item: Requirement = await requestDrafts(endpoint, 'POST', { text });
+      const payload: Record<string, unknown> = { text };
+      if (useExplicitStructure) {
+        payload.behaviors = [{
+          title: behaviorTitle.trim(),
+          excerpt: behaviorExcerpt.trim(),
+          questions: behaviorQuestions.split('\n').map(q => q.trim()).filter(Boolean),
+        }];
+      }
+      const item: Requirement = await requestDrafts(endpoint, 'POST', payload);
       setItems(old => [item, ...old]); setSelected(item.id); setText('');
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not analyze the requirement.'); }
+      setNeedsStructure(false); setBehaviorTitle(''); setBehaviorExcerpt(''); setBehaviorQuestions('');
+    } catch (e) {
+      if (e instanceof Error && 'code' in e && (e as { code?: string }).code === 'structured_input_required') {
+        setNeedsStructure(true);
+        if (!behaviorExcerpt) setBehaviorExcerpt(text.trim());
+      }
+      setError(e instanceof Error ? e.message : 'Could not analyze the requirement.');
+    }
     finally { setBusy(false); }
   }
 
   return <section className="space-y-4 rounded-lg border border-line bg-panel p-4 text-sm text-secondary">
-    <h3 className="font-semibold text-ink">Draft from requirement</h3>
+    <div>
+      <h3 className="font-semibold text-ink">Draft from requirement</h3>
+      <p className="text-xs text-muted">Uses deterministic behavior templates or explicit developer-supplied structure (no external AI).</p>
+    </div>
     <label className="block">Acceptance criteria
-      <textarea rows={3} className={field} value={text} maxLength={3000} disabled={busy} onChange={e => setText(e.target.value)} />
+      <textarea rows={3} className={field} value={text} maxLength={3000} disabled={busy} onChange={e => { setText(e.target.value); setNeedsStructure(false); }} />
     </label>
-    <button type="button" className={button} disabled={!text.trim() || busy || loading} onClick={create}>
+    {needsStructure && <div className="space-y-2 rounded border border-amber-500/30 bg-inset p-3 text-xs">
+      <p className="font-semibold text-tone-amber">Clarify behavior structure for deterministic template generation</p>
+      <label className="block">Behavior title
+        <input className={field} value={behaviorTitle} maxLength={250} onChange={e => setBehaviorTitle(e.target.value)} placeholder="e.g. Return cached value after two timeouts" />
+      </label>
+      <label className="block">Exact contiguous quote from acceptance criteria
+        <textarea rows={2} className={field} value={behaviorExcerpt} maxLength={3000} onChange={e => setBehaviorExcerpt(e.target.value)} />
+      </label>
+      <label className="block">Open clarifying questions (optional, one per line)
+        <textarea rows={2} className={field} value={behaviorQuestions} onChange={e => setBehaviorQuestions(e.target.value)} placeholder="What cache TTL applies?" />
+      </label>
+      <button type="button" className={button} disabled={!behaviorTitle.trim() || !behaviorExcerpt.trim() || busy} onClick={() => create(true)}>
+        {busy ? 'Saving…' : 'Create from structured behavior'}
+      </button>
+    </div>}
+    <button type="button" className={button} disabled={!text.trim() || busy || loading} onClick={() => create(false)}>
       {busy ? 'Analyzing…' : 'Identify test behaviors'}
     </button>
     {error && <p role="alert" className="text-tone-rose">{error} <button type="button" className={button} onClick={() => setAttempt(n => n + 1)}>Reload list</button></p>}

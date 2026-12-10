@@ -4,7 +4,6 @@
 
 [![Backend CI](https://img.shields.io/badge/Backend-Django%206.1%20%7C%20DRF-092E20?logo=django)](file:///home/amalskumar/projects/College%20Projects/Continues/noir/backend)
 [![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%7C%20TypeScript%20%7C%20Vite-61DAFB?logo=react)](file:///home/amalskumar/projects/College%20Projects/Continues/noir/frontend)
-[![Agent](https://img.shields.io/badge/Agent-Typer%20%7C%20Docker%20SDK-2496ED?logo=docker)](file:///home/amalskumar/projects/College%20Projects/Continues/noir/agent)
 [![Tests](https://img.shields.io/badge/Tests-255%20Passing%20(Unit%20%7C%20API%20%7C%20E2E)-success)](file:///home/amalskumar/projects/College%20Projects/Continues/noir/test)
 
 ---
@@ -113,16 +112,16 @@ graph TD
   - `apps.cli`: CLI integration endpoints.
 - High-fidelity reporting engine (`apps/projects/chaos_reporting.py`) delivering statistical aggregation, finding generation, hypothesis validation, and collective project summaries.
 
-### 3. Noir CLI Agent (`agent/`)
-- Standalone Python CLI built with Typer, Rich, HTTPX, and Docker SDK.
+### 3. Noir CLI Agent (`cli/`)
+- Native Go CLI built with Cobra.
 - Manages local project pairing, workspace scanning, daemon execution (`noir fault listen`), and standalone fault injection (`noir fault inject`).
 - Runs local health probes (`SteadyStateEvaluator`), executes container operations via `DockerManager`, enforces automatic rollback, and computes raw telemetry.
 
-### 4. Chaos Engine (`agent/noir/faults/`)
+### 4. Chaos Engine (`cli/internal/faults/`)
 - Pure Python modular fault execution library with parameter validation, execution sandboxing, and guaranteed rollback hooks.
 - Direct Linux traffic control integration (`tc netem`) and resource allocation stressors (`dd`, `kill`, cgroup throttling).
 
-### 5. Measurement Engine (`agent/noir/faults/experiment.py` & `backend/apps/projects/chaos_reporting.py`)
+### 5. Measurement Engine (`cli/internal/faults/experiment.go` & `backend/apps/projects/chaos_reporting.py`)
 - Independent, double-verified measurement implementations on both agent and backend.
 - Enforces strict safety gates for P95/P99 sample counts, 3-sigma anomaly detection, consecutive healthy probe streaks for recovery, and evidence confidence scoring.
 
@@ -192,7 +191,7 @@ Noir adheres to the core axiom: **Noir must never claim a system behavior that i
 
 ## Supported Fault Injection Types
 
-All faults are validated against strict parameter boundaries and registered in [`agent/noir/faults/registry.py`](file:///home/amalskumar/projects/College%20Projects/Continues/noir/agent/noir/faults/registry.py):
+All faults are validated against strict parameter boundaries and registered in [`cli/internal/faults/registry.go`](file:///home/amalskumar/projects/College%20Projects/Continues/noir/cli/internal/faults/registry.go):
 
 | Fault Type | Target | Parameters | Constraints | Rollback Behavior |
 |---|---|---|---|---|
@@ -341,9 +340,8 @@ npm run dev # Launches Vite dev server on http://localhost:3000
 
 ### 3. Agent Setup
 ```bash
-cd agent
-python -m venv .venv
-./.venv/bin/pip install -e .
+make install
+noir --local doctor
 noir --help
 ```
 
@@ -363,7 +361,7 @@ Testing Pyramid:
 │       (DRF Endpoints, Permissions, WebSocket 4003)      │
 ├─────────────────────────────────────────────────────────┤
 │          Agent CLI & Fault Lifecycle Safety Tests       │
-│        (Typer CLI, Cancellation, Rollback Guarantees)    │
+│        (Go CLI, Cancellation, Rollback Guarantees)    │
 ├─────────────────────────────────────────────────────────┤
 │    Pure-Python Measurement & Statistical Invariant Tests│
 │ (30 Invariants, Null Preservation, P95/P99 Gates, RTO)  │
@@ -380,7 +378,7 @@ Testing Pyramid:
 PYTHONPATH=. ./backend/venv/bin/pytest test/test_experiment_engine.py -v
 
 # 3. Run Agent CLI and Fault Lifecycle Tests (57 tests)
-cd agent && ./.venv/bin/pytest -v && cd ..
+make test
 
 # 4. Run Frontend TypeScript Typecheck
 cd frontend && npm run lint
@@ -404,9 +402,6 @@ cd frontend && npm run build
 | **Measurement** | RTO Boundary (Exact vs +1ms) | ❌ | ✅ | N/A | **TESTED** | `apps/projects/test_measurement_invariants.py` |
 | **Measurement** | Recovery Confirmation Streak | ❌ | ✅ | N/A | **TESTED** | `test/test_experiment_engine.py` |
 | **Measurement** | Sampling Resolution Warning | ❌ | ✅ | N/A | **TESTED** | `test/test_experiment_engine.py` |
-| **Chaos Engine** | 6 Fault Types Parameter Bounds | ❌ | ✅ | N/A | **TESTED** | `agent/tests/test_faults.py` |
-| **Chaos Engine** | Cancellation Before Execution | ❌ | ✅ | N/A | **TESTED** | `agent/tests/test_fault_lifecycle_safety.py` |
-| **Chaos Engine** | Exception Rollback Guarantee | ❌ | ✅ | N/A | **TESTED** | `agent/tests/test_fault_lifecycle_safety.py` |
 | **Backend API** | Developer & Company Registration | 🟡 | ✅ | N/A | **TESTED** | `apps/accounts/tests.py` |
 | **Backend API** | JWT Login, Refresh, & Claims | 🟡 | ✅ | N/A | **TESTED** | `apps/accounts/tests.py` |
 | **Backend API** | Notification Management | 🟡 | ✅ | N/A | **TESTED** | `apps/accounts/tests.py` |
@@ -415,9 +410,6 @@ cd frontend && npm run build
 | **Backend API** | Concurrency Policy Limits | ❌ | ✅ | N/A | **TESTED** | `apps/projects/test_fault_execution.py` |
 | **WebSocket** | Auth Rejection (Code 4003) | ❌ | ✅ | N/A | **TESTED** | `apps/projects/test_websocket_consumer.py` |
 | **WebSocket** | Channel Group Broadcast | ❌ | ✅ | N/A | **TESTED** | `apps/projects/test_websocket_consumer.py` |
-| **Agent CLI** | Whoami, Status, Doctor, Fault List | ❌ | ✅ | N/A | **TESTED** | `agent/tests/test_cli_commands.py` |
-| **Agent CLI** | Compose Container Discovery | ❌ | ✅ | N/A | **TESTED** | `agent/tests/test_docker_detector.py` |
-| **Agent CLI** | Local OAuth Callback Server | ❌ | ✅ | N/A | **TESTED** | `agent/tests/test_oauth_login.py` |
 | **Frontend UI** | Landing Page & Contact Form | ✅ | ❌ | N/A | **TESTED** | `test/suites/test_01_landing_and_public.py` |
 | **Frontend UI** | Client Live Form Validations | ✅ | ❌ | N/A | **TESTED** | `test/suites/test_02_auth_and_registration.py` |
 | **Frontend UI** | Route Guards & Role Boundaries | ✅ | ❌ | N/A | **TESTED** | `test/suites/test_03_route_guards_and_security.py` |
@@ -469,3 +461,7 @@ Browser-level Selenium testing is essential for verifying visual controls and cl
 - [ ] Distributed Remote Agent Orchestration across Kubernetes Clusters
 - [ ] Prometheus / OpenTelemetry In-Fault Telemetry Ingestion
 - [ ] PDF Export Native Server-Side Generation
+
+## Local development and releases
+
+Start the API and frontend with `make dev`. See [development and GitHub deployment setup](docs/development-and-release.md).

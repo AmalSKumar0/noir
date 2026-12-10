@@ -1,0 +1,43 @@
+from django.urls import path
+
+from .views import (
+    CampaignApprovedTestsView,
+    CampaignAttemptAckView,
+    CampaignAttemptResultView,
+    CampaignAttemptsView,
+    CampaignCancelView,
+    CampaignCleanupVerifyView,
+    CampaignDetailView,
+    CampaignDispatchView,
+    CampaignEmergencyStopView,
+    CampaignEventsView,
+    CampaignListCreateView,
+    CampaignPauseView,
+    CampaignReconcileView,
+    CampaignReportView,
+    CampaignResumeView,
+    CampaignRunnerHeartbeatView,
+    CampaignStartView,
+    CampaignValidateView,
+)
+
+urlpatterns = [
+    path("", CampaignListCreateView.as_view(), name="campaign_list_create"),
+    path("approved-tests/", CampaignApprovedTestsView.as_view(), name="campaign_approved_tests"),
+    path("reconcile/", CampaignReconcileView.as_view(), name="campaign_reconcile"),
+    path("runners/heartbeat/", CampaignRunnerHeartbeatView.as_view(), name="campaign_runner_heartbeat"),
+    path("<int:campaign_id>/", CampaignDetailView.as_view(), name="campaign_detail"),
+    path("<int:campaign_id>/validate/", CampaignValidateView.as_view(), name="campaign_validate"),
+    path("<int:campaign_id>/start/", CampaignStartView.as_view(), name="campaign_start"),
+    path("<int:campaign_id>/pause/", CampaignPauseView.as_view(), name="campaign_pause"),
+    path("<int:campaign_id>/resume/", CampaignResumeView.as_view(), name="campaign_resume"),
+    path("<int:campaign_id>/cancel/", CampaignCancelView.as_view(), name="campaign_cancel"),
+    path("<int:campaign_id>/emergency-stop/", CampaignEmergencyStopView.as_view(), name="campaign_emergency_stop"),
+    path("<int:campaign_id>/attempts/", CampaignAttemptsView.as_view(), name="campaign_attempts"),
+    path("<int:campaign_id>/events/", CampaignEventsView.as_view(), name="campaign_events"),
+    path("<int:campaign_id>/report/", CampaignReportView.as_view(), name="campaign_report"),
+    path("<int:campaign_id>/dispatch/", CampaignDispatchView.as_view(), name="campaign_dispatch"),
+    path("<int:campaign_id>/attempts/<uuid:attempt_uid>/ack/", CampaignAttemptAckView.as_view(), name="campaign_attempt_ack"),
+    path("<int:campaign_id>/attempts/<uuid:attempt_uid>/result/", CampaignAttemptResultView.as_view(), name="campaign_attempt_result"),
+    path("<int:campaign_id>/cleanup/verify/", CampaignCleanupVerifyView.as_view(), name="campaign_cleanup_verify"),
+]

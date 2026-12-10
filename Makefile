@@ -13,3 +13,7 @@ test:
 
 clean:
 	$(MAKE) -C cli clean
+
+.PHONY: dev
+dev:
+	bash scripts/dev.sh

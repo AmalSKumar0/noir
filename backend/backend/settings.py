@@ -2,6 +2,8 @@ from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
 import os
+import shutil
+import tempfile
 
 load_dotenv()
 
@@ -162,6 +164,11 @@ INSTALLED_APPS = [
     'apps.cli',
     'apps.users',
     'apps.projects',
+    'apps.intelligence',
+    'apps.campaigns',
+    'apps.telemetry',
+    'apps.lab',
+    'apps.ml_models',
 ]
 
 ASGI_APPLICATION = 'backend.asgi.application'
@@ -233,10 +240,33 @@ if PSQL_NAME and PSQL_HOST:
         "default": _db_config
     }
 else:
+    def _ensure_sqlite_tmpdir(fallback_dir: Path) -> None:
+        """Avoid SQLite falling back to /var/tmp when root is full."""
+        existing = os.environ.get("SQLITE_TMPDIR")
+        if existing and os.path.isdir(existing) and os.access(existing, os.W_OK):
+            try:
+                if shutil.disk_usage(existing).free >= 16 * 1024 * 1024:
+                    return
+            except OSError:
+                pass
+        for candidate in (Path(tempfile.gettempdir()), fallback_dir):
+            try:
+                candidate.mkdir(parents=True, exist_ok=True)
+                if os.access(candidate, os.W_OK) and shutil.disk_usage(candidate).free >= 16 * 1024 * 1024:
+                    os.environ["SQLITE_TMPDIR"] = str(candidate)
+                    return
+            except OSError:
+                continue
+
+    _sqlite_path = Path(os.getenv("NOIR_SQLITE_PATH") or (BASE_DIR / "db.sqlite3"))
+    _ensure_sqlite_tmpdir(_sqlite_path.parent / ".sqlite_tmp")
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": _sqlite_path,
+            "OPTIONS": {
+                "init_command": "PRAGMA temp_store = MEMORY;",
+            },
         }
     }
 
@@ -323,7 +353,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
     "http://localhost:5174",
     "http://127.0.0.1:5174",
-    "https://aistudio.google.com"
 ]
 
 if FRONTEND_BASE_URL and FRONTEND_BASE_URL.rstrip('/') not in CORS_ALLOWED_ORIGINS:

@@ -8,11 +8,19 @@ import (
 	"noir-cli/internal/ui"
 )
 
+var localBackend bool
+
 var rootCmd = &cobra.Command{
-	Use:     "noir",
+	Use: "noir",
+	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+		if localBackend {
+			return os.Setenv("NOIR_API_URL", "http://127.0.0.1:8000")
+		}
+		return nil
+	},
 	Version: "2.4.1",
-	Short:   "Noir CLI - AI-powered reliability engineering agent.",
-	Long:    `Noir CLI is an autonomous, AI-powered reliability engineering agent designed to run in developer local workspaces and CI/CD pipelines.`,
+	Short:   "Noir CLI - Autonomous reliability & chaos engineering agent.",
+	Long:    `Noir CLI is a local-first autonomous reliability engineering agent designed to run in developer workspaces and CI/CD pipelines.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		ui.PrintBanner()
 		fmt.Println("\nRun \"noir --help\" to get started.")
@@ -21,12 +29,15 @@ var rootCmd = &cobra.Command{
 
 func Execute() {
 	if err := rootCmd.Execute(); err != nil {
+		if e, ok := err.(*runExit); ok && e.status == "error" {
+			os.Exit(2)
+		}
 		os.Exit(1)
 	}
 }
 
 func init() {
-	// Add subcommands
+	rootCmd.PersistentFlags().BoolVar(&localBackend, "local", false, "Use the local development API on port 8000")
 	rootCmd.AddCommand(connectCmd)
 	rootCmd.AddCommand(initCmd)
 	rootCmd.AddCommand(disconnectCmd)

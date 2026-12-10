@@ -1,59 +1,110 @@
-name: Deploy Noir Backend to AWS
-
+name: Release Noir
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'backend/**'
-      - '.github/workflows/deploy-backend-aws.yml'
+    branches: [main]
   workflow_dispatch:
-
+permissions:
+  contents: read
+concurrency:
+  group: noir-production
+  cancel-in-progress: false
 env:
-  AWS_REGION: ap-south-2
-  ECR_REPOSITORY: noir-backend
-  IMAGE_TAG: ${{ github.sha }}
-
+  AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-2' }}
+  ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY || 'noir-backend' }}
 jobs:
-  build-and-push:
-    name: Build & Push Docker Image to Amazon ECR
+  verify:
+    uses: ./.github/workflows/verify.yml
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
     runs-on: ubuntu-latest
-
+    timeout-minutes: 45
+    environment: production
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      API_URL: ${{ vars.PRODUCTION_API_URL }}
+      CLUSTER: ${{ vars.ECS_CLUSTER }}
+      SERVICE: ${{ vars.ECS_SERVICE }}
+      CONTAINER: ${{ vars.ECS_CONTAINER || 'noir-backend' }}
+      APP_RUNNER: ${{ vars.APP_RUNNER_SERVICE_ARN }}
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - uses: actions/checkout@v4
+      - name: Check production configuration
+        run: |
+          : "${VERCEL_TOKEN:?}" "${VERCEL_ORG_ID:?}" "${VERCEL_PROJECT_ID:?}" "${API_URL:?}"
+          if [[ -z "$APP_RUNNER" ]]; then : "${CLUSTER:?}" "${SERVICE:?}"; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cli/go.mod
+          cache-dependency-path: cli/go.sum
+      - run: make -C cli downloads
+      - name: Prepare production frontend
+        run: |
+          npm install --global vercel@48
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          VITE_API_BASE_URL="$API_URL" vercel build --prod --token="$VERCEL_TOKEN"
+      - uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
-
-      - name: Log in to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
-
-      - name: Ensure Amazon ECR Repository Exists
-        run: |
-          aws ecr describe-repositories --repository-names ${{ env.ECR_REPOSITORY }} --region ${{ env.AWS_REGION }} || \
-          aws ecr create-repository --repository-name ${{ env.ECR_REPOSITORY }} --region ${{ env.AWS_REGION }} || true
-
-      - name: Build, Tag, and Push Docker Image
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - name: Build and publish revision
         env:
-          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
         run: |
-          cd backend
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -t $ECR_REGISTRY/$ECR_REPOSITORY:latest .
-          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
-          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
-
-      # Optional: Trigger AWS App Runner deployment (uncomment if using App Runner)
-      # - name: Deploy to AWS App Runner
-      #   run: |
-      #     aws apprunner start-deployment --service-arn ${{ secrets.AWS_APP_RUNNER_SERVICE_ARN }}
-
-      # Optional: Update ECS Service (uncomment if using ECS Fargate)
-      # - name: Update ECS Service
-      #   run: |
-      #     aws ecs update-service --cluster noir-cluster --service noir-backend-service --force-new-deployment
+          aws ecr describe-repositories --repository-names "$ECR_REPOSITORY" >/dev/null || aws ecr create-repository --repository-name "$ECR_REPOSITORY"
+          image="$REGISTRY/$ECR_REPOSITORY:$GITHUB_SHA"
+          docker build -t "$image" backend
+          docker push "$image"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Read active ECS task definition
+        if: env.APP_RUNNER == ''
+        run: |
+          task=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --query 'services[0].taskDefinition' --output text)
+          aws ecs describe-task-definition --task-definition "$task" --query taskDefinition > "$RUNNER_TEMP/task.json"
+      - uses: aws-actions/amazon-ecs-render-task-definition@v1
+        if: env.APP_RUNNER == ''
+        id: task
+        with:
+          task-definition: ${{ runner.temp }}/task.json
+          container-name: ${{ env.CONTAINER }}
+          image: ${{ env.IMAGE }}
+      - uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        id: deploy
+        if: env.APP_RUNNER == ''
+        with:
+          cluster: ${{ env.CLUSTER }}
+          service: ${{ env.SERVICE }}
+          task-definition: ${{ steps.task.outputs.task-definition }}
+          wait-for-service-stability: true
+      - name: Confirm ECS retained the new revision
+        if: env.APP_RUNNER == ''
+        env:
+          EXPECTED_TASK: ${{ steps.deploy.outputs.task-definition-arn }}
+        run: |
+          active=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --query 'services[0].taskDefinition' --output text)
+          test "$active" = "$EXPECTED_TASK"
+      - name: Update App Runner and wait for this release
+        if: env.APP_RUNNER != ''
+        run: |
+          aws apprunner describe-service --service-arn "$APP_RUNNER" --query Service.SourceConfiguration |
+            jq --arg image "$IMAGE" '.ImageRepository.ImageIdentifier = $image' > "$RUNNER_TEMP/source.json"
+          op=$(aws apprunner update-service --service-arn "$APP_RUNNER" --source-configuration "file://$RUNNER_TEMP/source.json" --query OperationId --output text)
+          for i in {1..90}; do
+            state=$(aws apprunner list-operations --service-arn "$APP_RUNNER" --query "OperationSummaryList[?Id=='$op'].Status | [0]" --output text)
+            case "$state" in SUCCEEDED) exit 0;; FAILED|ROLLBACK_*) exit 1;; esac
+            sleep 10
+          done
+          exit 1
+      - name: Check public API and publish frontend
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-all-errors --max-time 15 "${API_URL%/}/api/health/?deep=1" | jq -e '.database == "connected" and (.cache == null or .cache == "connected")'
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$url/" -o /dev/null

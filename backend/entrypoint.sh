@@ -44,13 +44,13 @@ fi
 # Run database migrations (enabled by default, can disable with RUN_MIGRATIONS=false)
 if [ "${RUN_MIGRATIONS:-true}" != "false" ]; then
     echo "==> [Noir Backend] Running database migrations..."
-    python manage.py migrate --noinput || echo "==> [Noir Backend] Warning: Migration encountered an issue, check logs."
+    python manage.py migrate --noinput
 fi
 
 # Collect static files (enabled by default, can disable with COLLECT_STATIC=false)
 if [ "${COLLECT_STATIC:-true}" != "false" ]; then
     echo "==> [Noir Backend] Collecting static files..."
-    python manage.py collectstatic --noinput || true
+    python manage.py collectstatic --noinput
 fi
 
 # Support dynamic PORT (e.g. AWS App Runner or custom port override)

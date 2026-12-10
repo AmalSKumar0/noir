@@ -33,6 +33,7 @@ import { Skeleton } from '../components/Skeleton';
 import LiveStreamTerminal from '../components/LiveStreamTerminal';
 import TestHistoryAnalytics, { TestRunItem } from '../components/TestHistoryAnalytics';
 import FaultInjectionPanel from '../components/FaultInjectionPanel';
+import CampaignWorkspace from '../components/CampaignWorkspace';
 import { apiFetch, getApiBaseUrl } from '../utils/api';
 import { checkAndRefreshToken } from '../utils/auth';
 import { formatLastUpdated } from './Dashboard';
@@ -87,7 +88,7 @@ export default function ProjectDetail() {
   const [testRuns, setTestRuns] = useState<TestRunItem[]>([]);
   const [isLoadingTestRuns, setIsLoadingTestRuns] = useState(true);
   const [isCopied, setIsCopied] = useState(false);
-  const [activeTab, setActiveTab] = useState<'monitoring' | 'specs' | 'faults' | 'requirements'>('monitoring');
+  const [activeTab, setActiveTab] = useState<'monitoring' | 'specs' | 'faults' | 'requirements' | 'campaigns'>('monitoring');
   const [error, setError] = useState<string | null>(null);
 
   const fetchProjectDetails = async () => {
@@ -339,6 +340,17 @@ export default function ProjectDetail() {
               >
                 Requirements
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('campaigns')}
+                className={`h-7 px-3 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer ${
+                  activeTab === 'campaigns'
+                    ? 'bg-inset text-ink font-semibold shadow-sm'
+                    : 'text-muted hover:text-ink hover:bg-inset/50'
+                }`}
+              >
+                Campaigns
+              </button>
 
               <Link
                 to={`/dashboard/projects/${projectId}/reports`}
@@ -351,6 +363,7 @@ export default function ProjectDetail() {
 
             {/* TAB 1: LIVE MONITORING */}
             {activeTab === 'requirements' && <RequirementsWorkspace key={project.id} projectId={project.id} />}
+            {activeTab === 'campaigns' && <CampaignWorkspace key={`campaigns-${project.id}`} projectId={project.id} connectionCode={project.connection_code} />}
             {activeTab === 'monitoring' && (
               <div className="space-y-3.5">
                 {/* Live Terminal */}

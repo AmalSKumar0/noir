@@ -29,7 +29,8 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle,
-  Activity
+  Activity,
+  Sparkles
 } from 'lucide-react';
 import Modal from './Modal';
 import FaultDetailModal from './FaultDetailModal';
@@ -89,6 +90,20 @@ export type FaultTypeKey =
   | 'network_loss' 
   | 'cpu_stress' 
   | 'memory_stress';
+
+interface ExperimentProposal {
+  title: string;
+  fault_type: FaultTypeKey;
+  target: string;
+  hypothesis: string;
+  expected_behavior: string;
+  pass_criteria: string;
+  parameters: Record<string, number>;
+  rationale: string;
+  evidence_run_ids: number[];
+  open_questions: string[];
+  priority: number;
+}
 
 interface FaultTypeMeta {
   key: FaultTypeKey;
@@ -167,6 +182,11 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
   const [probeUrl, setProbeUrl] = useState('');
   const [hypothesis, setHypothesis] = useState('');
   const [expectedBehavior, setExpectedBehavior] = useState('');
+  const [passCriteria, setPassCriteria] = useState('');
+  const [experimentProposals, setExperimentProposals] = useState<ExperimentProposal[]>([]);
+  const [proposalTargets, setProposalTargets] = useState<string[]>([]);
+  const [isLoadingProposals, setIsLoadingProposals] = useState(false);
+  const [proposalError, setProposalError] = useState('');
   const [showAdvancedProbe, setShowAdvancedProbe] = useState(false);
   const [rtoTargetSec, setRtoTargetSec] = useState<number>(5.0);
   const [selectedFaultType, setSelectedFaultType] = useState<FaultTypeKey>('cpu_stress');
@@ -536,6 +556,9 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
     if (expectedBehavior.trim()) {
       params.expected_behavior = expectedBehavior.trim();
     }
+    if (passCriteria.trim()) {
+      params.pass_criteria = passCriteria.trim();
+    }
     if (rtoTargetSec && rtoTargetSec > 0) {
       params.rto_target_seconds = rtoTargetSec;
     }
@@ -661,6 +684,53 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
     setTimeout(() => setCopiedCmd(null), 2000);
   };
 
+  const requestExperimentProposals = async () => {
+    setIsLoadingProposals(true);
+    setProposalError('');
+    try {
+      const response = await apiFetch(`/api/project/${projectIdentifier}/experiment-recommendations/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || 'Could not generate experiment proposals.');
+      setExperimentProposals(data.proposals || []);
+      setProposalTargets(data.available_targets || []);
+    } catch (error) {
+      setProposalError(error instanceof Error ? error.message : 'Could not generate experiment proposals.');
+    } finally {
+      setIsLoadingProposals(false);
+    }
+  };
+
+  const updateProposal = (index: number, changes: Partial<ExperimentProposal>) => {
+    setExperimentProposals(current => current.map((proposal, currentIndex) =>
+      currentIndex === index ? { ...proposal, ...changes } : proposal
+    ));
+  };
+
+  const useProposal = (proposal: ExperimentProposal) => {
+    setSelectedFaultType(proposal.fault_type);
+    setTargetContainer(proposal.target);
+    setProbeUrl('');
+    setHypothesis(proposal.hypothesis);
+    setExpectedBehavior(proposal.expected_behavior);
+    setPassCriteria(proposal.pass_criteria);
+    setDurationSec(proposal.parameters.duration ?? 15);
+    setTimeoutSec(proposal.parameters.timeout ?? 10);
+    setLatencyMs(proposal.parameters.latency_ms ?? 500);
+    setJitterMs(proposal.parameters.jitter_ms ?? 50);
+    setLossPercent(proposal.parameters.loss_percent ?? 20);
+    setCpuWorkers(proposal.parameters.workers ?? 2);
+    setMemoryMb(proposal.parameters.memory_mb ?? 256);
+    setRtoTargetSec(proposal.parameters.rto_target_seconds ?? 5);
+    setFormError(null);
+    setSubmitSuccessMsg(null);
+    checkDaemonStatus();
+    setShowDispatchModal(true);
+  };
+
   const formatTimer = (totalSeconds: number) => {
     const mins = Math.floor(totalSeconds / 60);
     const secs = totalSeconds % 60;
@@ -771,6 +841,86 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
           </div>
         </div>
       </div>
+
+      <section className="space-y-3 rounded-lg border border-line bg-panel p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <Sparkles className="h-4 w-4 text-tone-violet" />
+              Suggested next experiments
+            </h3>
+            <p className="text-xs text-muted">Deterministic proposals use completed runs, fault coverage gaps, and project targets (no external AI). Review the hypothesis and pass criterion before queuing.</p>
+          </div>
+          <button type="button" onClick={requestExperimentProposals} disabled={isLoadingProposals}
+            className="rounded-md border border-line bg-inset px-3 py-1.5 text-xs font-medium text-ink hover:bg-inset/70 disabled:opacity-50">
+            {isLoadingProposals ? 'Analyzing runs…' : experimentProposals.length ? 'Refresh suggestions' : 'Suggest next experiment'}
+          </button>
+        </div>
+        {proposalError && <p role="alert" className="text-xs text-tone-rose">{proposalError}</p>}
+        {experimentProposals.map((proposal, index) => (
+          <article key={`${proposal.fault_type}-${index}`} className="space-y-3 rounded-md border border-line bg-canvas p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="mr-2 rounded bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-tone-violet">Priority {proposal.priority}</span>
+                <span className="text-xs font-semibold uppercase text-tone-amber">{proposal.fault_type.replaceAll('_', ' ')}</span>
+                <h4 className="mt-1 font-semibold text-ink">{proposal.title}</h4>
+              </div>
+              <button type="button" onClick={() => useProposal(proposal)}
+                className="rounded-md bg-amber-500 px-3 py-1.5 text-xs font-semibold text-black hover:bg-amber-400">
+                Review in experiment form
+              </button>
+            </div>
+            <p className="text-xs text-secondary">{proposal.rationale}</p>
+            <label className="block text-xs font-medium text-secondary">Target
+              <input list={`experiment-targets-${index}`} value={proposal.target}
+                onChange={event => updateProposal(index, { target: event.target.value })}
+                className="mt-1 w-full rounded border border-line bg-panel px-2 py-1.5 text-ink" />
+              <datalist id={`experiment-targets-${index}`}>
+                {proposalTargets.map(target => <option key={target} value={target} />)}
+              </datalist>
+            </label>
+            <label className="block text-xs font-medium text-secondary">Hypothesis
+              <textarea rows={2} value={proposal.hypothesis}
+                onChange={event => updateProposal(index, { hypothesis: event.target.value })}
+                className="mt-1 w-full rounded border border-line bg-panel px-2 py-1.5 text-ink" />
+            </label>
+            <label className="block text-xs font-medium text-secondary">Expected behavior
+              <textarea rows={2} value={proposal.expected_behavior}
+                onChange={event => updateProposal(index, { expected_behavior: event.target.value })}
+                className="mt-1 w-full rounded border border-line bg-panel px-2 py-1.5 text-ink" />
+            </label>
+            <label className="block text-xs font-medium text-secondary">Measurable pass criterion
+              <textarea rows={2} value={proposal.pass_criteria}
+                onChange={event => updateProposal(index, { pass_criteria: event.target.value })}
+                className="mt-1 w-full rounded border border-line bg-panel px-2 py-1.5 text-ink" />
+            </label>
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {Object.entries(proposal.parameters).map(([name, value]) => (
+                <label key={name} className="text-xs font-medium text-secondary">{name.replaceAll('_', ' ')}
+                  <input type="number" value={value} onChange={event => updateProposal(index, {
+                    parameters: { ...proposal.parameters, [name]: Number(event.target.value) },
+                  })} className="ml-2 w-24 rounded border border-line bg-panel px-2 py-1 text-ink" />
+                </label>
+              ))}
+            </div>
+            {proposal.open_questions.length > 0 && <div className="rounded border border-amber-500/20 bg-amber-500/5 p-2 text-xs">
+              <strong className="text-tone-amber">Resolve before running</strong>
+              <ul className="mt-1 list-inside list-disc text-secondary">{proposal.open_questions.map((question, item) => <li key={item}>{question}</li>)}</ul>
+            </div>}
+            {proposal.evidence_run_ids.length > 0 && <div className="flex flex-wrap gap-2 text-xs">
+              <span className="text-muted">Evidence</span>
+              {proposal.evidence_run_ids.map(id => {
+                const companyPath = window.location.pathname.startsWith('/company');
+                const reportPath = companyPath ? '/company' : '/dashboard';
+                return <button key={id} type="button" className="text-accent underline"
+                  onClick={() => navigate(`${reportPath}/projects/${projectIdentifier}/chaos/reports/${id}`)}>
+                  Experiment #{id}
+                </button>;
+              })}
+            </div>}
+          </article>
+        ))}
+      </section>
 
       {submitSuccessMsg && (
         <div className="px-3 py-2 rounded bg-emerald-500/10 border border-emerald-500/20 text-tone-emerald text-xs font-mono flex items-center justify-between">
@@ -1426,6 +1576,20 @@ export default function FaultInjectionPanel({ projectIdentifier, projectCode, in
                   className="w-full bg-inset border border-line rounded-lg px-2.5 py-1.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-amber-500 font-mono"
                 />
               </div>
+
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+                Expected behavior
+                <textarea rows={2} value={expectedBehavior} onChange={e => setExpectedBehavior(e.target.value)}
+                  placeholder="Describe the recovery behavior the experiment should verify."
+                  className="mt-1 w-full rounded-lg border border-line bg-inset px-2.5 py-1.5 text-xs font-normal normal-case tracking-normal text-ink placeholder-muted focus:border-amber-500 focus:outline-none" />
+              </label>
+
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+                Measurable pass criterion
+                <textarea rows={2} value={passCriteria} onChange={e => setPassCriteria(e.target.value)}
+                  placeholder="For example, health checks recover within 10 seconds."
+                  className="mt-1 w-full rounded-lg border border-line bg-inset px-2.5 py-1.5 text-xs font-normal normal-case tracking-normal text-ink placeholder-muted focus:border-amber-500 focus:outline-none" />
+              </label>
 
               {/* Collapsible Custom Probe URL */}
               <div className="pt-0.5">

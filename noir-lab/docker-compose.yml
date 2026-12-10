@@ -1,0 +1,31 @@
+services:
+  noir-lab-healthy:
+    image: python:3.12-slim
+    working_dir: /lab
+    volumes:
+      - ./:/lab:ro
+    command: ["python3", "applications/shop_service.py", "--variant", "healthy_v1", "--host", "0.0.0.0", "--port", "8091"]
+    ports:
+      - "127.0.0.1:8091:8091"
+    mem_limit: 256m
+    cpus: 0.5
+    networks:
+      - noir-lab-net
+
+  noir-lab-defective:
+    image: python:3.12-slim
+    working_dir: /lab
+    volumes:
+      - ./:/lab:ro
+    command: ["python3", "applications/shop_service.py", "--variant", "defective_no_fallback", "--host", "0.0.0.0", "--port", "8092"]
+    ports:
+      - "127.0.0.1:8092:8092"
+    mem_limit: 256m
+    cpus: 0.5
+    networks:
+      - noir-lab-net
+
+networks:
+  noir-lab-net:
+    driver: bridge
+    internal: false

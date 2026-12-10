@@ -81,7 +81,7 @@ const COMMANDS: CommandItem[] = [
     cmd: 'analyze',
     args: '',
     usage: 'noir analyze',
-    desc: 'Triggers AI reliability & architecture inspection on current workspace AST & project structure.',
+    desc: 'Triggers local reliability & architecture inspection on current workspace AST & project structure.',
     category: 'Execution',
     example: 'noir analyze'
   },
@@ -97,7 +97,7 @@ const COMMANDS: CommandItem[] = [
     cmd: 'doctor',
     args: '',
     usage: 'noir doctor',
-    desc: 'Diagnoses local environment (Docker daemon, Python runtime, Git status, Backend connectivity).',
+    desc: 'Diagnoses local environment (Docker daemon, Go runtime, Git status, Backend connectivity).',
     category: 'Diagnostics',
     example: 'noir doctor'
   },
@@ -145,11 +145,11 @@ const COMMANDS: CommandItem[] = [
 
 const ADR_DECISIONS = [
   {
-    title: '1. CLI Engine: Python (Typer + Rich)',
-    why: 'Rapid developer velocity, high-fidelity terminal UI via Rich, native AST parsing capabilities.',
-    question: 'Is Python optimal for a developer CLI tool?',
-    evaluation: 'No. Python requires a runtime environment, introducing ~250ms import latency and ~35MB RAM footprint.',
-    alternative: 'Go (Cobra + Lipgloss) or Rust (Clap + Ratatouille). Static 10MB binary, sub-10ms startup, <5MB RAM footprint. Planned for v2.0.'
+    title: '1. CLI Engine: Go and Cobra',
+    why: 'Noir ships as a native executable for Linux, macOS and Windows.',
+    question: 'How do I select my local API?',
+    evaluation: 'Use noir --local login and noir --local connect from your project checkout.',
+    alternative: 'Set NOIR_API_URL to use another API origin.'
   },
   {
     title: '2. Container Orchestration: Subprocess CLI vs Docker Socket API',
@@ -405,7 +405,7 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
             <div className="bg-panel border border-line rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
               <div className="flex items-center gap-2 text-muted">
                 <Activity className="w-3.5 h-3.5 text-tone-blue shrink-0" />
-                <span>Verify local environment dependencies (Docker daemon, Python, Git):</span>
+                <span>Verify local environment dependencies (Docker daemon, Git):</span>
               </div>
               <div className="flex items-center gap-2">
                 <code className="text-ink bg-panel border border-line px-2 py-0.5 rounded text-[11px]">
@@ -533,7 +533,7 @@ export default function QuickstartPage({ isCompanyView = false }: { isCompanyVie
 {`                              ┌─────────────────────────────────────────┐
                               │             Noir CLI Agent              │
                               ├─────────────────────────────────────────┤
-                              │  - Typer CLI Router & Rich Output       │
+                              │  - Cobra Router & Lipgloss Output       │
                               │  - Lynx AST & Dependency Profiler       │
                               │  - Intelligent Test Detector            │
                               │  - Docker Container Orchestrator        │

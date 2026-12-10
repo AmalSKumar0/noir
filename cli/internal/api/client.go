@@ -37,6 +37,13 @@ func NewClient() *Client {
 	}
 }
 
+// SetTimeout updates the underlying HTTP client request timeout.
+func (c *Client) SetTimeout(d time.Duration) {
+	if c != nil && c.HTTPClient != nil && d > 0 {
+		c.HTTPClient.Timeout = d
+	}
+}
+
 func (c *Client) BuildURL(path string) string {
 	cleanPath := strings.TrimLeft(path, "/")
 	if strings.HasPrefix(cleanPath, "api/") {

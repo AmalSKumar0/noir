@@ -1,9 +1,13 @@
 package auth
 
 import (
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
+	"noir-cli/internal/config"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/zalando/go-keyring"
 )
@@ -21,6 +25,14 @@ type TokenData struct {
 	User    map[string]interface{} `json:"user,omitempty"`
 }
 
+func credentialService() string {
+	host := strings.TrimSuffix(config.GetBackendURL(), "/api")
+	if host == config.DefaultBackend {
+		return Service
+	}
+	return fmt.Sprintf("noir-%x", sha256.Sum256([]byte(host)))
+}
+
 // getFallbackFilePath returns path to ~/.noir/credentials.json
 func getFallbackFilePath() (string, error) {
 	home, err := os.UserHomeDir()
@@ -30,6 +42,9 @@ func getFallbackFilePath() (string, error) {
 	dir := filepath.Join(home, ".noir")
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return "", err
+	}
+	if service := credentialService(); service != Service {
+		return filepath.Join(dir, service+".json"), nil
 	}
 	return filepath.Join(dir, "credentials.json"), nil
 }
@@ -87,10 +102,10 @@ func SaveToken(tokens map[string]interface{}) error {
 
 	// Try keyring as well
 	if access != "" {
-		_ = keyring.Set(Service, UserAccess, access)
+		_ = keyring.Set(credentialService(), UserAccess, access)
 	}
 	if refresh != "" {
-		_ = keyring.Set(Service, UserRefresh, refresh)
+		_ = keyring.Set(credentialService(), UserRefresh, refresh)
 	}
 
 	return nil
@@ -98,7 +113,7 @@ func SaveToken(tokens map[string]interface{}) error {
 
 // GetAccessToken retrieves access token from keyring or fallback file.
 func GetAccessToken() string {
-	val, err := keyring.Get(Service, UserAccess)
+	val, err := keyring.Get(credentialService(), UserAccess)
 	if err == nil && val != "" {
 		return val
 	}
@@ -110,7 +125,7 @@ func GetAccessToken() string {
 
 // GetRefreshToken retrieves refresh token from keyring or fallback file.
 func GetRefreshToken() string {
-	val, err := keyring.Get(Service, UserRefresh)
+	val, err := keyring.Get(credentialService(), UserRefresh)
 	if err == nil && val != "" {
 		return val
 	}
@@ -122,8 +137,8 @@ func GetRefreshToken() string {
 
 // DeleteToken removes tokens from both keyring and fallback storage.
 func DeleteToken() {
-	_ = keyring.Delete(Service, UserAccess)
-	_ = keyring.Delete(Service, UserRefresh)
+	_ = keyring.Delete(credentialService(), UserAccess)
+	_ = keyring.Delete(credentialService(), UserRefresh)
 	deleteFallbackTokens()
 }
 
