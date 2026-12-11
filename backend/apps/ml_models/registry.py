@@ -5,7 +5,10 @@ from typing import Any, Dict, Optional
 from django.db import transaction
 from django.utils import timezone
 
-from .artifacts import verify_artifact_integrity
+from .artifacts import valid_forest, verify_artifact_integrity
+from .predict_pipeline import valid_predict_artifact
+from .detect_pipeline import ANOMALY_FEATURE_KEYS
+from apps.telemetry.contracts import FEATURE_SCHEMA_VERSION
 from .models import ModelPromotionEvent, RegisteredModel
 
 State = RegisteredModel.LifecycleState
@@ -44,8 +47,17 @@ def transition_model_state(
             )
 
         if to_state in (State.APPROVED, State.SHADOW_DEPLOYED, State.ACTIVE):
-            if not verify_artifact_integrity(model.artifact_json or {}, model.artifact_sha256):
-                raise ModelLifecycleError("Artifact integrity verification failed; promotion denied.")
+            artifact = model.artifact_json
+            if not verify_artifact_integrity(artifact, model.artifact_sha256):
+                raise ModelLifecycleError("Artifact integrity verification failed.")
+            if model.capability == RegisteredModel.CapabilityChoice.NOIR_PREDICT:
+                compatible = valid_predict_artifact(artifact, FEATURE_SCHEMA_VERSION)
+            elif model.capability == RegisteredModel.CapabilityChoice.NOIR_DETECT:
+                compatible = valid_forest(artifact, ANOMALY_FEATURE_KEYS)
+            else:
+                compatible = False
+            if not compatible or model.feature_schema_version != FEATURE_SCHEMA_VERSION:
+                raise ModelLifecycleError("Incompatible model artifact.")
 
         if to_state == State.APPROVED:
             model.approved_by = actor

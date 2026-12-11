@@ -9,6 +9,7 @@ from django.utils import timezone
 from sklearn.ensemble import IsolationForest
 
 from apps.intelligence.contracts import Capability
+from apps.telemetry.contracts import FEATURE_SCHEMA_VERSION
 from apps.lab.models import LabDatasetVersion
 
 from .artifacts import (
@@ -16,6 +17,7 @@ from .artifacts import (
     export_isolation_forest_json,
     score_isolation_forest_json,
     verify_artifact_integrity,
+    valid_forest,
 )
 from .models import AnomalyBaseline, AnomalyEvent, ModelPromotionEvent, RegisteredModel
 
@@ -43,6 +45,7 @@ def _extract_anomaly_vector(features: Dict[str, Any], medians: Optional[Dict[str
 class NoirDetectTrainer:
     """Builds contextual statistical baselines & trains calibrated IsolationForest on verified normal telemetry."""
 
+    @transaction.atomic
     def train_from_dataset(
         self,
         project,
@@ -56,6 +59,10 @@ class NoirDetectTrainer:
 
         train_ids = set((dataset.partitions or {}).get("train") or [])
         cal_ids = set((dataset.partitions or {}).get("calibration") or [])
+
+        test_ids = set((dataset.partitions or {}).get("test") or [])
+        if not dataset.leakage_check_passed or train_ids & cal_ids or test_ids & (train_ids | cal_ids):
+            raise ValueError("Noir-Detect requires leakage-checked, disjoint evaluation partitions.")
 
         normal_train: List[Dict[str, Any]] = []
         normal_cal: List[Dict[str, Any]] = []
@@ -72,14 +79,14 @@ class NoirDetectTrainer:
                 elif lbl == "abnormal":
                     abnormal_cal.append(rec)
 
-        if len(normal_train) < 4:
-            # Fallback to any normal records in train+validation if normal count is small
-            val_ids = set((dataset.partitions or {}).get("validation") or [])
-            normal_train.extend(
-                rec
-                for rec in (dataset.records or [])
-                if rec.get("lab_run_id") in val_ids and (rec.get("labels") or {}).get("anomaly_label") == "normal"
-            )
+        calibration_source = "calibration"
+        if not normal_cal and normal_train:
+            # Reserve the most recent normal sequence before fitting preprocessing or trees.
+            last_group = normal_train[-1].get("sequence_group_id")
+            if last_group:
+                normal_cal = [r for r in normal_train if r.get("sequence_group_id") == last_group]
+                normal_train = [r for r in normal_train if r.get("sequence_group_id") != last_group]
+                calibration_source = "reserved_training_sequence"
         if len(normal_train) < 4:
             raise ValueError(
                 "Need at least 4 verified normal observations to fit Noir-Detect baseline and IsolationForest."
@@ -171,28 +178,52 @@ class NoirDetectTrainer:
         iforest.fit(x_train)
 
         # Calibrate anomaly score threshold for low false-positive rate on calibration normal observations
-        cal_ref = normal_cal if normal_cal else normal_train
+        if not normal_cal:
+            raise ValueError("Independent normal calibration samples required.")
+        cal_ref = normal_cal
         x_cal = _scale(cal_ref)
-        cal_scores = -iforest.score_samples(x_cal)
-        threshold_score = float(np.percentile(cal_scores, 95))
-
         artifact_json = export_isolation_forest_json(
-            iforest,
-            list(ANOMALY_FEATURE_KEYS),
-            {"medians": medians, "means": means, "stds": stds},
-            threshold_score=threshold_score,
+            iforest, list(ANOMALY_FEATURE_KEYS),
+            {"medians": medians, "means": means, "stds": stds}, threshold_score=0.0,
         )
+        # Calibrate the exact representation that will serve inference.
+        cal_scores = score_isolation_forest_json(artifact_json, x_cal)
+        threshold_score = float(np.percentile(cal_scores, 95))
+        artifact_json["anomaly_threshold_score"] = threshold_score
         artifact_sha = compute_artifact_sha256(artifact_json)
 
         cal_fp_rate = float(np.mean(cal_scores > threshold_score)) if len(cal_scores) else 0.0
         detection_recall = None
         if abnormal_cal:
-            ab_scores = -iforest.score_samples(_scale(abnormal_cal))
+            ab_scores = score_isolation_forest_json(artifact_json, _scale(abnormal_cal))
             detection_recall = round(float(np.mean(ab_scores > threshold_score)), 4)
 
-        validation_passed = True
-        if abnormal_cal and detection_recall is not None and detection_recall < 0.5:
-            validation_passed = False
+        test_records = [r for r in dataset.records if r.get("lab_run_id") in test_ids
+                        and (r.get("labels") or {}).get("anomaly_label") in ("normal", "abnormal")]
+        counts = {"tp": 0, "fp": 0, "fn": 0, "tn": 0}
+        if test_records:
+            scores = score_isolation_forest_json(artifact_json, _scale(test_records))
+            for record, score in zip(test_records, scores):
+                positive = record["labels"]["anomaly_label"] == "abnormal"
+                if score > threshold_score:
+                    counts["tp" if positive else "fp"] += 1
+                else:
+                    counts["fn" if positive else "tn"] += 1
+        tp, fp, fn, tn = (counts[k] for k in ("tp", "fp", "fn", "tn"))
+
+        def ratio(n, d):
+            return round(n / d, 4) if d else None
+
+        test_metrics = {
+            "threshold_score": round(threshold_score, 6), "confusion_matrix": counts,
+            "normal_support": tn + fp, "abnormal_support": tp + fn,
+            "false_positive_rate": ratio(fp, tn + fp), "false_negative_rate": ratio(fn, fn + tp),
+            "detection_recall": ratio(tp, tp + fn), "precision": ratio(tp, tp + fp),
+            "f1": ratio(2 * tp, 2 * tp + fp + fn),
+        }
+        validation_passed = bool(detection_recall is not None and detection_recall >= 0.5
+                                 and tp + fn and tn + fp and 2 * tp >= tp + fn
+                                 and fp / (tn + fp) <= 0.1)
         lifecycle_state = (
             RegisteredModel.LifecycleState.VALIDATED
             if validation_passed
@@ -223,16 +254,14 @@ class NoirDetectTrainer:
                 calibration_metrics={
                     "threshold_score": round(threshold_score, 6),
                     "calibration_normal_samples": len(cal_ref),
+                    "normal_calibration_source": calibration_source,
+                    "normal_calibration_run_ids": [r["lab_run_id"] for r in cal_ref],
                     "calibration_false_positive_rate": round(cal_fp_rate, 4),
                     "calibration_abnormal_samples": len(abnormal_cal),
                     "calibration_detection_recall": detection_recall,
                     "validation_passed": validation_passed,
                 },
-                test_metrics={
-                    "threshold_score": round(threshold_score, 6),
-                    "false_positive_rate": round(cal_fp_rate, 4),
-                    "detection_recall": detection_recall,
-                },
+                test_metrics=test_metrics,
                 artifact_json=artifact_json,
                 artifact_sha256=artifact_sha,
             )
@@ -244,7 +273,7 @@ class NoirDetectTrainer:
                 reason=(
                     "Trained IsolationForest + contextual baselines on verified normal Noir Lab telemetry."
                     if validation_passed
-                    else "Noir-Detect calibration detection recall below 0.50 acceptance threshold."
+                    else "Insufficient independent class support or failed calibration/test acceptance criteria."
                 ),
                 metrics_snapshot=model.calibration_metrics,
             )
@@ -323,12 +352,7 @@ class AnomalyDetector:
             RegisteredModel.objects.filter(
                 project=project,
                 capability=Capability.NOIR_DETECT,
-                lifecycle_state__in=[
-                    RegisteredModel.LifecycleState.ACTIVE,
-                    RegisteredModel.LifecycleState.SHADOW_DEPLOYED,
-                    RegisteredModel.LifecycleState.VALIDATED,
-                    RegisteredModel.LifecycleState.APPROVED,
-                ],
+                lifecycle_state=RegisteredModel.LifecycleState.ACTIVE,
             )
             .order_by("-is_champion", "-version")
             .first()
@@ -336,7 +360,13 @@ class AnomalyDetector:
         iforest_score: Optional[float] = None
         iforest_threshold: Optional[float] = None
         iforest_flagged = False
-        if model and verify_artifact_integrity(model.artifact_json or {}, model.artifact_sha256):
+        fallback_reason = None
+        if model and (model.feature_schema_version != FEATURE_SCHEMA_VERSION
+                      or not verify_artifact_integrity(model.artifact_json, model.artifact_sha256)
+                      or not valid_forest(model.artifact_json, ANOMALY_FEATURE_KEYS)):
+            fallback_reason = "Rejected detector artifact or incompatible feature schema."
+            model = None
+        if model:
             art = model.artifact_json
             scaler = art.get("scaler") or {}
             medians = scaler.get("medians") or {}
@@ -381,6 +411,7 @@ class AnomalyDetector:
         )
         explanation = {
             "stat_findings": stat_findings,
+            "fallback_reason": fallback_reason,
             "isolation_forest_score": iforest_score,
             "isolation_forest_threshold": iforest_threshold,
             "expected_during_fault": expected_during_fault,

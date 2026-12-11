@@ -38,7 +38,7 @@ var testCmd = &cobra.Command{
 		fmt.Printf("%s %s\n\n", ui.StyleYellow.Bold(true).Render("Running test command:"), ui.StyleCyan.Render(testToRun))
 
 		start := time.Now()
-		shCmd := exec.Command("sh", "-c", testToRun)
+		shCmd := exec.CommandContext(cmd.Context(), "sh", "-c", testToRun)
 		var combinedOut bytes.Buffer
 		shCmd.Stdout = &combinedOut
 		shCmd.Stderr = &combinedOut
@@ -52,17 +52,9 @@ var testCmd = &cobra.Command{
 			if exitErr, ok := err.(*exec.ExitError); ok {
 				exitCode = exitErr.ExitCode()
 			} else {
-				exitCode = 1
+				exitCode = -1
 			}
 		}
-
-		passed := 0
-		failed := 1
-		if exitCode == 0 {
-			passed = 1
-			failed = 0
-		}
-		total := passed + failed
 
 		fmt.Println(logs)
 
@@ -70,24 +62,15 @@ var testCmd = &cobra.Command{
 		projectID := config.GetProjectID()
 		if config.IsConnected() && projectID != "" && auth.HasTokens() {
 			client := api.NewClient()
-			lastLogs := logs
-			if len(lastLogs) > 2000 {
-				lastLogs = lastLogs[len(lastLogs)-2000:]
-			}
-			_, pErr := client.SendRequest("/project/test-runs/", "POST", map[string]interface{}{
-				"project":       projectID,
-				"command":       testToRun,
-				"total_tests":   total,
-				"passed_tests":  passed,
-				"failed_tests":  failed,
-				"skipped_tests": 0,
-				"duration_ms":   durationMs,
-				"logs":          lastLogs,
-			})
+			result := suiteResult(cmd.Context(), projectID, testToRun, exitCode, durationMs, logs)
+			_, pErr := client.SendRequest("/project/test-runs/", "POST", result)
 			if pErr == nil {
 				fmt.Println(ui.StyleCyan.Render("\n✔ Test run telemetry recorded to Noir backend server."))
 			} else {
-				fmt.Printf("\n%s\n", ui.StyleYellow.Render(fmt.Sprintf("Note: Test run completed, but telemetry sync skipped (%v)", pErr)))
+				fmt.Printf("\n%s\n", ui.StyleYellow.Render(fmt.Sprintf("Test run completed, but the backend rejected or did not receive the result (%v)", pErr)))
+				if exitCode == 0 {
+					exitCode = 2
+				}
 			}
 		}
 

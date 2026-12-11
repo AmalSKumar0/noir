@@ -117,6 +117,8 @@ export default function CompanyProjectDetail() {
   const [error, setError] = useState<string | null>(null);
 
   const fetchProjectDetails = async () => {
+    setError(null);
+    setIsLoading(true);
     try {
       const token = await checkAndRefreshToken();
       const baseUrl = getApiBaseUrl();
@@ -134,41 +136,7 @@ export default function CompanyProjectDetail() {
         const data = await response.json();
         setProject(data);
       } else {
-        const savedProjects = localStorage.getItem('noir_user_projects');
-        if (savedProjects) {
-          const list = JSON.parse(savedProjects);
-          const found = list.find((p: any) => String(p.id) === String(projectId));
-          if (found) {
-            setProject({
-              id: Number(found.id.replace('prj-', '')),
-              connection_code: found.connectionCode || 'NR-COMP-8F93A',
-              owner: {
-                id: 9,
-                username: 'CompanyAdmin'
-              },
-              title: found.name,
-              description: 'Company Telemetry Node Workspace.',
-              architecture: 'monolith',
-              visibility: 'private',
-              analysis_mode: 'manual',
-              status: found.status,
-              profile: {
-                framework: {
-                  id: 1,
-                  name: 'Django',
-                  language: 'Python',
-                  supported: true
-                },
-                runtime_version: '3.14.3',
-                package_manager: 'uv',
-                operating_system: 'Linux Enterprise',
-                detected_at: new Date().toISOString()
-              },
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString()
-            });
-          }
-        }
+        throw new Error("Project unavailable");
       }
 
       // Fetch test execution runs for this specific project
@@ -176,7 +144,7 @@ export default function CompanyProjectDetail() {
       if (testRes.ok) {
         const testData = await testRes.json();
         setTestRuns(testData);
-      }
+      } else { throw new Error("Run history unavailable"); }
 
     } catch (err) {
       console.error(err);

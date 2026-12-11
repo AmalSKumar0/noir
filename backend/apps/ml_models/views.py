@@ -2,7 +2,7 @@
 
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework import status
+from rest_framework import serializers, status
 from rest_framework.response import Response
 
 from apps.lab.models import LabDatasetVersion
@@ -103,9 +103,13 @@ class ModelListView(ProjectScopedView):
 
 
 class ModelTrainView(ProjectScopedView):
+    throttle_scope = "model_train"
+
     def post(self, request, **kwargs):
-        capability = str(request.data.get("capability") or "Noir-Predict")
-        dataset_id = request.data.get("dataset_id")
+        capability = serializers.ChoiceField(choices=RegisteredModel.CapabilityChoice.values).run_validation(
+            request.data.get("capability", "Noir-Predict")
+        )
+        dataset_id = serializers.IntegerField(min_value=1, allow_null=True).run_validation(request.data.get("dataset_id"))
         if dataset_id:
             dataset = get_object_or_404(LabDatasetVersion, pk=dataset_id, project=self.project)
         else:
@@ -115,7 +119,9 @@ class ModelTrainView(ProjectScopedView):
 
         if capability == "Noir-Detect":
             name = str(request.data.get("name") or "noir-detect-iforest")
-            contamination = float(request.data.get("contamination") or 0.05)
+            contamination = serializers.FloatField(min_value=0.000001, max_value=0.5).run_validation(
+                request.data.get("contamination", 0.05)
+            )
             try:
                 out = NoirDetectTrainer().train_from_dataset(
                     project=self.project,

@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"os/exec"
 	"os/signal"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"syscall"
@@ -33,17 +33,18 @@ func (b *apiCampaignBackend) SendRequest(path, method string, data interface{}) 
 }
 
 type campaignRunOptions struct {
-	Endpoint  string
+	Endpoint   string
 	CampaignID string
-	TestsDir  string
-	Command   string
-	RunnerUID string
-	CommitSHA string
-	Dirty     bool
-	AutoStart bool
-	JSONOut   bool
-	Stdout    io.Writer
-	Stderr    io.Writer
+	TestsDir   string
+	Command    string
+	Runner     approvedRunner
+	RunnerUID  string
+	CommitSHA  string
+	Dirty      bool
+	AutoStart  bool
+	JSONOut    bool
+	Stdout     io.Writer
+	Stderr     io.Writer
 }
 
 func printJSONOrSummary(out io.Writer, jsonMode bool, data interface{}, summaryFn func(map[string]any)) {
@@ -77,7 +78,10 @@ func printCampaignStatusSummary(out io.Writer, m map[string]any) {
 	}
 }
 
-func findApprovedCampaignFile(testsDir, testID, expectedDigest string) (string, error) {
+func findApprovedCampaignFile(testsDir, testID, expectedDigest string) ([]byte, error) {
+	if !regexp.MustCompile("^test_[a-zA-Z0-9_]+$").MatchString(testID) {
+		return nil, fmt.Errorf("invalid approved test identifier")
+	}
 	candidates := []string{
 		filepath.Join(testsDir, testID+".py"),
 		filepath.Join(".", testID+".py"),
@@ -94,14 +98,17 @@ func findApprovedCampaignFile(testsDir, testID, expectedDigest string) (string, 
 		}
 		sum := fmt.Sprintf("%x", sha256.Sum256(data))
 		if sum == expectedDigest {
-			return abs, nil
+			return data, nil
 		}
-		return "", fmt.Errorf("local file %s digest mismatch for %s (unapproved modification blocked)", abs, testID)
+		return nil, fmt.Errorf("local file %s digest mismatch for %s (unapproved modification blocked)", abs, testID)
 	}
-	return "", fmt.Errorf("approved test file %s.py not found in %s", testID, testsDir)
+	return nil, fmt.Errorf("approved test file %s.py not found in %s", testID, testsDir)
 }
 
 func runCampaignWorkerLoop(ctx context.Context, client campaignBackend, opts campaignRunOptions) error {
+	if opts.Command != "" && opts.Command != "pytest" && opts.Command != "python -m pytest" {
+		return fmt.Errorf("custom host executables are disabled for campaigns")
+	}
 	base := fmt.Sprintf("%scampaigns/", opts.Endpoint)
 	campURL := fmt.Sprintf("%s%s/", base, opts.CampaignID)
 
@@ -174,20 +181,7 @@ func runCampaignWorkerLoop(ctx context.Context, client campaignBackend, opts cam
 			return nil
 
 		case "cleanup_required":
-			leases, _ := disp["cleanup_leases"].([]any)
-			for _, rawLease := range leases {
-				lm, _ := rawLease.(map[string]any)
-				if lm == nil {
-					continue
-				}
-				_, _ = client.SendRequest(campURL+"cleanup/verify/", "POST", map[string]any{
-					"fault_lease_id": lm["id"],
-					"verified":       true,
-					"runner_uid":     opts.RunnerUID,
-					"details":        map[string]any{"verified": true, "source": "cli_runner_cleanup"},
-				})
-			}
-			continue
+			return fmt.Errorf("campaign paused pending independent fault cleanup verification")
 
 		case "wait":
 			select {
@@ -215,49 +209,43 @@ func runCampaignWorkerLoop(ctx context.Context, client campaignBackend, opts cam
 				return fmt.Errorf("failed to acknowledge attempt %s: %w", attemptUID, ackErr)
 			}
 
-			filePath, fileErr := findApprovedCampaignFile(opts.TestsDir, testID, digest)
+			data, fileErr := findApprovedCampaignFile(opts.TestsDir, testID, digest)
 			var statusStr, message, runnerErr string
 			var durationMs int64
+			if disp["fault_lease_id"] != nil {
+				fileErr = fmt.Errorf("isolated regression runner cannot execute or verify an external fault lease")
+			}
 			if fileErr != nil {
 				statusStr = "error"
 				message = fileErr.Error()
 				runnerErr = fileErr.Error()
 			} else {
-				binary, argv, cmdErr := resolvePytestCommand(opts.Command)
-				if cmdErr != nil {
-					statusStr = "error"
-					message = cmdErr.Error()
-					runnerErr = cmdErr.Error()
-				} else {
-					dir, mkErr := os.MkdirTemp("", "noir-campaign-")
-					if mkErr != nil {
-						return mkErr
-					}
-					report := filepath.Join(dir, "result.xml")
-					start := time.Now()
-					runCtx, cancel := context.WithTimeout(ctx, time.Duration(timeoutSec)*time.Second)
-					proc := exec.CommandContext(runCtx, binary, append(argv, filePath+"::"+testID, "--junitxml="+report)...)
-					proc.Stdout = opts.Stdout
-					proc.Stderr = opts.Stderr
-					runErr := proc.Run()
-					cancel()
-					durationMs = time.Since(start).Milliseconds()
-					code := -1
-					if proc.ProcessState != nil {
-						code = proc.ProcessState.ExitCode()
-					}
-					if ctx.Err() != nil {
-						statusStr = "cancelled"
-						message = "Execution cancelled by signal"
-					} else {
-						statusStr, message = approvedResult(report, testID, code)
-						if runErr != nil && code < 0 {
-							message = runErr.Error()
-							runnerErr = runErr.Error()
-						}
-					}
-					_ = os.RemoveAll(dir)
+				dir, mkErr := os.MkdirTemp("", "noir-campaign-")
+				if mkErr != nil {
+					return mkErr
 				}
+				report := filepath.Join(dir, "result.xml")
+				start := time.Now()
+				runCtx, cancel := context.WithTimeout(ctx, time.Duration(min(timeoutSec, 300))*time.Second)
+				runner := opts.Runner
+				if runner == nil {
+					runner = runSandbox
+				}
+				code, runErr := runner(runCtx, data, testID, report)
+				cancel()
+				durationMs = time.Since(start).Milliseconds()
+				if ctx.Err() != nil {
+					statusStr = "cancelled"
+					message = "Execution cancelled by signal"
+				} else {
+					statusStr, message = approvedResult(report, testID, code)
+					if runErr != nil {
+						statusStr = "error"
+						message = runErr.Error()
+						runnerErr = runErr.Error()
+					}
+				}
+				_ = os.RemoveAll(dir)
 			}
 
 			if len([]rune(message)) > 3000 {
@@ -286,7 +274,7 @@ func runCampaignWorkerLoop(ctx context.Context, client campaignBackend, opts cam
 				},
 			}
 			if disp["fault_lease_id"] != nil {
-				resPayload["cleanup"] = map[string]any{"verified": true}
+				resPayload["cleanup"] = map[string]any{"verified": false, "reason": "External fault recovery requires verification"}
 			}
 			submitted, subErr := client.SendRequest(fmt.Sprintf("%sattempts/%s/result/", campURL, attemptUID), "POST", resPayload)
 			if subErr != nil {
@@ -294,7 +282,7 @@ func runCampaignWorkerLoop(ctx context.Context, client campaignBackend, opts cam
 			}
 			printJSONOrSummary(opts.Stdout, opts.JSONOut, submitted, func(m map[string]any) {
 				fmt.Fprintf(opts.Stdout, "[Attempt %s] test=%s outcome=%s decision=%v campaign_status=%v\n",
-					attemptUID[:8], testID, statusStr, m["decision"], m["campaign_status"])
+					attemptUID[:min(8, len(attemptUID))], testID, statusStr, m["decision"], m["campaign_status"])
 			})
 
 		default:

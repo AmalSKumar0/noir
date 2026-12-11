@@ -27,25 +27,6 @@ interface ActivityItem {
 
 const AVATAR_COLORS = ['#f4c7b8', '#c9e4de', '#d4c1ec', '#f7d6a6', '#b8d4f4', '#e8c4d4'];
 
-const DEMO_USERS = [
-  { id: 404, first_name: 'Maya', last_name: 'Chen', username: 'maya', email: 'maya@noir.ai', role: 'developer', is_active: true, date_joined: '2026-09-17T10:00:00Z', social: [{ provider: 'github' }] },
-  { id: 436, first_name: 'Leo', last_name: 'Park', username: 'leo', email: 'leo@noir.ai', role: 'developer', is_active: true, date_joined: '2026-08-12T10:00:00Z', social: [{ provider: 'google' }] },
-  { id: 427, first_name: 'Aria', last_name: 'Jones', username: 'aria', email: 'aria@bluerock.io', role: 'company', is_active: true, date_joined: '2026-09-18T10:00:00Z', social: [] },
-  { id: 424, first_name: 'Noah', last_name: 'Iyer', username: 'noah', email: 'noah@noir.ai', role: 'developer', is_active: false, date_joined: '2026-07-05T10:00:00Z', social: [] },
-  { id: 417, first_name: 'Sable', last_name: 'Ortiz', username: 'sable', email: 'sable@noir.ai', role: 'admin', is_active: true, date_joined: '2026-06-02T10:00:00Z', social: [{ provider: 'password' }] },
-];
-
-const DEMO_COMPANIES = [
-  { id: 12, company_name: 'BlueRock', industry: 'CRM Development', status: 'pending', user_email: 'aria@bluerock.io', size: '51-200', created_at: '2026-09-18T10:00:00Z' },
-  { id: 8, company_name: 'Helix Labs', industry: 'Security', status: 'approved', user_email: 'ops@helix.dev', size: '11-50', created_at: '2026-08-01T10:00:00Z' },
-  { id: 4, company_name: 'Northwind', industry: 'Analytics', status: 'rejected', user_email: 'it@northwind.io', size: '201-500', created_at: '2026-07-21T10:00:00Z' },
-];
-
-const DEMO_PROJECTS = [
-  { id: 177210, title: 'Concept Development', status: 'active', updated_at: '2026-09-20T10:00:00Z', owner: { username: 'Aria Jones', email: 'aria@bluerock.io' }, connection_code: 'NR-427012' },
-  { id: 711221, title: 'CRM Integration', status: 'active', updated_at: '2026-09-19T10:00:00Z', owner: { username: 'Maya Chen', email: 'maya@noir.ai' }, connection_code: 'NR-711221' },
-];
-
 function initials(value: string) {
   return (value || 'NA')
     .split(/[\s@._-]+/)
@@ -57,9 +38,9 @@ function initials(value: string) {
 }
 
 function daysAgo(iso?: string) {
-  if (!iso) return 'Recently';
+  if (!iso) return 'Unavailable';
   const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return 'Recently';
+  if (Number.isNaN(then)) return 'Unavailable';
   const days = Math.max(0, Math.floor((Date.now() - then) / 86400000));
   if (days === 0) return 'Today';
   if (days === 1) return '1 day ago';
@@ -80,11 +61,14 @@ export default function AdminDashboard() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  const [loadError, setLoadError] = useState(false);
+  const [reload, setReload] = useState(0);
   useEffect(() => {
     let cancelled = false;
 
     const load = async () => {
       setIsLoading(true);
+      setLoadError(false);
       try {
         const token = await checkAndRefreshToken();
         const baseUrl = getApiBaseUrl();
@@ -106,35 +90,23 @@ export default function AdminDashboard() {
           const list = Array.isArray(data) ? data : data.results || [];
           setUsers(list);
           setUserCount(typeof data.count === 'number' ? data.count : list.length);
-        } else {
-          setUsers(DEMO_USERS);
-          setUserCount(DEMO_USERS.length);
-        }
+        } else { throw new Error("Overview data unavailable"); }
 
         if (companiesRes.ok) {
           const data = await companiesRes.json();
           const list = Array.isArray(data) ? data : data.results || [];
           setCompanies(list);
           setCompanyCount(typeof data.count === 'number' ? data.count : list.length);
-        } else {
-          setCompanies(DEMO_COMPANIES);
-          setCompanyCount(DEMO_COMPANIES.length);
-        }
+        } else { throw new Error("Overview data unavailable"); }
 
         if (projectsRes.ok) {
           const data = await projectsRes.json();
           const list = Array.isArray(data) ? data : data.results || [];
           setProjects(list);
-        } else {
-          setProjects(DEMO_PROJECTS);
-        }
+        } else { throw new Error("Overview data unavailable"); }
       } catch (err) {
         console.error('Failed to load admin overview', err);
-        setUsers(DEMO_USERS);
-        setUserCount(DEMO_USERS.length);
-        setCompanies(DEMO_COMPANIES);
-        setCompanyCount(DEMO_COMPANIES.length);
-        setProjects(DEMO_PROJECTS);
+        if (!cancelled) setLoadError(true);
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -144,7 +116,7 @@ export default function AdminDashboard() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reload]);
 
   const inactiveUsers = users.filter((u) => u.is_active === false).length;
   const pendingCompanies = companies.filter((c) => c.status === 'pending').length;
@@ -153,7 +125,7 @@ export default function AdminDashboard() {
     const dates = users
       .map((u) => (u.date_joined ? new Date(u.date_joined).getTime() : NaN))
       .filter((t) => !Number.isNaN(t));
-    if (!dates.length) return 12;
+    if (!dates.length) return null;
     const avgAge = dates.reduce((sum, t) => sum + (Date.now() - t), 0) / dates.length;
     return Math.max(1, Math.round(avgAge / 86400000));
   }, [users]);
@@ -178,7 +150,7 @@ export default function AdminDashboard() {
     const max = Math.max(1, ...months.map((m) => m.users.length));
     return months.map((m) => ({
       ...m,
-      fill: Math.max(0.12, m.users.length / max),
+      fill: m.users.length / max,
     }));
   }, [users]);
 
@@ -261,6 +233,7 @@ export default function AdminDashboard() {
         ? selected.raw.company_name
         : selected?.raw.title || selected?.raw.name;
 
+  if (loadError) return <AdminLayout><p role="alert">Unable to load the overview.</p><button onClick={() => setReload(n => n + 1)}>Retry</button></AdminLayout>;
   return (
     <AdminLayout>
       <div className="flex items-start justify-between gap-4 mb-5">
@@ -301,9 +274,9 @@ export default function AdminDashboard() {
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-muted mb-1.5">Average time to join</p>
+              <p className="text-[11px] text-muted mb-1.5">Average account age</p>
               <p className="text-2xl md:text-[28px] font-semibold tracking-tight text-ink">
-                {isLoading ? '—' : `${avgJoinDays} days`}
+                {isLoading || avgJoinDays === null ? '—' : `${avgJoinDays} days`}
               </p>
             </div>
           </div>

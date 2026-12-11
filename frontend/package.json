@@ -10,6 +10,7 @@
     "sync:installers": "node scripts/populate-installers.js",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
+    "test": "tsx --test scripts/*.test.ts",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

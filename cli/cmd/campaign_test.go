@@ -101,7 +101,7 @@ exit 0
 		Endpoint:   "/project/1/",
 		CampaignID: "1",
 		TestsDir:   testsDir,
-		Command:    fakePytest,
+		Runner:     fakePytest,
 		RunnerUID:  "cli-test",
 		CommitSHA:  strings.Repeat("a", 40),
 		AutoStart:  true,

@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"os/exec"
+
 	"os/signal"
 	"path/filepath"
 	"regexp"
@@ -63,20 +63,20 @@ func (b *apiRegressionBackend) SetTimeout(d time.Duration) {
 }
 
 type regressionRunConfig struct {
-	Endpoint      string
-	SourceID      string
-	Index         string
-	Revision      string
-	FilePath      string
-	Environment   string
-	Series        string
-	Attempt       int
-	Budget        int
-	Command       string
-	CommitSHA     string
-	Dirty         bool
-	Stdout        io.Writer
-	Stderr        io.Writer
+	Endpoint    string
+	SourceID    string
+	Index       string
+	Revision    string
+	FilePath    string
+	Environment string
+	Series      string
+	Attempt     int
+	Budget      int
+	Runner      approvedRunner
+	CommitSHA   string
+	Dirty       bool
+	Stdout      io.Writer
+	Stderr      io.Writer
 }
 
 func approvedResult(report, name string, code int) (string, string) {
@@ -99,33 +99,6 @@ func approvedResult(report, name string, code int) (string, string) {
 		}
 	}
 	return "error", fmt.Sprintf("pytest exit %d without one completed assertion", code)
-}
-
-func resolvePytestCommand(command string) (string, []string, error) {
-	if command == "" {
-		command = "pytest"
-		for _, dir := range []string{".venv", "venv", "env"} {
-			for _, rel := range []string{"bin/pytest", "Scripts/pytest.exe"} {
-				candidate := filepath.Join(dir, rel)
-				if info, e := os.Stat(candidate); e == nil && !info.IsDir() {
-					command = candidate
-					break
-				}
-			}
-			if command != "pytest" {
-				break
-			}
-		}
-	}
-	binary := strings.TrimSuffix(command, " -m pytest")
-	var argv []string
-	if binary != command {
-		argv = []string{"-m", "pytest"}
-	} else if base := strings.TrimSuffix(filepath.Base(binary), ".exe"); base != "pytest" && base != "py.test" {
-		// Allow explicit executable test scripts only if named pytest/py.test
-		return "", nil, fmt.Errorf("use a pytest executable or python -m pytest")
-	}
-	return binary, argv, nil
 }
 
 func newRequestUUID() string {
@@ -208,11 +181,6 @@ func executeSingleRegressionAttempt(ctx context.Context, client regressionBacken
 	if match == nil {
 		return false, fmt.Errorf("invalid approved test")
 	}
-	binary, argv, err := resolvePytestCommand(cfg.Command)
-	if err != nil {
-		return false, err
-	}
-
 	dir, err := os.MkdirTemp("", "noir-junit-")
 	if err != nil {
 		return false, err
@@ -224,21 +192,19 @@ func executeSingleRegressionAttempt(ctx context.Context, client regressionBacken
 	start := time.Now()
 	runCtx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 	defer cancel()
-	proc := exec.CommandContext(runCtx, binary, append(argv, file+"::"+name, "--junitxml="+report)...)
-	proc.Stdout = cfg.Stdout
-	proc.Stderr = cfg.Stderr
-	err = proc.Run()
-	code := -1
-	if proc.ProcessState != nil {
-		code = proc.ProcessState.ExitCode()
+	runner := cfg.Runner
+	if runner == nil {
+		runner = runSandbox
 	}
+	code, err := runner(runCtx, data, name, report)
 
 	cancelled := ctx.Err() != nil
 	status, message := approvedResult(report, name, code)
 	if cancelled {
 		status = "error"
 		message = "execution cancelled by user or signal"
-	} else if err != nil && code < 0 {
+	} else if err != nil {
+		status = "error"
 		message = err.Error()
 	}
 
@@ -367,6 +333,9 @@ func init() {
 		Short: "Run and record an approved pytest regression with deterministic local policy control",
 		Args:  cobra.ExactArgs(4),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if command != "" && command != "pytest" && command != "python -m pytest" {
+				return fmt.Errorf("custom host executables are disabled for approved regressions")
+			}
 			endpoint, err := projectEndpoint()
 			if err != nil {
 				return err
@@ -429,11 +398,11 @@ func init() {
 				Series:      series,
 				Attempt:     attempt,
 				Budget:      budget,
-				Command:     command,
-				CommitSHA:   commit,
-				Dirty:       dirty != "",
-				Stdout:      cmd.OutOrStdout(),
-				Stderr:      cmd.ErrOrStderr(),
+
+				CommitSHA: commit,
+				Dirty:     dirty != "",
+				Stdout:    cmd.OutOrStdout(),
+				Stderr:    cmd.ErrOrStderr(),
 			}
 
 			if budget > 0 {
@@ -448,7 +417,7 @@ func init() {
 	cmd.Flags().StringVar(&env, "environment", runtime.GOOS+"-"+runtime.GOARCH, "JUnit environment label")
 	cmd.Flags().StringVar(&series, "series", "", "Shared CI job identifier")
 	cmd.Flags().IntVar(&attempt, "attempt", 1, "Attempt number")
-	cmd.Flags().StringVar(&command, "command", "", "Pytest executable or python -m pytest")
+	cmd.Flags().StringVar(&command, "command", "", "Compatibility option for pytest in the approved sandbox image")
 	cmd.Flags().IntVar(&adaptive, "adaptive", 0, "Evaluate each attempt using the local deterministic policy controller, up to 20 attempts")
 	cmd.Flags().IntVar(&aiLoop, "ai-loop", 0, "Backward-compatible alias for --adaptive (local deterministic policy controller, up to 20 attempts)")
 	rootCmd.AddCommand(cmd)

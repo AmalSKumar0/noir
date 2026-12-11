@@ -6,6 +6,7 @@ from rest_framework.exceptions import AuthenticationFailed
 class CompanyProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyProfile
+        read_only_fields = ["status"]
         fields = [
             "id",
             "company_name",
@@ -143,6 +144,7 @@ class DeveloperTeamSerializer(serializers.ModelSerializer):
 
 
 class RegisterSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField(required=True)
     role = serializers.CharField(required=False, default=User.Role.DEVELOPER)
 
     class Meta:

@@ -22,6 +22,13 @@ class User(AbstractUser):
         related_name="developers"
     )
 
+    class Meta(AbstractUser.Meta):
+        constraints = [
+            models.UniqueConstraint(models.functions.Lower("email"), condition=~models.Q(email=""),
+                                    name="unique_nonempty_account_email_ci")
+        ]
+
+
 class SocialAuth(models.Model):
     class Type(models.TextChoices):
         GOOGLE = "google", "Google"
@@ -35,6 +42,10 @@ class SocialAuth(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(fields=["provider", "provider_id"], condition=~models.Q(provider_id=""),
+                                    name="unique_external_provider_subject")
+        ]
 
 
 class CompanyProfile(models.Model):

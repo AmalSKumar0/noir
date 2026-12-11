@@ -19,12 +19,17 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: python -m pip install -r backend/requirements.txt
       - run: python backend/manage.py makemigrations --check --dry-run
-      - run: python manage.py test apps.projects
+      - run: python manage.py test apps
         working-directory: backend
       - uses: actions/setup-go@v5
         with:
           go-version-file: cli/go.mod
           cache-dependency-path: cli/go.sum
-      - run: make -C cli test build
-      - run: npm ci && npm run lint && npm run build
+      - name: Verify CLI and approved regression sandbox
+        run: |
+          docker build --iidfile "$RUNNER_TEMP/noir-fixture.iid" cli/testdata/approved-sandbox
+          export NOIR_TEST_SANDBOX_IMAGE="$(cat "$RUNNER_TEMP/noir-fixture.iid")"
+          make -C cli test build
+          ./cli/noir lab breakpoint --help
+      - run: npm ci && npm run lint && npm test && npm run build
         working-directory: frontend

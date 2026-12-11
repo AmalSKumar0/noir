@@ -202,6 +202,39 @@ func init() {
 	}
 
 	datasetCmd.AddCommand(dsBuildCmd, dsValidateCmd, dsExportCmd)
-	labCmd.AddCommand(scenariosCmd, runCmd, datasetCmd, reportCmd)
+	var variant string
+	var limit, workers, maxDelay, breakpointSeed int
+	breakpointCmd := &cobra.Command{
+		Use: "breakpoint", Short: "Find the latency boundary in the Noir Lab shop fixture",
+		Args: cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			endpoint, err := projectEndpoint()
+			if err != nil {
+				return err
+			}
+			client := api.NewClient()
+			client.SetTimeout(120 * time.Second)
+			result, err := client.SendRequest(endpoint+"lab/breakpoint/", "POST", map[string]any{
+				"variant": variant, "limit_ms": limit, "workers": workers,
+				"max_delay_ms": maxDelay, "seed": breakpointSeed,
+			})
+			if err != nil {
+				return err
+			}
+			printJSONOrSummary(cmd.OutOrStdout(), jsonOut, result, func(m map[string]any) {
+				fmt.Fprintf(cmd.OutOrStdout(), "Lab run #%v: %v\n", m["run_id"], m["outcome"])
+				if m["outcome"] == "boundary_found" {
+					fmt.Fprintf(cmd.OutOrStdout(), "Passing delay: %v ms. Failing delay: %v ms. Simulated CPU workers: %d.\n", m["highest_passing_delay_ms"], m["lowest_failing_delay_ms"], workers)
+				}
+			})
+			return nil
+		},
+	}
+	breakpointCmd.Flags().StringVar(&variant, "variant", "healthy_v1", "Noir Lab shop variant")
+	breakpointCmd.Flags().IntVar(&limit, "limit-ms", 60, "Maximum passing fixture latency")
+	breakpointCmd.Flags().IntVar(&workers, "workers", 1, "Simulated CPU worker setting (0-4)")
+	breakpointCmd.Flags().IntVar(&maxDelay, "max-delay-ms", 240, "Upper delay setting in multiples of 10 ms (10-400)")
+	breakpointCmd.Flags().IntVar(&breakpointSeed, "seed", 42, "First repeat seed")
+	labCmd.AddCommand(scenariosCmd, runCmd, datasetCmd, reportCmd, breakpointCmd)
 	rootCmd.AddCommand(labCmd)
 }

@@ -12,7 +12,7 @@ from apps.intelligence.contracts import Capability, ValidationStatus
 from apps.lab.models import LabDatasetVersion
 from apps.telemetry.contracts import FEATURE_SCHEMA_VERSION
 
-from .artifacts import compute_artifact_sha256, verify_artifact_integrity
+from .artifacts import compute_artifact_sha256, finite_number, valid_scaler, verify_artifact_integrity
 from .baselines import (
     BetaBinomialStatisticalBaseline,
     ConstantProbabilityBaseline,
@@ -21,7 +21,7 @@ from .baselines import (
     compute_binary_classification_metrics,
 )
 from .calibration import PlattCalibrator
-from .models import ModelPromotionEvent, RegisteredModel, ShadowPredictionRecord
+from .models import ModelDriftReport, ModelPromotionEvent, RegisteredModel, ShadowPredictionRecord
 
 NUMERIC_FEATURES: Tuple[str, ...] = (
     "prior_comparable_outcomes_count",
@@ -49,6 +49,26 @@ CATEGORICAL_FEATURES: Tuple[str, ...] = (
     "fault_type",
     "workload_profile",
 )
+
+
+def valid_predict_artifact(artifact, schema):
+    vector = artifact.get("vectorizer")
+    if (artifact.get("schema") != "noir-predict-logreg-v1" or artifact.get("feature_schema_version") != schema
+            or not valid_scaler(vector, NUMERIC_FEATURES) or vector.get("schema_version") != schema):
+        return False
+    categories = vector.get("categories")
+    if not isinstance(categories, dict) or set(categories) != set(CATEGORICAL_FEATURES):
+        return False
+    for values in categories.values():
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            return False
+    names = NoirPredictVectorizer.from_dict(vector).feature_names
+    coef = artifact.get("coefficients")
+    cal = artifact.get("calibrator")
+    return (names == vector.get("feature_names") and isinstance(coef, list) and len(coef) == len(names)
+            and all(finite_number(v) for v in coef) and finite_number(artifact.get("intercept"))
+            and isinstance(cal, dict) and type(cal.get("applied")) is bool
+            and finite_number(cal.get("coef")) and finite_number(cal.get("intercept")))
 
 
 class NoirPredictTrainingError(ValueError):
@@ -384,6 +404,10 @@ class NoirPredictPredictor:
         attempt=None,
         test_run=None,
     ) -> Dict[str, Any]:
+        if model is not None:
+            if model.project_id != project.pk:
+                raise NoirPredictTrainingError("Cross-project model inference is forbidden.")
+            model = RegisteredModel.objects.get(pk=model.pk, project=project)
         if model is None:
             allowed_states = [RegisteredModel.LifecycleState.ACTIVE]
             if allow_shadow_models:
@@ -415,22 +439,20 @@ class NoirPredictPredictor:
         if model.project_id != project.pk:
             raise NoirPredictTrainingError("Cross-project model inference is forbidden.")
 
-        if model.lifecycle_state in (
-            RegisteredModel.LifecycleState.REGISTERED,
-            RegisteredModel.LifecycleState.VALIDATING,
-            RegisteredModel.LifecycleState.VALIDATION_FAILED,
-            RegisteredModel.LifecycleState.QUARANTINED,
-            RegisteredModel.LifecycleState.ARCHIVED,
-        ):
-            return {
-                "status": ShadowPredictionRecord.AvailabilityState.MODEL_UNVALIDATED,
-                "validation_status": ValidationStatus.REJECTED,
-                "model_version": model.version_label,
-                "predicted_failure_probability": None,
-                "calibrated_probability": None,
-                "top_feature_contributions": [],
-                "reason": f"Model {model.version_label} is in state {model.lifecycle_state} and cannot serve predictions.",
+        latest_alert = ModelDriftReport.objects.filter(project=project, registered_model=model).order_by(
+            "-created_at", "-pk"
+        ).values_list("alert_level", flat=True).first()
+        if latest_alert == "critical":
+            result = {
+                "status": ShadowPredictionRecord.AvailabilityState.UNSUPPORTED_CONTEXT,
+                "validation_status": ValidationStatus.UNAVAILABLE,
+                "model_version": model.version_label, "predicted_failure_probability": None,
+                "calibrated_probability": None, "top_feature_contributions": [],
+                "reason": "Latest monitoring report indicates critical drift.",
             }
+            if record_shadow:
+                self._persist_shadow(project, model, environment, features, result, campaign, attempt, test_run)
+            return result
 
         if model.feature_schema_version != feature_schema_version:
             return {
@@ -443,8 +465,9 @@ class NoirPredictPredictor:
                 "reason": f"Expected feature schema {model.feature_schema_version}, got {feature_schema_version}.",
             }
 
-        artifact = model.artifact_json or {}
-        if not verify_artifact_integrity(artifact, model.artifact_sha256):
+        if model.lifecycle_state != RegisteredModel.LifecycleState.ACTIVE and not (
+            allow_shadow_models and model.lifecycle_state == RegisteredModel.LifecycleState.SHADOW_DEPLOYED
+        ):
             return {
                 "status": ShadowPredictionRecord.AvailabilityState.MODEL_UNVALIDATED,
                 "validation_status": ValidationStatus.REJECTED,
@@ -452,7 +475,20 @@ class NoirPredictPredictor:
                 "predicted_failure_probability": None,
                 "calibrated_probability": None,
                 "top_feature_contributions": [],
-                "reason": "Artifact SHA-256 verification failed.",
+                "reason": f"Model {model.version_label} is in state {model.lifecycle_state} and cannot serve predictions.",
+            }
+
+        artifact = model.artifact_json or {}
+        if (model.capability != Capability.NOIR_PREDICT or not verify_artifact_integrity(artifact, model.artifact_sha256)
+                or not valid_predict_artifact(artifact, feature_schema_version)):
+            return {
+                "status": ShadowPredictionRecord.AvailabilityState.MODEL_UNVALIDATED,
+                "validation_status": ValidationStatus.REJECTED,
+                "model_version": model.version_label,
+                "predicted_failure_probability": None,
+                "calibrated_probability": None,
+                "top_feature_contributions": [],
+                "reason": "Artifact integrity or schema verification failed.",
             }
 
         if "prod" in (environment or "").lower() and model.lifecycle_state != RegisteredModel.LifecycleState.ACTIVE:

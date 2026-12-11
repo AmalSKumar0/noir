@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from apps.accounts.models import SocialAuth
+from .identity import IdentityUnavailable, provider_user
 import requests
 
 User = get_user_model()
@@ -48,28 +48,8 @@ class GoogleOAuthService:
 
         profile = profile_response.json()
 
+        if profile.get("verified_email") is not True:
+            raise IdentityUnavailable()
         email = profile["email"]
-
-        user = User.objects.filter(email=email).first()
-
-        if user is None:
-            username = email.split("@")[0]
-            first_name = profile.get("given_name", "")
-            last_name = profile.get("family_name", "")
-
-            user = User.objects.create_user(
-                email=email,
-                username=username,
-                first_name=first_name,
-                last_name=last_name,
-            )
-
-        social = SocialAuth.objects.get_or_create(
-            user=user,
-            provider="google",
-            provider_id=f"{profile['id']}"
-        )
-
-        user.social = social
-
-        return user
+        return provider_user("google", profile["id"], email, email.split("@")[0],
+                             profile.get("given_name", ""), profile.get("family_name", ""))

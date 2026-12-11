@@ -305,7 +305,7 @@ class IntelligencePhases11To14Tests(APITestCase):
             {"capability": "Noir-Detect", "dataset_id": dataset.pk},
             format="json",
         )
-        self.assertEqual(det_resp.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(det_resp.status_code, status.HTTP_201_CREATED, det_resp.data)
         print("[Phase 14 Noir-Detect Calibrated Metrics]", det_resp.data["model"]["calibration_metrics"])
 
         # Expected normal sample should produce low severity
@@ -446,17 +446,63 @@ class IntelligencePhases11To14Tests(APITestCase):
                     "current_throughput_rps": 100.0,
                 },
             })
+        # Independent test observations include one labelled anomaly with normal symptoms.
+        # That observation must reduce measured recall on the test partition only.
+        test_ids = list(range(21, 26))
+        for rid in test_ids:
+            abnormal = rid != 21
+            template = records[16] if rid >= 23 else records[12]
+            records.append({**template, "lab_run_id": rid,
+                            "labels": {"anomaly_label": "abnormal" if abnormal else "normal"},
+                            "features": {**template["features"], "current_mean_latency_ms": 3.1}})
         ds = LabDatasetVersion.objects.create(
             project=self.project,
             created_by=self.owner,
             name="zero-var-detect",
             version=1,
-            partitions={"train": train_ids, "calibration": cal_ids, "validation": [], "test": []},
+            partitions={"train": train_ids, "calibration": cal_ids, "validation": [], "test": test_ids},
             records=records,
             record_count=len(records),
             leakage_check_passed=True,
         )
         res = NoirDetectTrainer().train_from_dataset(self.project, self.owner, ds, name="detect-zero-var")
         model = res["model"]
-        self.assertEqual(model.lifecycle_state, RegisteredModel.LifecycleState.VALIDATED)
-        self.assertGreaterEqual(model.test_metrics["detection_recall"], 0.75)
+        self.assertEqual(model.lifecycle_state, RegisteredModel.LifecycleState.VALIDATED, (model.calibration_metrics, model.test_metrics))
+        self.assertEqual(model.test_metrics["detection_recall"], 0.75)
+        self.assertEqual(model.test_metrics["confusion_matrix"], {"tp": 3, "fn": 1, "tn": 1, "fp": 0})
+        self.assertEqual(model.calibration_metrics["calibration_detection_recall"], 1.0)
+
+    def test_critical_monitoring_report_causes_recorded_abstention(self):
+        model = RegisteredModel.objects.create(project=self.project, name="drifted", version=1,
+                                               lifecycle_state=RegisteredModel.LifecycleState.ACTIVE)
+        ModelDriftReport.objects.create(project=self.project, registered_model=model, alert_level="critical")
+        result = NoirPredictPredictor().predict(self.project, {"attempt_number": 3}, model=model, record_shadow=True)
+        self.assertIsNone(result["calibrated_probability"])
+        self.assertIn("critical drift", result["reason"])
+        self.assertEqual(ShadowPredictionRecord.objects.get(registered_model=model).status, result["status"])
+
+    def test_rejected_artifacts_abstain_and_preserve_statistical_findings(self):
+        from apps.ml_models.artifacts import compute_artifact_sha256
+        for capability in ("Noir-Detect", "Noir-Predict"):
+            model = RegisteredModel.objects.create(
+                project=self.project, name="integrity", version=1, capability=capability,
+                lifecycle_state=RegisteredModel.LifecycleState.ACTIVE,
+                artifact_json={"schema": "incompatible"}, artifact_sha256="0" * 64)
+            for digest in ("0" * 64, compute_artifact_sha256(model.artifact_json)):
+                model.artifact_sha256 = digest
+                model.save()
+                if capability == "Noir-Detect":
+                    result = AnomalyDetector().assess(self.project, "test", "dev", {"memory_growth_mb": 40})
+                    self.assertIsNone(result["model_version"])
+                    self.assertTrue(result["anomaly_detected"])
+                    self.assertIsNotNone(result["explanation"]["fallback_reason"])
+                else:
+                    result = NoirPredictPredictor().predict(self.project, {}, model=model)
+                    self.assertIsNone(result["calibrated_probability"])
+
+
+    def test_training_rejects_unknown_capability(self):
+        self.client.force_authenticate(self.owner)
+        resp = self.client.post(f"/api/project/{self.project.pk}/ml/models/train/", {"capability": "invalid"}, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertFalse(RegisteredModel.objects.exists())

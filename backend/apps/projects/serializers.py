@@ -199,6 +199,29 @@ class SingleProjectSerializer(ProjectSerializer):
         ]
 
 
+class ExecutionSummaryInput(serializers.Serializer):
+    status = serializers.ChoiceField(choices=TestRun.Status.choices, required=False)
+    total_tests = serializers.IntegerField(min_value=0, default=0)
+    passed_tests = serializers.IntegerField(min_value=0, default=0)
+    failed_tests = serializers.IntegerField(min_value=0, default=0)
+    skipped_tests = serializers.IntegerField(min_value=0, default=0)
+    duration_ms = serializers.IntegerField(min_value=0, max_value=2147483647, default=0)
+    logs = serializers.CharField(allow_blank=True, max_length=65536, default="")
+
+    def validate_logs(self, value):
+        from apps.intelligence.redaction import redact_sensitive
+        return redact_sensitive(value, max_length=65536)
+
+    def validate(self, attrs):
+        # Older CLI builds supply counts only.
+        if "status" not in attrs:
+            attrs["status"] = (TestRun.Status.FAILED if attrs["failed_tests"] else
+                               TestRun.Status.PASSED if attrs["passed_tests"] else TestRun.Status.ERROR)
+        if attrs["status"] == TestRun.Status.PASSED and attrs["failed_tests"]:
+            raise serializers.ValidationError({"status": "A run with failed tests cannot pass."})
+        return attrs
+
+
 class TestRunSerializer(serializers.ModelSerializer):
     project_id = serializers.ReadOnlyField(source="project.id")
     project_title = serializers.ReadOnlyField(source="project.title")

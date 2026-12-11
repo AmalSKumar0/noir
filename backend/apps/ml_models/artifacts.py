@@ -16,7 +16,57 @@ def compute_artifact_sha256(payload: Dict[str, Any]) -> str:
 def verify_artifact_integrity(payload: Dict[str, Any], expected_sha256: str) -> bool:
     if not isinstance(payload, dict) or not expected_sha256:
         return False
-    return compute_artifact_sha256(payload) == expected_sha256
+    try:
+        return compute_artifact_sha256(payload) == expected_sha256
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        return False
+
+
+def finite_number(value):
+    return type(value) in (float, int) and abs(value) <= 1.7976931348623157e308
+
+
+def valid_scaler(scaler, keys):
+    if not isinstance(scaler, dict):
+        return False
+    for name in ("means", "medians", "stds"):
+        values = scaler.get(name)
+        if not isinstance(values, dict) or set(values) != set(keys):
+            return False
+        if not all(finite_number(v) and (name != "stds" or v > 0) for v in values.values()):
+            return False
+    return True
+
+
+def valid_forest(artifact, keys):
+    if artifact.get("schema") != "noir-detect-iforest-v1" or artifact.get("feature_names") != list(keys):
+        return False
+    if not valid_scaler(artifact.get("scaler"), keys):
+        return False
+    threshold = artifact.get("anomaly_threshold_score")
+    maximum = artifact.get("max_samples")
+    if not finite_number(threshold) or not 0 < threshold <= 1 or type(maximum) is not int or not 2 <= maximum <= 128:
+        return False
+    trees = artifact.get("trees")
+    if not isinstance(trees, list) or not 1 <= len(trees) <= 256:
+        return False
+    for tree in trees:
+        fields = ("feature", "children_left", "children_right", "threshold", "n_node_samples")
+        if not isinstance(tree, dict) or any(not isinstance(tree.get(k), list) for k in fields):
+            return False
+        n = len(tree["feature"])
+        if not 1 <= n <= 2 * maximum - 1 or any(len(tree[k]) != n for k in fields):
+            return False
+        for node, (feature, left, right, split, count) in enumerate(zip(*(tree[k] for k in fields))):
+            if any(type(v) is not int for v in (feature, left, right, count)) or not finite_number(split):
+                return False
+            if not 1 <= count <= maximum:
+                return False
+            if (left, right) != (-1, -1) and not (
+                node < left < n and node < right < n and left != right and 0 <= feature < len(keys)
+            ):
+                return False
+    return True
 
 
 def _euler_gamma_c(n: int) -> float:

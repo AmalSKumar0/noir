@@ -8,7 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from apps.users.permissions import IsAdmin
 from apps.accounts.models import User, DeveloperTeam, CompanyProfile
 from .models import Project, TestRun, ProjectProfile, Framework
-from .serializers import ProjectSerializer, SingleProjectSerializer, TestRunSerializer
+from .serializers import ExecutionSummaryInput, ProjectSerializer, SingleProjectSerializer, TestRunSerializer
 from core.pagination import DefaultPagination
 from apps.users.throttles import UserListThrottle, UserDeleteThrottle
 from django.shortcuts import get_object_or_404
@@ -237,28 +237,11 @@ class TestRunListCreateView(APIView):
             team = DeveloperTeam.objects.filter(company=user.company_profile, projects=project).first()
 
         suite_name = request.data.get("suite_name", "Default Integration Suite")
-        test_status = request.data.get("status", TestRun.Status.PASSED)
-        command = request.data.get("command", "npm test")
-        total_tests = int(request.data.get("total_tests", 0))
-        passed_tests = int(request.data.get("passed_tests", 0))
-        failed_tests = int(request.data.get("failed_tests", 0))
-        skipped_tests = int(request.data.get("skipped_tests", 0))
-        duration_ms = int(request.data.get("duration_ms", 0))
-        logs = request.data.get("logs", "")
-
+        summary = ExecutionSummaryInput(data=request.data)
+        summary.is_valid(raise_exception=True)
         test_run = TestRun.objects.create(
-            project=project,
-            executor=user,
-            team=team,
-            suite_name=suite_name,
-            status=test_status,
-            command=command,
-            total_tests=total_tests,
-            passed_tests=passed_tests,
-            failed_tests=failed_tests,
-            skipped_tests=skipped_tests,
-            duration_ms=duration_ms,
-            logs=logs
+            project=project, executor=user, team=team, suite_name=suite_name,
+            command=request.data.get("command", "npm test"), **summary.validated_data,
         )
 
         return Response(TestRunSerializer(test_run).data, status=status.HTTP_201_CREATED)

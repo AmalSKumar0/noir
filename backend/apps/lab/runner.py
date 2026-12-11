@@ -102,13 +102,20 @@ class LabExperimentRunner:
             raise ValueError("Noir Lab experiments cannot target production environments.")
 
         VARIANT_DEFINITIONS, create_lab_server, SCENARIOS, run_workload = load_lab_modules()
-        cfg = EXECUTION_PROFILES.get(profile_name, EXECUTION_PROFILES["smoke"])
+        if profile_name not in EXECUTION_PROFILES:
+            raise ValueError("Unknown Noir Lab execution profile.")
+        cfg = EXECUTION_PROFILES[profile_name]
         chosen_variants = list(variants or cfg["variants"])
         chosen_scenarios = list(scenarios or cfg["scenarios"])
         attempts = max(1, min(int(attempts_per_sequence or cfg["attempts_per_sequence"]), 10))
         req_count = max(2, min(int(requests_per_attempt or cfg["requests_per_attempt"]), 20))
         w_profile = workload_profile or cfg["workload_profile"]
 
+        if (len(chosen_variants) > len(VARIANT_DEFINITIONS) or len(chosen_scenarios) > len(SCENARIOS)
+                or not all(isinstance(v, str) for v in chosen_variants + chosen_scenarios)
+                or len(set(chosen_variants)) != len(chosen_variants)
+                or len(set(chosen_scenarios)) != len(chosen_scenarios)):
+            raise ValueError("Specify each supported variant and scenario at most once.")
         for v in chosen_variants:
             if v not in VARIANT_DEFINITIONS:
                 raise ValueError(f"Unsupported Noir Lab variant '{v}'.")

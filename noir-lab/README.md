@@ -18,3 +18,5 @@ python3 noir-lab/applications/shop_service.py --variant healthy_v1 --port 8099
 # Or isolated Docker Compose stack
 docker compose -f noir-lab/docker-compose.yml up -d
 ```
+
+Run a [breakpoint campaign](../docs/lab-breakpoint-campaigns.md) to measure how simulated network and CPU delays interact in the shop fixture.

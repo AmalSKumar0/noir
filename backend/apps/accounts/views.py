@@ -10,6 +10,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.permissions import IsAuthenticated,AllowAny
 from django.conf import settings
+from django.db import IntegrityError, transaction
+from .services.identity import IdentityUnavailable
 from rest_framework.decorators import api_view, permission_classes,throttle_classes
 from django.contrib.auth import get_user_model
 from .models import SocialAuth, CompanyProfile
@@ -67,41 +69,14 @@ class RegisterView(APIView):
 
         email = serializer.validated_data["email"]
 
-        user = User.objects.filter(email=email).first()
-
-        if user:
-
-            if SocialAuth.objects.filter(
-                user=user,
-                provider=SocialAuth.Type.PASSWORD
-            ).exists():
-
-                return Response(
-                    {
-                        "detail": "User already has password login."
-                    },
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
-
-            user.set_password(serializer.validated_data["password"])
-            user.save()
-
-            SocialAuth.objects.create(
-                user=user,
-                provider=SocialAuth.Type.PASSWORD,
-            )
-
-            return Response(
-                {"message": "Password login linked."},
-                status=status.HTTP_200_OK,
-            )
-
-        user = serializer.save()
-
-        SocialAuth.objects.create(
-            user=user,
-            provider=SocialAuth.Type.PASSWORD,
-        )
+        if User.objects.filter(email__iexact=email).exists():
+            return Response({"detail": "Registration unavailable."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            with transaction.atomic():
+                user = serializer.save()
+                SocialAuth.objects.create(user=user, provider=SocialAuth.Type.PASSWORD)
+        except IntegrityError:
+            return Response({"detail": "Registration unavailable."}, status=status.HTTP_400_BAD_REQUEST)
 
         refresh = RefreshToken.for_user(user)
 
@@ -142,7 +117,7 @@ class CompanyRegisterView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if User.objects.filter(email=email).exists():
+        if User.objects.filter(email__iexact=email).exists():
             return Response(
                 {"detail": "An account with this email already exists."},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -156,32 +131,36 @@ class CompanyRegisterView(APIView):
             final_username = f"{base_username}_{counter}"
             counter += 1
 
-        user = User.objects.create_user(
-            username=final_username,
-            email=email,
-            password=password,
-            first_name=first_name,
-            last_name=last_name,
-            role=User.Role.COMPANY,
-        )
+        try:
+            with transaction.atomic():
+                user = User.objects.create_user(
+                    username=final_username,
+                    email=email,
+                    password=password,
+                    first_name=first_name,
+                    last_name=last_name,
+                    role=User.Role.COMPANY,
+                )
 
-        SocialAuth.objects.create(
-            user=user,
-            provider=SocialAuth.Type.PASSWORD,
-        )
+                SocialAuth.objects.create(
+                    user=user,
+                    provider=SocialAuth.Type.PASSWORD,
+                )
 
-        from .models import CompanyProfile
-        company_profile = CompanyProfile.objects.create(
-            user=user,
-            company_name=company_name,
-            logo=logo,
-            industry=industry,
-            company_size=company_size,
-            website=website,
-            tax_id=tax_id,
-            ownership_certificate=ownership_certificate,
-            phone_number=phone_number,
-        )
+                company_profile = CompanyProfile.objects.create(
+                    user=user,
+                    company_name=company_name,
+                    logo=logo,
+                    industry=industry,
+                    company_size=company_size,
+                    website=website,
+                    tax_id=tax_id,
+                    ownership_certificate=ownership_certificate,
+                    phone_number=phone_number,
+                )
+
+        except IntegrityError:
+            return Response({"detail": "Registration unavailable."}, status=status.HTTP_400_BAD_REQUEST)
 
         refresh = RefreshToken.for_user(user)
 
@@ -329,7 +308,7 @@ def github_login(request):
         f"response_type={response_type}&"
         f"state={state_token}"
     )
-    print(f"Redirecting to GitHub OAuth2 URL: {auth_url}")
+
 
     return redirect(auth_url)
 
@@ -344,7 +323,10 @@ def github_callback(request):
     if not code:
         return redirect(f"{settings.FRONTEND_BASE_URL}/login?error=no_code")
     
-    user = GithubOAuthService.authenticate(code)
+    try:
+        user = GithubOAuthService.authenticate(code)
+    except (IdentityUnavailable, IntegrityError, requests.RequestException, KeyError, ValueError):
+        return redirect(f"{settings.FRONTEND_BASE_URL}/login?error=authentication_failed")
 
     exchange_code = ExchangeService.create(user)
 
@@ -391,7 +373,10 @@ def google_callback(request):
     if not code:
         return redirect(f"{settings.FRONTEND_BASE_URL}/login?error=no_code")
     
-    user = GoogleOAuthService.authenticate(code)
+    try:
+        user = GoogleOAuthService.authenticate(code)
+    except (IdentityUnavailable, IntegrityError, requests.RequestException, KeyError, ValueError):
+        return redirect(f"{settings.FRONTEND_BASE_URL}/login?error=authentication_failed")
 
     exchange_code = ExchangeService.create(user)
 
@@ -417,7 +402,7 @@ def social_auth(request):
         return Response({"detail": "Authorization code is required."}, status=status.HTTP_400_BAD_REQUEST)
 
     user = ExchangeService.consume(code)
-    if not user:
+    if not user or not user.is_active:
         return Response({"detail": "Invalid or expired authorization code."}, status=status.HTTP_400_BAD_REQUEST)
 
     # Self-heal orphaned company role without CompanyProfile
@@ -527,7 +512,7 @@ class UserProfileView(APIView):
             user.username = new_username
         if "email" in data and data["email"].strip():
             new_email = data["email"].strip()
-            if User.objects.filter(email=new_email).exclude(id=user.id).exists():
+            if User.objects.filter(email__iexact=new_email).exclude(id=user.id).exists():
                 return Response({"detail": "Email is already registered by another account."}, status=status.HTTP_400_BAD_REQUEST)
             user.email = new_email
 
@@ -538,7 +523,11 @@ class UserProfileView(APIView):
                 return Response({"detail": "Current password provided is incorrect."}, status=status.HTTP_400_BAD_REQUEST)
             user.set_password(new_password)
 
-        user.save()
+        try:
+            with transaction.atomic():
+                user.save()
+        except IntegrityError:
+            return Response({"detail": "Profile update unavailable."}, status=status.HTTP_400_BAD_REQUEST)
 
         if hasattr(user, "company_profile") and "company_profile" in data:
             from .serializers import CompanyProfileSerializer

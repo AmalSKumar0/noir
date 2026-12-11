@@ -118,6 +118,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
+        "rest_framework.throttling.ScopedRateThrottle",
     ],
 
     "DEFAULT_THROTTLE_RATES": {
@@ -125,6 +126,9 @@ REST_FRAMEWORK = {
         "user": "1200/min",
         "login": "10/min",
         "register": "10/min",
+        "model_train": os.getenv("NOIR_MODEL_TRAIN_RATE", "6/min"),
+        "lab_matrix": os.getenv("NOIR_LAB_MATRIX_RATE", "6/min"),
+        "lab_breakpoint": os.getenv("NOIR_LAB_BREAKPOINT_RATE", "12/min"),
         "user_delete": "20/min",
     }
 }

@@ -7,7 +7,7 @@ from django.test import override_settings
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.projects.models import Project
+from apps.projects.models import Project, TestRun
 
 from apps.lab.dataset_builder import LabDatasetBuilder, validate_records_no_leakage
 from apps.lab.models import LabDatasetVersion, LabExperimentRun
@@ -42,6 +42,30 @@ class NoirLabTests(APITestCase):
             owner=self.other,
         )
         self.client.force_authenticate(user=self.owner)
+
+    def test_breakpoint_campaign_boundary_and_evidence(self):
+        resp = self.client.post(f"/api/project/{self.project.pk}/lab/breakpoint/", {}, format="json")
+        self.assertEqual(resp.status_code, 201, resp.data)
+        report = resp.data
+        self.assertEqual(report["outcome"], "boundary_found")
+        self.assertEqual((report["highest_passing_delay_ms"], report["lowest_failing_delay_ms"]), (130, 140))
+        self.assertTrue(report["requires_combination_in_trials"])
+        self.assertTrue(all(t["recovery"]["latency_ms"] == 2 for s in report["steps"] for t in s["trials"]))
+        run = TestRun.objects.get(pk=report["run_id"], project=self.project, executor=self.owner)
+        self.assertEqual(json.loads(run.logs)["steps"], report["steps"])
+
+    def test_breakpoint_campaign_validates_and_stops(self):
+        url = f"/api/project/{self.project.pk}/lab/breakpoint/"
+        for options, outcome in (
+            ({"limit_ms": 500}, "no_failure_observed"),
+            ({"workers": 4}, "control_failed"),
+            ({"limit_ms": 1}, "baseline_failed"),
+            ({"variant": "defective_incomplete_recovery"}, "recovery_failed"),
+        ):
+            with self.subTest(options=options):
+                self.assertEqual(self.client.post(url, options, format="json").data["outcome"], outcome)
+        self.assertEqual(self.client.post(url, {"max_delay_ms": 31}, format="json").status_code, 400)
+        self.assertEqual(TestRun.objects.filter(project=self.project).count(), 4)
 
     def test_production_environment_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -182,3 +206,9 @@ class NoirLabTests(APITestCase):
         self.client.force_authenticate(user=self.other)
         forbidden_resp = self.client.get(f"/api/project/{self.project.id}/lab/datasets/")
         self.assertEqual(forbidden_resp.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_bad_matrix_rejected_before_execution(self):
+        url = f"/api/project/{self.project.pk}/lab/campaigns/"
+        for payload in ({"variants": ["healthy_v1"] * 12}, {"profile": "unknown"}, {"scenarios": 12}, {"seed": "invalid"}):
+            self.assertEqual(self.client.post(url, payload, format="json").status_code, 400)
+        self.assertFalse(LabExperimentRun.objects.exists())

@@ -135,7 +135,7 @@ class LabApplicationState:
             if self.variant != "defective_incomplete_recovery":
                 self.leak_buffer.clear()
 
-    def _simulate_dependency(self, kind: str) -> Dict[str, Any]:
+    def _simulate_dependency(self, kind: str, *, simulated_workers: int = 0) -> Dict[str, Any]:
         with self.lock:
             fault = dict(self.active_fault) if self.active_fault else None
             latched = self.degraded_latch
@@ -147,7 +147,8 @@ class LabApplicationState:
                 if len(self.leak_buffer) < 256:
                     self.leak_buffer.append(b"m" * 65536)
 
-        delay_ms = 2.0
+        # Optional per-call CPU delay for the in-process campaign fixture.
+        delay_ms = 2.0 + 25.0 * min(4, max(0, simulated_workers))
         dep_down = False
         timed_out = False
 

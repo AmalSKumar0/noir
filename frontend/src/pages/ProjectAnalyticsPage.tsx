@@ -43,6 +43,7 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
   const [isLoading, setIsLoading] = useState(true);
   const [project, setProject] = useState<ProjectDetailData | null>(null);
   const [testRuns, setTestRuns] = useState<TestRunItem[]>([]);
+  const [reload, setReload] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
   const backLink = isCompanyView ? `/company/projects/${projectId}` : `/dashboard/projects/${projectId}`;
@@ -50,6 +51,8 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
 
   useEffect(() => {
     const fetchData = async () => {
+      setError(null);
+      setIsLoading(true);
       try {
         const token = await checkAndRefreshToken();
         const baseUrl = getApiBaseUrl();
@@ -63,21 +66,14 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
           const pData = await projRes.json();
           setProject(pData);
         } else {
-          setProject({
-            id: Number(projectId),
-            connection_code: 'NR-KO2Y3DZZ',
-            title: `Project #${projectId}`,
-            description: 'Reliability Engineering Platform Workspace Node.',
-            architecture: 'monolith',
-            status: 'active'
-          });
+          throw new Error("Project unavailable");
         }
 
         const testRes = await apiFetch(`${baseUrl}/api/project/test-runs/?project_id=${projectId}`, { headers });
         if (testRes.ok) {
           const testData = await testRes.json();
           setTestRuns(testData);
-        }
+        } else { throw new Error("Run history unavailable"); }
       } catch (err: any) {
         console.error(err);
         setError('Failed to load project analytics data.');
@@ -91,7 +87,7 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
     return () => {
       window.removeEventListener('noir_run_completed', fetchData);
     };
-  }, [projectId]);
+  }, [projectId, reload]);
 
   return (
     <UserLayout>
@@ -115,7 +111,7 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
                 <span>{project?.title} • Test History & Failure Logs</span>
               </h1>
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-inset text-muted">
-                {testRuns.length} runs recorded
+                {isLoading || error ? 'Run count unavailable' : `${testRuns.length} runs recorded`}
               </span>
             </div>
           </div>
@@ -141,6 +137,7 @@ export default function ProjectAnalyticsPage({ isCompanyView = false }: { isComp
             <Activity className="w-8 h-8 text-rose-500/60 mx-auto mb-2" />
             <h3 className="text-sm font-semibold text-ink">Error Loading Analytics</h3>
             <p className="text-xs text-muted mt-1 max-w-[280px] mx-auto font-mono">{error}</p>
+            <button onClick={() => setReload(n => n + 1)}>Retry</button>
           </div>
         ) : (
           <div className="space-y-3.5">

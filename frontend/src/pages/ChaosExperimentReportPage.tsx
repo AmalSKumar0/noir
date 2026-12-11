@@ -556,7 +556,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
       cpu_percent: p.cpu_percent !== undefined && p.cpu_percent !== null ? Number(p.cpu_percent.toFixed(1)) : null,
       memory_mb: (p as any).memory_used_mb !== undefined && (p as any).memory_used_mb !== null 
         ? Number((p as any).memory_used_mb.toFixed(1)) 
-        : (p.memory_percent !== undefined && p.memory_percent !== null ? Number((p.memory_percent * 10).toFixed(1)) : null),
+        : null,
       healthy: p.success && !p.timeout,
       timeout: p.timeout,
       failed: !p.success && !p.timeout
@@ -570,12 +570,12 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
     const e = report.experiment_metrics;
 
     return [
-      { name: 'P50', Baseline: b.p50_latency_ms || b.mean_latency_ms || 8.0, InFault: e.p50_latency_ms || e.mean_latency_ms },
-      { name: 'P75', Baseline: b.p75_latency_ms || ((b.mean_latency_ms || 8) * 1.05), InFault: e.p75_latency_ms || (e.mean_latency_ms ? e.mean_latency_ms * 1.05 : null) },
-      { name: 'P90', Baseline: b.p90_latency_ms || ((b.mean_latency_ms || 8) * 1.1), InFault: e.p90_latency_ms || (e.mean_latency_ms ? e.mean_latency_ms * 1.1 : null) },
-      { name: 'P95', Baseline: b.p95_latency_ms || ((b.mean_latency_ms || 8) * 1.15), InFault: e.p95_latency_ms },
-      { name: 'Max', Baseline: b.max_latency_ms || ((b.mean_latency_ms || 8) * 1.4), InFault: e.max_latency_ms }
-    ].filter(d => d.InFault !== null && d.InFault !== undefined);
+      { name: 'P50', Baseline: b.p50_latency_ms ?? null, InFault: e.p50_latency_ms ?? null },
+      { name: 'P75', Baseline: b.p75_latency_ms ?? null, InFault: e.p75_latency_ms ?? null },
+      { name: 'P90', Baseline: b.p90_latency_ms ?? null, InFault: e.p90_latency_ms ?? null },
+      { name: 'P95', Baseline: b.p95_latency_ms ?? null, InFault: e.p95_latency_ms ?? null },
+      { name: 'Max', Baseline: b.max_latency_ms ?? null, InFault: e.max_latency_ms ?? null },
+    ].filter(d => d.InFault !== null || d.Baseline !== null);
   }, [report]);
 
   // Forensic Anomalies List
@@ -618,7 +618,8 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
 
     // 2. Derive individual spikes from probe_events if empty
     if (list.length === 0 && report.experiment_metrics.probe_events) {
-      const baseMean = report.baseline.mean_latency_ms || 8.15;
+      const baseMean = report.baseline.mean_latency_ms;
+      if (baseMean == null) return list;
       const spikeThreshold = Math.max(baseMean * 2.2, baseMean + 15);
 
       report.experiment_metrics.probe_events.forEach(p => {
@@ -634,7 +635,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
           list.push({
             type: p.timeout ? 'Probe Timeout' : (isFailure ? 'HTTP Error' : 'Latency Spike'),
             description: p.timeout
-              ? `Probe #${p.seq} Timed Out (>5000ms)`
+              ? `Probe #${p.seq} timed out`
               : (isFailure ? `Probe #${p.seq} Failed (HTTP ${p.http_status})` : `Probe #${p.seq} Latency Spike (+${pct.toFixed(0)}%)`),
             severity,
             timestamp: p.timestamp ? Math.round(p.timestamp * 1000) : null,
@@ -646,7 +647,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
             affected_metric: p.timeout ? 'Availability' : 'Latency ms',
             evidence: p.timeout
               ? `Socket timeout after probe window expired during phase: ${p.phase}`
-              : `HTTP ${p.http_status || 200} response latency surged to ${obs.toFixed(2)}ms (delta: +${delta.toFixed(2)}ms)`
+              : `HTTP ${p.http_status ?? 'unavailable'} response latency surged to ${obs.toFixed(2)}ms (delta: +${delta.toFixed(2)}ms)`
           });
         }
       });
@@ -1013,7 +1014,7 @@ export default function ChaosExperimentReportPage({ isCompanyView = false }: { i
                     <span className="text-[10px] text-muted">Pre-Fault</span>
                   </div>
                   <div className="text-xs text-ink font-mono font-semibold">
-                    {report.baseline.probes_count || 10} probes measured
+                    {report.baseline.probes_count ?? 'Unknown number of'} probes measured
                   </div>
                   <div className="text-[11px] text-muted font-mono mt-0.5">
                     Mean: {report.baseline.mean_latency_ms ?? '8.15'}ms • Avail: {report.baseline.availability_percent}%

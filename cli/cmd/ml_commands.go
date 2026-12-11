@@ -20,7 +20,7 @@ func init() {
 	}
 	modelCmd.PersistentFlags().BoolVar(&jsonOut, "json", false, "Output machine-readable JSON")
 
-	var capability, name string
+	var listCapability, trainCapability, rollbackCapability, name string
 	var datasetID int
 	listModelCmd := &cobra.Command{
 		Use:   "list",
@@ -31,8 +31,8 @@ func init() {
 				return err
 			}
 			path := endpoint + "ml/models/"
-			if capability != "" {
-				path += "?capability=" + capability
+			if listCapability != "" {
+				path += "?capability=" + listCapability
 			}
 			res, err := api.NewClient().SendRequest(path, "GET", nil)
 			if err != nil {
@@ -43,7 +43,7 @@ func init() {
 			return nil
 		},
 	}
-	listModelCmd.Flags().StringVar(&capability, "capability", "", "Filter capability: Noir-Predict or Noir-Detect")
+	listModelCmd.Flags().StringVar(&listCapability, "capability", "", "Filter capability: Noir-Predict or Noir-Detect")
 
 	trainCmd := &cobra.Command{
 		Use:   "train",
@@ -53,7 +53,7 @@ func init() {
 			if err != nil {
 				return err
 			}
-			payload := map[string]any{"capability": capability}
+			payload := map[string]any{"capability": trainCapability}
 			if name != "" {
 				payload["name"] = name
 			}
@@ -76,7 +76,7 @@ func init() {
 			return nil
 		},
 	}
-	trainCmd.Flags().StringVar(&capability, "capability", "Noir-Predict", "Model capability: Noir-Predict or Noir-Detect")
+	trainCmd.Flags().StringVar(&trainCapability, "capability", "Noir-Predict", "Model capability: Noir-Predict or Noir-Detect")
 	trainCmd.Flags().StringVar(&name, "name", "", "Optional model family name")
 	trainCmd.Flags().IntVar(&datasetID, "dataset-id", 0, "Lab dataset version ID (defaults to latest)")
 
@@ -170,7 +170,7 @@ func init() {
 			if err != nil {
 				return err
 			}
-			payload := map[string]any{"capability": capability}
+			payload := map[string]any{"capability": rollbackCapability}
 			if len(args) == 1 {
 				id, err := strconv.Atoi(args[0])
 				if err != nil {
@@ -189,7 +189,7 @@ func init() {
 			return nil
 		},
 	}
-	rollbackCmd.Flags().StringVar(&capability, "capability", "Noir-Predict", "Capability to roll back")
+	rollbackCmd.Flags().StringVar(&rollbackCapability, "capability", "Noir-Predict", "Capability to roll back")
 
 	var autoQuarantine bool
 	monitorCmd := &cobra.Command{

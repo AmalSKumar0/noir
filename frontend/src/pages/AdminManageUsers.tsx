@@ -7,52 +7,8 @@ import { Skeleton } from '../components/Skeleton';
 import { checkAndRefreshToken } from '../utils/auth';
 import { apiFetch, getApiBaseUrl, subscribeToThrottle, ThrottleInfo } from '../utils/api';
 
-const fallbackUsers = [
-  {
-    "id": 1,
-    "username": "noir",
-    "first_name": "",
-    "last_name": "",
-    "email": "admin@noir.ai",
-    "role": "developer",
-    "social": [],
-    "is_active": true,
-    "date_joined": "2026-08-03T10:34:45.075186Z"
-  },
-  {
-    "id": 2,
-    "username": "AmalSKumar0",
-    "first_name": "AMAL",
-    "last_name": "S KUMAR",
-    "email": "amalskumarofficialz@gmail.com",
-    "role": "developer",
-    "social": [
-      {
-        "provider": "google",
-        "provider_id": ""
-      },
-      {
-        "provider": "github",
-        "provider_id": ""
-      }
-    ],
-    "is_active": true,
-    "date_joined": "2026-08-03T13:16:03.154094Z"
-  },
-  {
-    "id": 3,
-    "username": "amalskumarofficialz@gmail.com",
-    "first_name": "Amal",
-    "last_name": "S kumar",
-    "email": "amalskumarofficialz@gmail.com",
-    "role": "developer",
-    "social": [],
-    "is_active": true,
-    "date_joined": "2026-08-03T13:16:45.960020Z"
-  }
-];
-
 export default function AdminManageUsers() {
+  const [loadError, setLoadError] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'add' | 'edit' | 'view' | 'delete'>('add');
   const [currentUser, setCurrentUser] = useState<any>(null);
@@ -68,7 +24,7 @@ export default function AdminManageUsers() {
   const [actionError, setActionError] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [totalCount, setTotalCount] = useState(3);
+  const [totalCount, setTotalCount] = useState(0);
   const [hasNext, setHasNext] = useState(false);
   const [hasPrev, setHasPrev] = useState(false);
 
@@ -85,6 +41,7 @@ export default function AdminManageUsers() {
 
   const fetchUsers = async (page: number = 1) => {
     setIsLoading(true);
+    setLoadError(false);
     try {
       const token = await checkAndRefreshToken();
       const baseUrl = getApiBaseUrl();
@@ -113,17 +70,12 @@ export default function AdminManageUsers() {
         }
         setCurrentPage(page);
       } else {
-        console.error('Failed to fetch users, using previous state or fallback');
-        setUsers((prev) => prev.length > 0 ? prev : fallbackUsers);
-        setTotalCount((prev) => prev > 0 ? prev : fallbackUsers.length);
-        setHasNext(false);
-        setHasPrev(false);
-        setCurrentPage(1);
+        throw new Error("User list unavailable");
       }
-    } catch (err) {
-      console.error('Error fetching users, using previous state or fallback:', err);
-      setUsers((prev) => prev.length > 0 ? prev : fallbackUsers);
-      setTotalCount((prev) => prev > 0 ? prev : fallbackUsers.length);
+    } catch {
+      setLoadError(true);
+      setUsers([]);
+      setTotalCount(0);
       setHasNext(false);
       setHasPrev(false);
       setCurrentPage(1);
@@ -351,6 +303,7 @@ export default function AdminManageUsers() {
     }
   };
 
+  if (loadError) return <AdminLayout><p role="alert">Unable to load users.</p><button onClick={() => fetchUsers(currentPage)}>Retry</button></AdminLayout>;
   return (
     <AdminLayout>
         <motion.div 

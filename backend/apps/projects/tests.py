@@ -32,6 +32,17 @@ class FaultInjectionAPITests(APITestCase):
         )
         cache.set(f"core_daemon_active_{self.project.connection_code}", True, timeout=3600)
 
+    def test_legacy_execution_summary_and_conflicting_status(self):
+        self.client.force_authenticate(self.owner)
+        url = "/api/project/test-runs/"
+        for payload, expected in (({"failed_tests": 1}, "failed"), ({"passed_tests": 1}, "passed"), ({}, "error")):
+            resp = self.client.post(url, {"project": self.project.id, "logs": "password=fixture-secret", **payload}, format="json")
+            self.assertEqual(resp.status_code, 201, resp.data)
+            self.assertEqual(resp.data["status"], expected)
+            self.assertNotIn("fixture-secret", resp.data["logs"])
+        for invalid in ({"failed_tests": 1, "status": "passed"}, {"failed_tests": -1}, {"duration_ms": "unknown"}):
+            self.assertEqual(self.client.post(url, {"project": self.project.id, **invalid}, format="json").status_code, 400)
+
     def test_create_fault_success(self):
         self.client.force_authenticate(user=self.owner)
         url = f"/api/projects/{self.project.id}/faults/"

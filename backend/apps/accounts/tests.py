@@ -224,3 +224,71 @@ class AccountsAuthAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(response.data["name"], "Reliability SRE Core")
         self.assertEqual(response.data["company"], self.company_profile.id)
+
+
+class IdentityBoundaryTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.user = User.objects.create_user(username="existing", email="owner@example.org")
+        SocialAuth.objects.create(user=self.user, provider="google", provider_id="existing-subject")
+
+    def test_registration_preserves_oauth_credentials(self):
+        for email in ("owner@example.org", "OWNER@example.org"):
+            response = self.client.post("/api/accounts/register/", {
+                "username": "new", "email": email, "password": "UnusedExamplePassword123!"
+            }, format="json")
+            self.assertEqual(response.status_code, 400)
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.has_usable_password())
+        self.assertEqual(list(self.user.social_accounts.values_list("provider", flat=True)), ["google"])
+        self.assertEqual(User.objects.count(), 1)
+
+    def test_subject_binding_survives_email_change_and_rejects_collisions(self):
+        from apps.accounts.services.identity import IdentityUnavailable, provider_user
+        self.assertEqual(provider_user("google", "existing-subject", "changed@example.org", "new"), self.user)
+        with self.assertRaises(IdentityUnavailable):
+            provider_user("github", "different-subject", self.user.email, "new")
+        self.user.is_active = False
+        self.user.save()
+        with self.assertRaises(IdentityUnavailable):
+            provider_user("google", "existing-subject", self.user.email, "new")
+
+    def test_company_status_only_changes_via_admin(self):
+        self.user.role = User.Role.COMPANY
+        self.user.save()
+        company = CompanyProfile.objects.create(user=self.user, company_name="Pending")
+        self.client.force_authenticate(self.user)
+        for path, body in (
+            ("company/me/", {"status": "approved", "industry": "Testing"}),
+            ("profile/", {"company_profile": {"status": "approved"}}),
+        ):
+            self.assertEqual(self.client.patch("/api/accounts/" + path, body, format="json").status_code, 200)
+            company.refresh_from_db()
+            self.assertEqual(company.status, "pending")
+        path = f"/api/accounts/admin/companies/{company.pk}/"
+        self.assertEqual(self.client.patch(path, {"status": "approved"}, format="json").status_code, 403)
+        admin = User.objects.create_superuser(username="admin", password="ExampleOnly123!")
+        self.client.force_authenticate(admin)
+        self.assertEqual(self.client.patch(path, {"status": "approved"}, format="json").status_code, 200)
+        company.refresh_from_db()
+        self.assertEqual(company.status, "approved")
+
+    def test_provider_clients_require_verified_email(self):
+        from unittest.mock import patch, Mock
+        from apps.accounts.services.google import GoogleOAuthService
+        from apps.accounts.services.github import GithubOAuthService
+        from apps.accounts.services.identity import IdentityUnavailable
+        token = Mock()
+        token.json.return_value = {"access_token": "fixture"}
+        profile = Mock()
+        profile.json.return_value = {"id": "123", "login": "sample", "email": "unverified@example.org"}
+        with patch("requests.post", return_value=token), patch("requests.get", return_value=profile):
+            with self.assertRaises(IdentityUnavailable):
+                GoogleOAuthService.authenticate("fixture")
+        emails = Mock()
+        emails.json.return_value = [{"email": "unverified@example.org", "primary": True, "verified": False}]
+        with patch("requests.post", return_value=token), patch("requests.Session") as session:
+            session.return_value.get.side_effect = [profile, emails]
+            with self.assertRaises(IdentityUnavailable):
+                GithubOAuthService.authenticate("fixture")
+        self.assertEqual(User.objects.count(), 1)

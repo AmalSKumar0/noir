@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"bufio"
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -250,22 +251,15 @@ func executeRunContainer(cmd *cobra.Command, args []string) {
 	}
 
 	if auth.HasTokens() {
-		passed := 0
-		failed := 1
-		if testSuccess {
-			passed = 1
-			failed = 0
+		code := -1
+		if testExecCmd.ProcessState != nil {
+			code = testExecCmd.ProcessState.ExitCode()
 		}
-		_, _ = client.SendRequest("/project/test-runs/", "POST", map[string]interface{}{
-			"project":       projectCode,
-			"command":       res.ContainerTestCommand,
-			"total_tests":   1,
-			"passed_tests":  passed,
-			"failed_tests":  failed,
-			"skipped_tests": 0,
-			"duration_ms":   durationMs,
-			"logs":          lastLogs,
-		})
+		result := suiteResult(context.Background(), projectCode, res.ContainerTestCommand, code, durationMs, lastLogs)
+		if _, err := client.SendRequest("/project/test-runs/", "POST", result); err != nil {
+			fmt.Fprintf(os.Stderr, "Test result submission failed: %v\n", err)
+			testSuccess = false
+		}
 	}
 
 	if !testSuccess {

@@ -1,10 +1,14 @@
 """REST API views for Noir Lab scenarios, real dataset-generation campaigns, and dataset registry."""
 
+import json
+import time
+
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers, status
 from rest_framework.response import Response
 
+from apps.projects.models import TestRun
 from apps.projects.regression_drafts import ProjectScopedView
 
 from .dataset_builder import LabDatasetBuilder, validate_records_no_leakage
@@ -24,7 +28,46 @@ class LabScenariosView(ProjectScopedView):
         })
 
 
+class LabBreakpointView(ProjectScopedView):
+    throttle_scope = "lab_breakpoint"
+
+    def post(self, request, **kwargs):
+        variants, *_ = load_lab_modules()
+        from breakpoint_campaign import run_campaign
+
+        class Options(serializers.Serializer):
+            variant = serializers.ChoiceField(choices=variants, default="healthy_v1")
+            limit_ms = serializers.IntegerField(min_value=1, max_value=500, default=60)
+            workers = serializers.IntegerField(min_value=0, max_value=4, default=1)
+            max_delay_ms = serializers.IntegerField(min_value=10, max_value=400, default=240)
+            seed = serializers.IntegerField(default=42)
+
+        options = Options(data=request.data)
+        options.is_valid(raise_exception=True)
+        started = time.monotonic()
+        try:
+            report = run_campaign(**options.validated_data)
+        except ValueError as exc:
+            raise serializers.ValidationError({"detail": str(exc)}) from exc
+        outcome = report["outcome"]
+        run_status = TestRun.Status.FAILED
+        if outcome == "no_failure_observed":
+            run_status = TestRun.Status.PASSED
+        elif outcome == "inconclusive":
+            run_status = TestRun.Status.ERROR
+        run = TestRun.objects.create(
+            project=self.project, executor=request.user, environment="lab-local",
+            suite_name="Noir Lab breakpoint campaign", command="noir lab breakpoint",
+            status=run_status, total_tests=1, passed_tests=int(run_status == TestRun.Status.PASSED),
+            failed_tests=int(run_status == TestRun.Status.FAILED),
+            duration_ms=round((time.monotonic() - started) * 1000), logs=json.dumps(report),
+        )
+        return Response({"run_id": run.pk, **report}, status=status.HTTP_201_CREATED)
+
+
 class LabCampaignRunView(ProjectScopedView):
+    throttle_scope = "lab_matrix"
+
     def get(self, request, **kwargs):
         runs = LabExperimentRun.objects.filter(project=self.project).order_by("-created_at", "-id")[:100]
         return Response([
@@ -50,13 +93,14 @@ class LabCampaignRunView(ProjectScopedView):
 
     def post(self, request, **kwargs):
         profile = str(request.data.get("profile") or "smoke")
-        variants = request.data.get("variants")
-        scenarios = request.data.get("scenarios")
+        list_of_names = serializers.ListField(child=serializers.CharField(max_length=120), max_length=64, allow_null=True)
+        variants = list_of_names.run_validation(request.data.get("variants"))
+        scenarios = list_of_names.run_validation(request.data.get("scenarios"))
         attempts = request.data.get("attempts_per_sequence")
         req_count = request.data.get("requests_per_attempt")
         workload_profile = request.data.get("workload_profile")
-        state_reset = bool(request.data.get("state_reset_between_attempts", False))
-        seed = int(request.data.get("seed", 42))
+        state_reset = serializers.BooleanField().run_validation(request.data.get("state_reset_between_attempts", False))
+        seed = serializers.IntegerField().run_validation(request.data.get("seed", 42))
         environment = str(request.data.get("environment") or "lab-local")
 
         try:
@@ -113,7 +157,7 @@ class LabDatasetsView(ProjectScopedView):
     def post(self, request, **kwargs):
         name = serializers.CharField(max_length=150).run_validation(request.data.get("name") or "noir-lab-dataset")
         environment = str(request.data.get("environment") or "lab-local")
-        seed = int(request.data.get("seed", 42))
+        seed = serializers.IntegerField().run_validation(request.data.get("seed", 42))
         unseen_variant = request.data.get("unseen_variant")
         try:
             ds = LabDatasetBuilder().build_dataset(

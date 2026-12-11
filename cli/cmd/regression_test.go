@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -57,14 +58,21 @@ func (f *fakeRegressionBackend) SendRequest(path, method string, data interface{
 	return map[string]any{"id": float64(100 + f.RecordedRuns)}, nil
 }
 
-func writeFakePytest(t *testing.T, scriptBody string) string {
+func writeFakePytest(t *testing.T, scriptBody string) approvedRunner {
 	t.Helper()
 	dir := t.TempDir()
 	path := filepath.Join(dir, "pytest")
 	if err := os.WriteFile(path, []byte("#!/usr/bin/env bash\nset -e\n"+scriptBody), 0755); err != nil {
 		t.Fatalf("write fake pytest: %v", err)
 	}
-	return path
+	return func(ctx context.Context, data []byte, name, report string) (int, error) {
+		cmd := exec.CommandContext(ctx, path, "--junitxml="+report)
+		err := cmd.Run()
+		if cmd.ProcessState == nil {
+			return -1, err
+		}
+		return cmd.ProcessState.ExitCode(), nil
+	}
 }
 
 func writeApprovedTestFile(t *testing.T, body string) (string, string) {
@@ -118,7 +126,7 @@ exit 0
 		FilePath:    testFile,
 		Environment: "linux-amd64",
 		Budget:      3,
-		Command:     fakePytest,
+		Runner:      fakePytest,
 		CommitSHA:   strings.Repeat("a", 40),
 		Stdout:      &out,
 		Stderr:      &errBuf,
@@ -186,7 +194,7 @@ exit 1
 		FilePath:    testFile,
 		Environment: "linux-amd64",
 		Budget:      5,
-		Command:     fakePytest,
+		Runner:      fakePytest,
 		CommitSHA:   strings.Repeat("b", 40),
 		Stdout:      &out,
 		Stderr:      &errBuf,
@@ -212,7 +220,7 @@ func TestAdaptiveLoopRejectsUnapprovedDigest(t *testing.T) {
 		Revision:  "1",
 		FilePath:  testFile,
 		Budget:    3,
-		Command:   fakePytest,
+		Runner:    fakePytest,
 		CommitSHA: strings.Repeat("a", 40),
 		Stdout:    &out,
 		Stderr:    &errBuf,
@@ -252,7 +260,7 @@ exit 0
 		Revision:  "1",
 		FilePath:  testFile,
 		Budget:    4,
-		Command:   fakePytest,
+		Runner:    fakePytest,
 		CommitSHA: strings.Repeat("a", 40),
 		Stdout:    &out,
 		Stderr:    &errBuf,
@@ -276,7 +284,7 @@ exit 0
 		Revision:  "1",
 		FilePath:  testFile,
 		Budget:    4,
-		Command:   fakePytest,
+		Runner:    fakePytest,
 		CommitSHA: strings.Repeat("a", 40),
 		Stdout:    &out,
 		Stderr:    &errBuf,
@@ -299,7 +307,7 @@ func TestAdaptiveLoopCancellationStopsSafely(t *testing.T) {
 		Revision:  "1",
 		FilePath:  testFile,
 		Budget:    3,
-		Command:   fakePytest,
+		Runner:    fakePytest,
 		CommitSHA: strings.Repeat("a", 40),
 		Stdout:    &out,
 		Stderr:    &errBuf,
@@ -360,7 +368,7 @@ exit 2
 		Revision:  "1",
 		FilePath:  testFile,
 		Budget:    5,
-		Command:   fakePytest,
+		Runner:    fakePytest,
 		CommitSHA: strings.Repeat("c", 40),
 		Stdout:    &out,
 		Stderr:    &errBuf,
